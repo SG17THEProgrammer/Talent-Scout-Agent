@@ -304,7 +304,7 @@ def compute_metrics(state):
     selected = [p for p in state.get("postings", []) if p["id"] in set(state.get("analysed_ids", []))]
     final = [p for p in selected if ex.get(p["id"], {}).get("relevant", True)]  # drop posts the LLM flagged as another job
     dropped = len(selected) - len(final)
-    demand = A.demand_stats(final, now)
+    demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])
     salary = A.salary_stats(final, req["currency"])
     skills = A.skill_stats(final, ex)
     mix = A.mix_stats(final, ex)
@@ -323,6 +323,9 @@ Competitive = many employers chasing the same profile; pay and ad quality matter
 Hard to fill = scarce talent or high demand; expect long time-to-hire or premium pay.
 Weigh ALL signals, not just volume: stale/reposted ads and heavy skill stacks suggest scarcity; many recent ads from many employers
 suggest competition; wide pay spread and high senior share suggest premium pay. Cite the drivers by exact signal key.
+A null value means there was too little data to measure that signal: ignore it, never infer from it. The *_known_n keys
+are sample sizes; do not lean on signals whose sample is small. Mention only things that appear in the panel (do not
+describe work mode, contract type or seniority unless those signals are present and non-null).
 You only see demand-side evidence; do not claim anything about candidate supply you cannot see."""
 
 
@@ -330,7 +333,6 @@ def assess_outlook(state):
     m = state["metrics"]
     sig, n = m["signals"], m["signals"]["posting_count"]
     base = m["baseline"]["label"]
-    conf = A.outlook_confidence(n)
     warnings, models, notes = [], [], []
     if n == 0:
         out = {"label": "Competitive", "reason": "No usable postings were found, so this label is a placeholder, not evidence-based.",
@@ -343,24 +345,25 @@ def assess_outlook(state):
         drivers = [DriverValue(signal=k, value=sig[k]).model_dump() for k in res.drivers if k in sig]
         if not drivers:
             warnings.append("Outlook model cited no valid signals; drivers filled from the rule-based check.")
-            drivers = [DriverValue(signal=k, value=sig[k]).model_dump() for k in ("posting_count", "stale_30d_share", "distinct_employers")]
+            drivers = [DriverValue(signal=k, value=sig[k]).model_dump() for k in ("posting_count", "stale_share", "distinct_employers")]
         out = {"label": res.label, "reason": res.reason.strip(), "drivers": drivers, "caveats": res.caveats}
     except LLMUnavailable as exc:
         warnings.append(f"Outlook LLM unavailable ({str(exc)[:80]}); used the rule-based label.")
         out = {"label": base, "reason": f"Rule-based assessment: {m['baseline']['competition_points']} competition and "
                                          f"{m['baseline']['scarcity_points']} scarcity indicators.",
-               "drivers": [DriverValue(signal=k, value=sig[k]).model_dump() for k in ("posting_count", "stale_30d_share", "repost_share")],
+               "drivers": [DriverValue(signal=k, value=sig[k]).model_dump() for k in ("posting_count", "stale_share", "repost_share")],
                "caveats": []}
     if out["label"] != base:
         warnings.append(f"Outlook cross-check: model said '{out['label']}', rule-based baseline says '{base}'.")
-    out.update(confidence=conf, baseline_label=base)
+    out.update(confidence=A.outlook_confidence(sig, out["label"] == base), baseline_label=base)
     return {"outlook": out, "models_used": models, "warnings": warnings, "trace": [f"Hiring outlook: {out['label']} (baseline: {base})"]}
 
 
 # =========================================================== 9. write the structured brief
 NARRATIVE_SYSTEM = """Write a market brief narrative from the metrics provided. Rules: summary = 2-3 sentences using ONLY numbers
 present in the metrics; suggested_title = a clear job title to advertise (max 6 words), chosen from the common titles list;
-lead_skills = 3-6 skills copied from the provided top-skills list."""
+lead_skills = 3-6 skills copied from the provided top-skills list. Write shares as whole-number percentages and money with thousand separators.
+"""
 
 
 def _fmt_money(v, cur):
@@ -378,7 +381,7 @@ def build_insights(m: dict, req: dict) -> list[Insight]:
     if n == 0:
         return out
     out.append(Insight(finding=f"{n} relevant postings analysed; {d['recent_14d_share']:.0%} posted in the last 14 days and "
-                               f"{d['stale_30d_share']:.0%} older than 30 days, from {d['distinct_employers']} employers.",
+                               f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, from {d['distinct_employers']} employers.",
                        confidence=A.conf_estimate(n), n_postings=n, metric="demand", evidence_ids=_ids(m["final_ids"])))
     if d["top_employers"]:
         te = d["top_employers"]
@@ -398,16 +401,18 @@ def build_insights(m: dict, req: dict) -> list[Insight]:
                                    + (f"; {s['inferred_period_n']} needed hourly/monthly conversion." if s["inferred_period_n"] else "."),
                            confidence=c, n_postings=s["disclosed_n"], metric="pay", evidence_ids=_ids(s["evidence_ids"])))
     for t in sk["top"][:5]:
-        out.append(Insight(finding=f"{t['skill']} is requested in {t['postings']} of {sk['base_n']} postings ({t['share']:.0%}).",
-                           confidence=A.conf_share(t["postings"], sk["base_n"]), n_postings=t["postings"], metric=f"skill:{t['skill']}",
+        out.append(Insight(finding=f"{t['skill']} is named in {t['postings']} of the {sk['with_skills_n']} postings whose text lists skills "
+                                   f"({t['share']:.0%}); {sk['base_n'] - sk['with_skills_n']} truncated snippets named none.",
+                           confidence=A.conf_share(t["postings"], sk["with_skills_n"]), n_postings=t["postings"], metric=f"skill:{t['skill']}",
                            evidence_ids=_ids(t["evidence_ids"])))
     if mix["work_mode_n"] >= 5:
         ids = [i for v in mix["work_mode_ids"].values() for i in v]
         out.append(Insight(finding=f"Among {mix['work_mode_n']} postings that state a work mode: {mix['onsite_share']:.0%} on-site, "
                                    f"{mix['hybrid_share']:.0%} hybrid, {mix['remote_share']:.0%} remote.",
                            confidence=A.conf_estimate(mix["work_mode_n"]), n_postings=mix["work_mode_n"], metric="work_mode", evidence_ids=_ids(ids)))
-    if mix["seniority_n"] >= 5:
-        out.append(Insight(finding=f"{mix['senior_share']:.0%} of the {mix['seniority_n']} postings that state a level ask for senior/lead profiles.",
+    if mix["seniority_n"] >= 10:
+        out.append(Insight(finding=f"{mix['senior_share']:.0%} of the {mix['seniority_n']} postings that state a level ask for senior/lead profiles "
+                                   f"(the other {d['n'] - mix['seniority_n']} state none, so this over-represents senior roles).",
                            confidence=A.conf_estimate(mix["seniority_n"]), n_postings=mix["seniority_n"], metric="seniority",
                            evidence_ids=_ids(mix["senior_ids"])))
     return out
@@ -416,6 +421,7 @@ def build_insights(m: dict, req: dict) -> list[Insight]:
 def write_brief(state):
     req, m, out = state["request"], state["metrics"], state["outlook"]
     s, sk, d = m["salary"], m["skills"], m["demand"]
+    loc_label = req["location"] + (f" (widened to all of {req['country_name']})" if state.get("retry_count", 0) >= 2 else "")
     postings_by_id = {p["id"]: p for p in state.get("postings", [])}
     insights = build_insights(m, req)
     top_skill_names = [t["skill"] for t in sk["top"]]
@@ -428,7 +434,7 @@ def write_brief(state):
 
     summary, title, lead = None, None, None
     if d["n"] > 0:
-        digest = {"role": req["role"], "location": req["location"], "postings": d["n"], "recent_14d_share": d["recent_14d_share"],
+        digest = {"role": req["role"], "location": loc_label, "postings": d["n"], "recent_14d_share": d["recent_14d_share"],
                   "employers": d["distinct_employers"], "top_employers": d["top_employers"][:3], "median_pay": s.get("median"),
                   "pay_range_middle_50": [s.get("p25"), s.get("p75")], "currency": s["currency"], "pay_disclosure_rate": s["disclosure_rate"],
                   "top_skills": top_skill_names[:10], "common_titles": common_titles, "outlook": out["label"]}
@@ -471,7 +477,7 @@ def write_brief(state):
     sources = {i: SourcePosting(title=postings_by_id[i]["title"], company=postings_by_id[i]["company"], url=postings_by_id[i]["url"],
                                 created=postings_by_id[i]["created"]) for i in cited if i in postings_by_id}
     brief = MarketBrief(
-        role=req["role"], location=req["location"], country=req["country_name"], summary=summary, insights=insights,
+        role=req["role"], location=loc_label, country=req["country_name"], summary=summary, insights=insights,
         recommendations=Recommendations(suggested_title=title, salary_band=band, salary_note=note, top_skills=lead),
         hiring_outlook=HiringOutlook(**out), run_notes=notes, sources=sources)
     from .render import to_markdown

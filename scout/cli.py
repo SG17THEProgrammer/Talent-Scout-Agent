@@ -5,6 +5,7 @@
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from langgraph.checkpoint.memory import MemorySaver
@@ -14,6 +15,7 @@ from .graph import build_graph
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--role", required=True)
     ap.add_argument("--location", required=True)
@@ -39,9 +41,9 @@ def main():
     if args.out:
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
-        (out / "brief.json").write_text(json.dumps(st["brief"], indent=2))
-        (out / "brief.md").write_text(st["markdown"])
-        (out / "questions.json").write_text(json.dumps(st["brief"]["run_notes"]["questions_asked"], indent=2))
+        (out / "brief.json").write_text(json.dumps(st["brief"], indent=2), encoding="utf-8")
+        (out / "brief.md").write_text(st["markdown"], encoding="utf-8")
+        (out / "questions.json").write_text(json.dumps(st["brief"]["run_notes"]["questions_asked"], indent=2), encoding="utf-8")
         print(f"\nSaved to {out}/")
 
 

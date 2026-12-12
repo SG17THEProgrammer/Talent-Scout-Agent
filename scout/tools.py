@@ -38,7 +38,7 @@ def _cache_get(params: dict):
     p = _cache_path(params)
     if p.exists() and (time.time() - p.stat().st_mtime) < config.CACHE_TTL_HOURS * 3600:
         try:
-            return json.loads(p.read_text())
+            return json.loads(p.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             return None
     return None
@@ -48,8 +48,8 @@ def _cache_set(params: dict, data: dict):
     try:
         p = _cache_path(params)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(data))
-    except OSError:
+        p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    except (OSError, ValueError):
         pass  # cache is best-effort (read-only filesystems etc.)
 
 

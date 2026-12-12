@@ -25,9 +25,14 @@ SKILL_ALIASES = {
 }
 
 
+# Umbrella phrases that describe the job, not a skill an employer screens for.
+GENERIC_SKILLS = {"data analysis", "analysis", "analytics", "data analytics", "reporting", "data science", "data",
+                  "business intelligence", "bi", "problem solving", "communication", "analytical skills", "data management"}
+
+
 def canon_skill(raw: str) -> str:
     s = re.sub(r"\s+", " ", raw.strip().strip(".,;:()[]")).lower()
-    if not s:
+    if not s or s in GENERIC_SKILLS:
         return ""
     if s in SKILL_ALIASES:
         return SKILL_ALIASES[s]
@@ -75,8 +80,11 @@ def downgrade(level: str) -> str:
 
 
 # ------------------------------------------------------------------ demand
-def demand_stats(postings: list[dict], now: datetime) -> dict:
+def demand_stats(postings: list[dict], now: datetime, window_days: int = 30) -> dict:
+    """Staleness is relative to the search window: a posting older than 70% of the window is 'stale'.
+    (A fixed 30-day rule can never fire when the search itself only returns the last 30 days.)"""
     n = len(postings)
+    stale_after = round(0.7 * window_days)
     ages = [a for a in (_age_days(p, now) for p in postings) if a is not None]
     companies = Counter(p["company"] for p in postings if p["company"] != "Unknown")
     tc = Counter((p["title"].lower(), p["company"].lower()) for p in postings)
@@ -86,7 +94,8 @@ def demand_stats(postings: list[dict], now: datetime) -> dict:
         "n": n,
         "dated_n": len(ages),
         "recent_14d_share": _share(sum(a <= 14 for a in ages), len(ages)),
-        "stale_30d_share": _share(sum(a > 30 for a in ages), len(ages)),
+        "stale_after_days": stale_after,
+        "stale_share": _share(sum(a > stale_after for a in ages), len(ages)),
         "median_age_days": round(statistics.median(ages), 1) if ages else None,
         "distinct_employers": len(companies),
         "top_employers": [{"employer": c, "postings": k} for c, k in top5],
@@ -158,7 +167,7 @@ def salary_stats(postings: list[dict], currency: str) -> dict:
 # ------------------------------------------------------------------ skills
 def skill_stats(postings: list[dict], extractions: dict[str, dict], top_k: int = 15) -> dict:
     counts, ids = Counter(), defaultdict(list)
-    base, per_posting = 0, []
+    base, per_posting = 0, []  # base = analysed postings; per_posting = skill counts of those naming >= 1 skill
     for p in postings:
         ex = extractions.get(p["id"])
         if not ex:
@@ -166,12 +175,14 @@ def skill_stats(postings: list[dict], extractions: dict[str, dict], top_k: int =
         base += 1
         found = {canon_skill(s) for s in ex.get("skills", [])}
         found.discard("")
-        per_posting.append(len(found))
+        if found:
+            per_posting.append(len(found))
         for s in found:  # a set -> each skill counted ONCE per posting
             counts[s] += 1
             ids[s].append(p["id"])
-    top = [{"skill": s, "postings": c, "share": _share(c, base), "evidence_ids": ids[s]} for s, c in counts.most_common(top_k)]
-    return {"base_n": base, "top": top, "avg_skills_per_posting": round(statistics.mean(per_posting), 2) if per_posting else 0,
+    with_skills = len(per_posting)  # snippets are truncated, so many postings name no skill at all
+    top = [{"skill": s, "postings": c, "share": _share(c, with_skills), "evidence_ids": ids[s]} for s, c in counts.most_common(top_k)]
+    return {"base_n": base, "with_skills_n": with_skills, "top": top, "avg_skills_per_posting": round(statistics.mean(per_posting), 2) if per_posting else 0,
             "heavy_stack_share": _share(sum(x >= 6 for x in per_posting), len(per_posting))}
 
 
@@ -202,27 +213,40 @@ def mix_stats(postings: list[dict], extractions: dict[str, dict]) -> dict:
 
 
 # ------------------------------------------------------------------ signal panel + baseline outlook
+MIN_BASE = 10  # a share computed on fewer postings than this is reported as None (insufficient data)
+
+
+def _ok(value, base, minimum=MIN_BASE):
+    return value if base >= minimum else None
+
+
 def build_signals(demand: dict, salary: dict, skills: dict, mix: dict) -> dict:
     """Flat panel of numeric signals the outlook is judged on. Keys here are the ONLY keys
-    the LLM may cite as 'drivers'."""
+    the LLM may cite as 'drivers'. Shares resting on a tiny base are None, and the *_known_n keys
+    expose each base so nothing is judged on thin evidence."""
     return {
         "posting_count": demand["n"],
         "recent_14d_share": demand["recent_14d_share"],
-        "stale_30d_share": demand["stale_30d_share"],
+        "stale_share": demand["stale_share"],
         "distinct_employers": demand["distinct_employers"],
         "top5_employer_share": demand["top5_share"],
         "repost_share": demand["repost_share"],
         "pay_disclosure_rate": salary["disclosure_rate"],
-        "pay_median_annual": salary.get("median"),
-        "pay_spread_ratio": salary.get("spread_ratio"),
+        "pay_known_n": salary["disclosed_n"],
+        "pay_median_annual": _ok(salary.get("median"), salary["disclosed_n"], 5),
+        "pay_spread_ratio": _ok(salary.get("spread_ratio"), salary["disclosed_n"], 8),
         "predicted_pay_share": salary["predicted_share"],
-        "avg_skills_per_posting": skills["avg_skills_per_posting"],
-        "heavy_stack_share": skills["heavy_stack_share"],
-        "senior_share": mix["senior_share"],
-        "remote_share": mix["remote_share"],
-        "hybrid_share": mix["hybrid_share"],
-        "onsite_share": mix["onsite_share"],
-        "permanent_share": mix["permanent_share"],
+        "skills_known_n": skills["with_skills_n"],
+        "avg_skills_per_posting": _ok(skills["avg_skills_per_posting"], skills["with_skills_n"]),
+        "heavy_stack_share": _ok(skills["heavy_stack_share"], skills["with_skills_n"]),
+        "seniority_known_n": mix["seniority_n"],
+        "senior_share": _ok(mix["senior_share"], mix["seniority_n"]),
+        "work_mode_known_n": mix["work_mode_n"],
+        "remote_share": _ok(mix["remote_share"], mix["work_mode_n"]),
+        "hybrid_share": _ok(mix["hybrid_share"], mix["work_mode_n"]),
+        "onsite_share": _ok(mix["onsite_share"], mix["work_mode_n"]),
+        "contract_known_n": mix["contract_n"],
+        "permanent_share": _ok(mix["permanent_share"], mix["contract_n"]),
     }
 
 
@@ -230,11 +254,14 @@ def baseline_outlook(sig: dict) -> tuple[str, dict]:
     """Transparent rule-based cross-check for the LLM's judgement.
     competition = many employers chasing the same profile; scarcity = signs roles are hard to close."""
     comp = sum([sig["posting_count"] >= 100, sig["distinct_employers"] >= 40, sig["recent_14d_share"] >= 0.6])
-    scar = sum([sig["stale_30d_share"] >= 0.4, sig["repost_share"] >= 0.3, sig["heavy_stack_share"] >= 0.3,
-                sig["senior_share"] >= 0.4, (sig["pay_spread_ratio"] or 0) >= 0.6])
+    z = lambda k: sig[k] or 0  # None (insufficient data) counts as "no signal"
+    scar = sum([z("stale_share") >= 0.4, z("repost_share") >= 0.3, z("heavy_stack_share") >= 0.3,
+                z("senior_share") >= 0.4, z("pay_spread_ratio") >= 0.6])
     label = "Hard to fill" if scar >= 3 else "Competitive" if (comp >= 2 or scar >= 2) else "Favourable"
     return label, {"competition_points": comp, "scarcity_points": scar}
 
 
-def outlook_confidence(n: int) -> str:
-    return "High" if n >= 40 else "Medium" if n >= 15 else "Low"
+def outlook_confidence(sig: dict, agrees_with_baseline: bool) -> str:
+    """Never 'High': the outlook rests on demand-side evidence only (supply is unmeasured).
+    Medium needs >= 30 postings AND the model agreeing with the rule-based cross-check; otherwise Low."""
+    return "Medium" if sig["posting_count"] >= 30 and agrees_with_baseline else "Low"

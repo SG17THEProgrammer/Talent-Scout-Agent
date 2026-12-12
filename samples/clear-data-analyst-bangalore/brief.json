@@ -1,0 +1,400 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "country": "India",
+  "summary": "The Bangalore market shows 32 active postings across 28 employers. With a 0.375 share of new roles in the last 14 days and a median pay of 1450000 INR, the hiring outlook is competitive.",
+  "insights": [
+    {
+      "finding": "32 relevant postings analysed; 38% posted in the last 14 days and 56% older than 21 days, from 28 employers.",
+      "confidence": "High",
+      "n_postings": 32,
+      "metric": "demand",
+      "evidence_ids": [
+        "5987239980",
+        "5988869393",
+        "5988869388",
+        "5953983084",
+        "5982300432",
+        "5994272064",
+        "5894842130",
+        "5894842018",
+        "5931827287",
+        "5911188255",
+        "5998129921",
+        "5904039341",
+        "5963426855",
+        "5955679358",
+        "5977340054",
+        "5994796228",
+        "5973688800",
+        "5975769179",
+        "5985679721",
+        "5966113097",
+        "5897053041",
+        "5971089456",
+        "5953183229",
+        "5916492489",
+        "5985301223",
+        "5900348799",
+        "5991321419",
+        "5953191582",
+        "5952701594",
+        "5930839396",
+        "5996269173",
+        "6000805095"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: TE Connectivity (3), Eurofins GSC IT DC (2), Fresenius Medical Care (2), ascendion (1), PrimeTalentBridge (1) - together 28% of postings.",
+      "confidence": "Low",
+      "n_postings": 9,
+      "metric": "top_employers",
+      "evidence_ids": [
+        "5994272064",
+        "5894842130",
+        "5894842018",
+        "5988869393",
+        "5988869388",
+        "5953191582",
+        "5952701594",
+        "5987239980",
+        "5953983084"
+      ]
+    },
+    {
+      "finding": "Only 3% of postings state pay (1 of 32).",
+      "confidence": "High",
+      "n_postings": 32,
+      "metric": "pay_disclosure",
+      "evidence_ids": [
+        "5985679721"
+      ]
+    },
+    {
+      "finding": "AI is named in 5 of the 12 postings whose text lists skills (42%); 20 truncated snippets named none.",
+      "confidence": "Low",
+      "n_postings": 5,
+      "metric": "skill:AI",
+      "evidence_ids": [
+        "5988869393",
+        "5988869388",
+        "5911188255",
+        "5977340054",
+        "5897053041"
+      ]
+    },
+    {
+      "finding": "SQL is named in 2 of the 12 postings whose text lists skills (17%); 20 truncated snippets named none.",
+      "confidence": "Low",
+      "n_postings": 2,
+      "metric": "skill:SQL",
+      "evidence_ids": [
+        "5955679358",
+        "5975769179"
+      ]
+    },
+    {
+      "finding": "Databricks is named in 2 of the 12 postings whose text lists skills (17%); 20 truncated snippets named none.",
+      "confidence": "Low",
+      "n_postings": 2,
+      "metric": "skill:Databricks",
+      "evidence_ids": [
+        "5985679721",
+        "6000805095"
+      ]
+    },
+    {
+      "finding": "Power Platform is named in 1 of the 12 postings whose text lists skills (8%); 20 truncated snippets named none.",
+      "confidence": "Low",
+      "n_postings": 1,
+      "metric": "skill:Power Platform",
+      "evidence_ids": [
+        "5988869388"
+      ]
+    },
+    {
+      "finding": "Tableau is named in 1 of the 12 postings whose text lists skills (8%); 20 truncated snippets named none.",
+      "confidence": "Low",
+      "n_postings": 1,
+      "metric": "skill:Tableau",
+      "evidence_ids": [
+        "5931827287"
+      ]
+    },
+    {
+      "finding": "Among 5 postings that state a work mode: 40% on-site, 40% hybrid, 20% remote.",
+      "confidence": "Low",
+      "n_postings": 5,
+      "metric": "work_mode",
+      "evidence_ids": [
+        "5953983084",
+        "5996269173",
+        "5911188255",
+        "5963426855",
+        "5971089456"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": null,
+    "salary_note": "Only 1 postings state pay - not enough to recommend a salary band.",
+    "top_skills": [
+      "AI",
+      "SQL",
+      "Databricks",
+      "Power Platform",
+      "Tableau",
+      "Power BI"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "The role is competitive due to a high number of distinct employers actively hiring relative to the total posting count and a very high stale share, indicating difficulty in fulfilling positions quickly.",
+    "drivers": [
+      {
+        "signal": "posting_count",
+        "value": 32.0
+      },
+      {
+        "signal": "distinct_employers",
+        "value": 28.0
+      },
+      {
+        "signal": "stale_share",
+        "value": 0.562
+      }
+    ],
+    "caveats": [
+      "The sample size for pay, seniority, work mode, and contract type is too small to provide meaningful insight into the broader market conditions.",
+      "The low pay disclosure rate limits the ability to assess compensation-based competitiveness."
+    ],
+    "confidence": "Low",
+    "baseline_label": "Favourable",
+    "basis": "Based on job-posting evidence only (demand side). Candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "postings_found": 197,
+    "postings_after_dedupe": 156,
+    "postings_relevant": 46,
+    "postings_analysed": 32,
+    "broaden_retries_used": 2,
+    "api_calls": 10,
+    "assumptions": [
+      "Searched for Data Analyst roles in Bangalore, India.",
+      "Search broadened (retry 1): date range widened to 90 days and synonyms added (only 6 relevant postings).",
+      "Search broadened (retry 2): location widened to country level (only 13 relevant postings) - results may not be location-specific."
+    ],
+    "warnings": [
+      "Jobs API: Adzuna failed after retries (UnicodeEncodeError: 'charmap' codec can't encode character '\\u25cf' in position 18062: character maps to <undefined>) (query 'Data Analyst')",
+      "Jobs API: Adzuna failed after retries (UnicodeEncodeError: 'charmap' codec can't encode character '\\u2705' in position 16855: character maps to <undefined>) (query 'Data Engineer')",
+      "Jobs API: Adzuna failed after retries (UnicodeEncodeError: 'charmap' codec can't encode character '\\u2192' in position 2566: character maps to <undefined>) (query 'Data Analyst')",
+      "Outlook cross-check: model said 'Competitive', rule-based baseline says 'Favourable'."
+    ],
+    "limitations": [
+      "Adzuna returns truncated descriptions, so skills reflect the snippet, not the full ad.",
+      "Hiring outlook uses demand-side evidence only; candidate supply is not measured.",
+      "Site-estimated (predicted) salaries are excluded from pay statistics.",
+      "Free-tier caps limit the number of postings analysed; see warnings."
+    ],
+    "models_used": [
+      "gemini"
+    ]
+  },
+  "sources": {
+    "5998129921": {
+      "title": "Business Data Analyst",
+      "company": "TD Synnex",
+      "url": "https://www.adzuna.in/details/5998129921?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T22:25:17Z"
+    },
+    "5994796228": {
+      "title": "PM Business Data Analyst - Single Aisle Programme",
+      "company": "Airbus",
+      "url": "https://www.adzuna.in/details/5994796228?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-08T22:18:14Z"
+    },
+    "5897053041": {
+      "title": "Analyst - Business Data Services 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/5897053041?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-09-24T21:17:55Z"
+    },
+    "5975769179": {
+      "title": "Business Analyst - Data & Analytics",
+      "company": "RADcube - A NLogix Company",
+      "url": "https://www.adzuna.in/details/5975769179?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-23T10:25:01Z"
+    },
+    "5987239980": {
+      "title": "Data Analyst",
+      "company": "ascendion",
+      "url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-03T09:43:44Z"
+    },
+    "5971089456": {
+      "title": "SME Task Creator \u2013 Data, Business & BI Analysts - India",
+      "company": "TransPerfect",
+      "url": "https://www.adzuna.in/details/5971089456?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-19T10:17:27Z"
+    },
+    "5900348799": {
+      "title": "Sr Data Analytics Specialist",
+      "company": "Orange Business",
+      "url": "https://www.adzuna.in/details/5900348799?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-09-27T11:04:21Z"
+    },
+    "5953191582": {
+      "title": "Specialist Data Analytics",
+      "company": "Fresenius Medical Care",
+      "url": "https://www.adzuna.in/details/5953191582?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-04T22:07:52Z"
+    },
+    "5985679721": {
+      "title": "Business Analyst \u2013 Data Marketplace & Databricks",
+      "company": "Zorba Consulting India",
+      "url": "https://www.adzuna.in/details/5985679721?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-02T09:39:55Z"
+    },
+    "5985301223": {
+      "title": "Data Analytics Specialist",
+      "company": "Learntastic",
+      "url": "https://www.adzuna.in/details/5985301223?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-02T02:19:02Z"
+    },
+    "5973688800": {
+      "title": "Lead Data Business Analyst - Wealth Data Strategy",
+      "company": "Citigroup",
+      "url": "https://www.adzuna.in/details/5973688800?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-21T12:35:11Z"
+    },
+    "5953183229": {
+      "title": "Business Intelligence Analyst (Hotel Revenue Data)",
+      "company": "Amex",
+      "url": "https://www.adzuna.in/details/5953183229?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-04T22:05:29Z"
+    },
+    "5966113097": {
+      "title": "Business Analyst - Data Sov/Data Privacy",
+      "company": "Capco",
+      "url": "https://www.adzuna.in/details/5966113097?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-14T22:38:22Z"
+    },
+    "5911188255": {
+      "title": "Data Analyst - Analytics Engineering & AI",
+      "company": "ThermoFisher Scientific",
+      "url": "https://www.adzuna.in/details/5911188255?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-10-04T11:54:03Z"
+    },
+    "5977340054": {
+      "title": "Business Data Analyst - Corporate Functions Technology",
+      "company": "M&G Global Services",
+      "url": "https://www.adzuna.in/details/5977340054?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T22:31:38Z"
+    },
+    "6000805095": {
+      "title": "Data Analyst - Databricks & Power BI",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6000805095?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-12T12:46:17Z"
+    },
+    "5916492489": {
+      "title": "Data & Analytics Specialist",
+      "company": "Leading Edge",
+      "url": "https://www.adzuna.in/details/5916492489?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-10-07T13:20:10Z"
+    },
+    "5953983084": {
+      "title": "Data Analyst / Business Intelligence Developer",
+      "company": "PrimeTalentBridge",
+      "url": "https://www.adzuna.in/details/5953983084?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-05T13:33:33Z"
+    },
+    "5952701594": {
+      "title": "Specialist Data Analytics",
+      "company": "Fresenius Medical Care",
+      "url": "https://www.adzuna.in/details/5952701594?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-04T12:04:10Z"
+    },
+    "5988869388": {
+      "title": "BI/Data Analyst - Power Platform",
+      "company": "Eurofins GSC IT DC",
+      "url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-04T07:24:41Z"
+    },
+    "5994272064": {
+      "title": "ANALYST DATA & INSIGHTS",
+      "company": "TE Connectivity",
+      "url": "https://www.adzuna.in/details/5994272064?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-08T12:45:59Z"
+    },
+    "5904039341": {
+      "title": "Business Data Analyst",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/5904039341?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-09-30T21:11:52Z"
+    },
+    "5931827287": {
+      "title": "Marketing Data Analyst",
+      "company": "Cross Border Talents",
+      "url": "https://www.adzuna.in/details/5931827287?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-10-17T12:53:41Z"
+    },
+    "5991321419": {
+      "title": "Data Scientist / Data Analytics Specialist",
+      "company": "Topcoder",
+      "url": "https://www.adzuna.in/details/5991321419?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-05T22:12:55Z"
+    },
+    "5982300432": {
+      "title": "Data Analyst",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-29T09:41:51Z"
+    },
+    "5963426855": {
+      "title": "Senior Business Data Analyst",
+      "company": "DNEG",
+      "url": "https://www.adzuna.in/details/5963426855?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-12T22:00:12Z"
+    },
+    "5988869393": {
+      "title": "Senior Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-04T07:24:41Z"
+    },
+    "5894842018": {
+      "title": "ANALYST DATA & INSIGHTS III",
+      "company": "TE Connectivity",
+      "url": "https://www.adzuna.in/details/5894842018?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-09-23T11:15:16Z"
+    },
+    "5996269173": {
+      "title": "Lead Specialist - Data Analytics & Insight (Claims Analysis)",
+      "company": "Marsh McLennan",
+      "url": "https://www.adzuna.in/details/5996269173?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T22:29:47Z"
+    },
+    "5955679358": {
+      "title": "Senior Business Data Analyst",
+      "company": "VerbaFloAI",
+      "url": "https://www.adzuna.in/details/5955679358?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-06T18:34:23Z"
+    },
+    "5894842130": {
+      "title": "ANALYST DATA & INSIGHTS II",
+      "company": "TE Connectivity",
+      "url": "https://www.adzuna.in/details/5894842130?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-09-23T11:15:18Z"
+    },
+    "5930839396": {
+      "title": "Specialist, SAP Data Analytics",
+      "company": "MSD",
+      "url": "https://www.adzuna.in/details/5930839396?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-10-16T21:33:54Z"
+    }
+  },
+  "attribution": "Job data: The Adzuna API (https://www.adzuna.com)"
+}
