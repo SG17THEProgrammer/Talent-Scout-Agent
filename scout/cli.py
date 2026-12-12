@@ -1,0 +1,49 @@
+"""Command-line runner. Used to produce the two sample runs.
+
+  python -m scout.cli --role "Data Analyst" --location "Bangalore" --out samples/clear-data-analyst-bangalore
+  python -m scout.cli --role "Engineer" --location "Texas" --out samples/ambiguous-engineer-texas
+"""
+import argparse
+import json
+from pathlib import Path
+
+from langgraph.checkpoint.memory import MemorySaver
+
+from . import runner
+from .graph import build_graph
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--role", required=True)
+    ap.add_argument("--location", required=True)
+    ap.add_argument("--details", default="")
+    ap.add_argument("--out", default="")
+    args = ap.parse_args()
+
+    graph, tid = build_graph(MemorySaver()), runner.new_thread_id()
+    stream = runner.start(graph, tid, args.role, args.location, args.details)
+    while True:
+        for node, upd in stream:
+            for line in upd.get("trace", []):
+                print(f"[{node}] {line}")
+        paused = runner.pending_questions(graph, tid)
+        if not paused:
+            break
+        print("\nThe agent needs more information:")
+        answers = [input(f"  {i}. {q}\n     > ") for i, q in enumerate(paused["questions"], 1)]
+        stream = runner.resume(graph, tid, answers)
+
+    st = runner.final_values(graph, tid)
+    print("\n" + st["markdown"])
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "brief.json").write_text(json.dumps(st["brief"], indent=2))
+        (out / "brief.md").write_text(st["markdown"])
+        (out / "questions.json").write_text(json.dumps(st["brief"]["run_notes"]["questions_asked"], indent=2))
+        print(f"\nSaved to {out}/")
+
+
+if __name__ == "__main__":
+    main()

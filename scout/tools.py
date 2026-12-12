@@ -1,0 +1,123 @@
+"""The jobs API exposed as a LangChain tool (Adzuna).
+
+Design notes
+- The tool NEVER raises for API problems; it returns {"error": ...} so the agent can adapt.
+- Responses are cached on disk so development/testing doesn't burn the free quota.
+- Postings are normalised to one flat shape here, so the rest of the code never sees raw Adzuna JSON.
+"""
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+import requests
+from langchain_core.tools import tool
+from pydantic import BaseModel, Field
+
+from . import config
+
+BASE = "https://api.adzuna.com/v1/api/jobs"
+
+
+class SearchJobsInput(BaseModel):
+    what: str = Field(description="Job title keywords, e.g. 'data analyst'. One title variant per call.")
+    where: str = Field(default="", description="City or region, e.g. 'Bangalore'. Empty string = whole country.")
+    country: str = Field(default="us", description="Adzuna country code, e.g. 'us', 'in', 'gb'.")
+    max_days_old: int = Field(default=30, description="Only postings newer than this many days.")
+    page: int = Field(default=1, description="Result page, starting at 1.")
+    results_per_page: int = Field(default=50, description="Max 50.")
+
+
+def _cache_path(params: dict) -> Path:
+    key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:24]
+    return Path(config.CACHE_DIR) / f"{key}.json"
+
+
+def _cache_get(params: dict):
+    p = _cache_path(params)
+    if p.exists() and (time.time() - p.stat().st_mtime) < config.CACHE_TTL_HOURS * 3600:
+        try:
+            return json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
+            return None
+    return None
+
+
+def _cache_set(params: dict, data: dict):
+    try:
+        p = _cache_path(params)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data))
+    except OSError:
+        pass  # cache is best-effort (read-only filesystems etc.)
+
+
+def _normalise(r: dict, query: str) -> dict:
+    return {
+        "id": str(r.get("id", "")),
+        "title": (r.get("title") or "").strip(),
+        "company": ((r.get("company") or {}).get("display_name") or "Unknown").strip(),
+        "location": ((r.get("location") or {}).get("display_name") or "").strip(),
+        "description": (r.get("description") or "").strip(),   # Adzuna returns a truncated snippet
+        "url": r.get("redirect_url") or "",
+        "created": r.get("created") or "",
+        "salary_min": r.get("salary_min"),
+        "salary_max": r.get("salary_max"),
+        "salary_predicted": str(r.get("salary_is_predicted", "0")) == "1",
+        "contract_type": r.get("contract_type") or "",   # permanent / contract
+        "contract_time": r.get("contract_time") or "",   # full_time / part_time
+        "category": ((r.get("category") or {}).get("label") or ""),
+        "query": query,
+    }
+
+
+@tool(args_schema=SearchJobsInput)
+def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 30,
+                page: int = 1, results_per_page: int = 50) -> dict:
+    """Search real job postings on Adzuna. Returns {'postings': [...], 'total_available': int}
+    or {'error': str}. Call once per title variant; use page 2+ only if more results are needed."""
+    app_id, app_key = os.getenv("ADZUNA_APP_ID"), os.getenv("ADZUNA_APP_KEY")
+    if not app_id or not app_key:
+        return {"error": "ADZUNA_APP_ID / ADZUNA_APP_KEY not set", "fatal": True, "postings": []}
+
+    params = {
+        "what": what, "where": where, "max_days_old": max(1, int(max_days_old)),
+        "results_per_page": min(max(1, int(results_per_page)), 50),
+        "content-type": "application/json",
+    }
+    params = {k: v for k, v in params.items() if v != ""}
+    country = (country or "us").lower()
+    cache_key = {**params, "country": country, "page": page}
+
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return {**cached, "from_cache": True}
+
+    url = f"{BASE}/{country}/search/{max(1, int(page))}"
+    last_err = ""
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, params={**params, "app_id": app_id, "app_key": app_key}, timeout=20)
+            if resp.status_code in (401, 403):
+                return {"error": f"Adzuna auth error ({resp.status_code}) - check keys", "fatal": True, "postings": []}
+            if resp.status_code == 429 or resp.status_code >= 500:
+                last_err = f"HTTP {resp.status_code}"
+                time.sleep(min(float(resp.headers.get("Retry-After", 2 ** (attempt + 1))), 15))
+                continue
+            if resp.status_code != 200:
+                return {"error": f"HTTP {resp.status_code}: {resp.text[:120]}", "postings": []}
+            data = resp.json()
+            out = {
+                "postings": [_normalise(r, what) for r in data.get("results", [])],
+                "total_available": int(data.get("count", 0)),
+            }
+            _cache_set(cache_key, out)
+            return {**out, "from_cache": False}
+        except requests.Timeout:
+            last_err = "timeout"
+            time.sleep(2 ** attempt)
+        except (requests.RequestException, ValueError) as exc:
+            last_err = f"{type(exc).__name__}: {str(exc)[:100]}"
+            time.sleep(2 ** attempt)
+    return {"error": f"Adzuna failed after retries ({last_err})", "postings": []}
