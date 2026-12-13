@@ -105,6 +105,9 @@ def run_stream(stream, rec):
                 for ev in upd.get("events", []):
                     rec["events"].append(ev)
                     render_event(ev, expander=False)
+                    rec["metrics"] = vals.get("metrics")
+                    rec["postings"] = vals.get("postings")
+                    rec["extractions"] = vals.get("extractions")
                 history.save(rec)
             pending = runner.pending_questions(graph, rec["id"])
             status.update(label="Paused - waiting for your answers" if pending else "Finished", state="complete")

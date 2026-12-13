@@ -21,8 +21,8 @@ GROQ_RPM = _int("GROQ_RPM", 20)
 LLM_ATTEMPTS = _int("LLM_ATTEMPTS", 3)  # attempts per provider before falling back
 
 # --- agent budget (protects the free tiers) ---------------------------------
-MAX_POSTINGS_ANALYSED = _int("MAX_POSTINGS_ANALYSED", 300)  # hard cap sent to the LLM
-BATCH_SIZE = _int("BATCH_SIZE", 25)           # postings per LLM extraction call
+MAX_POSTINGS_ANALYSED = _int("MAX_POSTINGS_ANALYSED", 200)  # hard cap sent to the LLM
+BATCH_SIZE = _int("BATCH_SIZE", 40)           # postings per LLM extraction call
 MIN_POSTINGS = _int("MIN_POSTINGS", 30)       # below this -> broaden the search
 MAX_BROADEN_RETRIES = 2                       # spec: at most 2 retries
 MAX_API_CALLS = _int("MAX_API_CALLS", 15)     # Adzuna calls per run (whole run)
