@@ -14,9 +14,9 @@ def _cfg(thread_id):
     return {"configurable": {"thread_id": thread_id}}
 
 
-def start(graph, thread_id, role, location, details=""):
+def start(graph, thread_id, role, location, details="", country_hint=""):
     """Yields (node_name, update_dict) as each node finishes."""
-    yield from _stream(graph, thread_id, {"role": role, "location": location, "details": details})
+    yield from _stream(graph, thread_id, {"role": role, "location": location, "details": details, "country_hint": country_hint})
 
 
 def resume(graph, thread_id, answers):

@@ -14,6 +14,7 @@ class ScoutState(TypedDict, total=False):
     role: str                 # e.g. "Engineer"
     location: str             # e.g. "Texas"
     details: str              # optional free text: seniority, remote, currency...
+    country_hint: str         # optional explicit country code chosen in the UI (beats auto-detection)
 
     # ---- 2. clarification loop
     assessment: dict          # latest RequestAssessment (is_clear, questions, ...)
@@ -48,3 +49,4 @@ class ScoutState(TypedDict, total=False):
     warnings: Annotated[list[str], operator.add]
     models_used: Annotated[list[str], operator.add]
     trace: Annotated[list[str], operator.add]   # human-readable progress lines for the UI
+    events: Annotated[list[dict], operator.add]  # rich 'what happened + why' records per step (UI walkthrough)

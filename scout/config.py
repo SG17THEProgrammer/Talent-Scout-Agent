@@ -28,7 +28,7 @@ MAX_BROADEN_RETRIES = 2                       # spec: at most 2 retries
 MAX_API_CALLS = _int("MAX_API_CALLS", 10)     # Adzuna calls per run (whole run)
 MAX_FETCH_ROUNDS = 4                          # agent<->tool loops per fetch phase
 MAX_CLARIFY_ROUNDS = 2                        # clarification rounds before proceeding with assumptions
-DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "us")
+DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")
 
 # --- Adzuna ------------------------------------------------------------------
 CACHE_DIR = os.getenv("CACHE_DIR", ".cache/adzuna")
