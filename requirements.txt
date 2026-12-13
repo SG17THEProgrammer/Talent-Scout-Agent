@@ -7,3 +7,4 @@ requests>=2.31
 python-dotenv>=1.0
 streamlit>=1.40
 pytest>=8.0
+snowballstemmer>=2.2

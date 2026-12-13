@@ -168,8 +168,7 @@ def clarify(state):
 
 
 # =========================================================== 3. plan the search
-PLAN_SYSTEM = """You plan a job-postings search. Give 2-4 title variants (most important first; include common synonyms
-that are the SAME job, never a different role), a location string for the API, max_days_old (usually 30), and a target
+PLAN_SYSTEM = """You plan a job-postings search. Give 2-4 title variants (most important first; include common synonyms and spelling forms used for the SAME job (e.g. for 'Software Engineer': 'Software Developer') , never a different role), a location string for the API, max_days_old (usually 30), and a target
 number of postings (60-120)."""
 
 
@@ -303,20 +302,11 @@ def route_after_tools(state):
 
 # =========================================================== 5. dedupe + relevance
 _STOP = {"and", "the", "of", "for", "a", "an", "in", "at", "to", "-", "/", "&"}
-_CANON = {"engineering": "engineer", "developer": "engineer", "development": "engineer", "developing": "engineer",
-          "programmer": "engineer", "analytics": "analyst", "analysis": "analyst"}
-
+import snowballstemmer
+_stem = snowballstemmer.stemmer("english").stemWord
 
 def _tokens(s):
-    out = set()
-    for t in re.findall(r"[a-z0-9\+#\.]+", s.lower()):
-        if t in _STOP:
-            continue
-        t = _CANON.get(t, t)
-        if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
-            t = t[:-1]
-        out.add(_CANON.get(t, t))
-    return out
+    return {_stem(t) for t in re.findall(r"[a-z0-9\+#\.]+", s.lower()) if t not in _STOP}
 
 
 def is_relevant(title: str, role: str, variants: list[str]) -> bool:

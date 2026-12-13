@@ -13,6 +13,8 @@ from scout import config, history, runner
 from scout.graph import build_graph
 from scout.nodes import SIGNAL_GLOSSARY
 
+from scout import config, history, runner
+
 st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="wide")
 
 NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search",
