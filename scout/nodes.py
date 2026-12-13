@@ -158,8 +158,9 @@ def clarify(state):
     if isinstance(answers, dict):
         answers = [answers.get(q, "") for q in questions]
     answers = list(answers or [])
-    pairs = [{"question": q, "answer": (answers[i] if i < len(answers) else "").strip()} for i, q in enumerate(questions)]
-    return {"clarifications": pairs, "clarification_round": state.get("clarification_round", 0) + 1,
+    rnd = state.get("clarification_round", 0) + 1
+    pairs = [{"question": q, "answer": (answers[i] if i < len(answers) else "").strip(), "round": rnd} for i, q in enumerate(questions)]
+    return {"clarifications": pairs, "clarification_round": rnd,
             "trace": [f"Received {sum(bool(p['answer']) for p in pairs)} answer(s) from the user"],
             "events": [_ev("clarify", "You answered the clarifying questions", "Answers added to the request; re-checking clarity",
                            {"Q&A": [f"{p['question']} -> {p['answer'] or '(no answer)'}" for p in pairs]},
@@ -237,10 +238,10 @@ def route_after_agent(state):
 
 
 def run_tools(state):
-    """Executes every tool call (ALWAYS answers each one, so the message history stays valid).
-    Guardrails: country is forced to the resolved country; total API calls are budgeted."""
+    """Executes every tool call (ALWAYS answers each one). The model picks the query; Python pages through results.
+    Guardrails: country forced to the resolved country; total API calls budgeted."""
     last, req = state["messages"][-1], state["request"]
-    calls, out_msgs, new, trace, warnings, events = state.get("api_calls", 0), [], [], [], [], []
+    calls, out_msgs, new, trace, warnings, events, coverage = state.get("api_calls", 0), [], [], [], [], [], []
     for tc in last.tool_calls:
         if tc["name"] != "search_jobs":
             out_msgs.append(ToolMessage(json.dumps({"error": "unknown tool"}), tool_call_id=tc["id"]))
@@ -250,33 +251,49 @@ def run_tools(state):
             events.append(_ev("run_tools", "Jobs API call skipped", "API call budget reached",
                               {"Budget": f"{config.MAX_API_CALLS} calls per run"}))
             continue
-        args = {**tc["args"], "country": req["country"]}
-        res = search_jobs.invoke(args)
-        calls += 1
-        label = f"Jobs API call: '{args.get('what')}' in '{args.get('where') or 'whole country'}'"
-        if res.get("error"):
-            warnings.append(f"Jobs API: {res['error']} (query '{args.get('what')}')")
-            trace.append(f"Jobs API error for '{args.get('what')}': {res['error']}")
-            out_msgs.append(ToolMessage(json.dumps({"error": res["error"]}), tool_call_id=tc["id"]))
-            events.append(_ev("run_tools", label, "FAILED - the agent continues without this query",
-                              {"Error": res["error"], "Query sent": args}))
-            if res.get("fatal"):
-                calls = config.MAX_API_CALLS  # no point retrying with bad credentials
-            continue
-        posts = res["postings"]
-        new.extend(posts)
-        trace.append(f"Fetched {len(posts)} postings for '{args.get('what')}' in '{args.get('where') or 'country-wide'}' "
-                     f"({res.get('total_available', '?')} exist{', cached' if res.get('from_cache') else ''})")
-        out_msgs.append(ToolMessage(json.dumps({"returned": len(posts), "total_available": res.get("total_available"),
-                                                "sample_titles": [p["title"] for p in posts[:4]]}), tool_call_id=tc["id"]))
-        events.append(_ev("run_tools", label, f"Got {len(posts)} postings ({res.get('total_available', '?')} match on Adzuna)",
-                          {"Query sent": args, "Matching on Adzuna in total": res.get("total_available"),
-                           "Returned in this call": len(posts), "Served from local cache": bool(res.get("from_cache")),
-                           "API calls used so far": f"{calls} of {config.MAX_API_CALLS}"},
-                          tables=[(f"First {min(5, len(posts))} of {len(posts)} returned postings", [_row(p) for p in posts[:5]])],
-                          why="Adzuna returns at most 50 postings per page, ordered by relevance to the query. Only a sample is shown here; "
-                              "all of them go to the next step."))
-    return {"messages": out_msgs, "raw_postings": new, "api_calls": calls, "warnings": warnings, "trace": trace, "events": events}
+        base = {**tc["args"], "country": req["country"]}
+        first = int(base.get("page", 1) or 1)
+        got, total, err = [], None, None
+        for page in range(first, first + config.PAGES_PER_VARIANT):
+            if calls >= config.MAX_API_CALLS:
+                break
+            args = {**base, "page": page}
+            res = search_jobs.invoke(args)
+            calls += 1
+            label = f"Jobs API call: '{args.get('what')}' in '{args.get('where') or 'whole country'}' (page {page})"
+            if res.get("error"):
+                err = res["error"]
+                warnings.append(f"Jobs API: {err} (query '{args.get('what')}')")
+                trace.append(f"Jobs API error for '{args.get('what')}': {err}")
+                events.append(_ev("run_tools", label, "FAILED - the agent continues without this page", {"Error": err, "Query sent": args}))
+                if res.get("fatal"):
+                    calls = config.MAX_API_CALLS  # bad credentials: stop retrying
+                break
+            posts = res["postings"]
+            got.extend(posts)
+            total = res.get("total_available", total)
+            trace.append(f"Fetched {len(posts)} postings for '{args.get('what')}' page {page} "
+                         f"({total if total is not None else '?'} exist{', cached' if res.get('from_cache') else ''})")
+            events.append(_ev("run_tools", label, f"Got {len(posts)} postings ({total if total is not None else '?'} match on Adzuna)",
+                              {"Query sent": args, "Matching on Adzuna in total": total, "Returned in this call": len(posts),
+                               "Served from local cache": bool(res.get("from_cache")),
+                               "API calls used so far": f"{calls} of {config.MAX_API_CALLS}"},
+                              tables=[(f"First {min(5, len(posts))} of {len(posts)} returned postings", [_row(p) for p in posts[:5]])] if page == first else [],
+                              why="Adzuna returns at most 50 postings per page, most relevant first. Python keeps paging (up to "
+                                  f"{config.PAGES_PER_VARIANT} pages per title) until the results run out or the API budget is hit."))
+            if len(posts) < 50 or len(got) >= (total or 0):
+                break
+        new.extend(got)
+        if err and not got:
+            out_msgs.append(ToolMessage(json.dumps({"error": err}), tool_call_id=tc["id"]))
+        else:
+            out_msgs.append(ToolMessage(json.dumps({"returned": len(got), "total_available": total,
+                                                    "sample_titles": [p["title"] for p in got[:4]]}), tool_call_id=tc["id"]))
+            if total and len(got) < total:
+                coverage.append(f"Coverage: Adzuna reports {total} postings matching '{base.get('what')}'; fetched the {len(got)} "
+                                f"most relevant (API budget / page limit).")
+    return {"messages": out_msgs, "raw_postings": new, "api_calls": calls, "warnings": warnings,
+            "assumptions": coverage, "trace": trace, "events": events}
 
 
 def route_after_tools(state):
@@ -286,40 +303,61 @@ def route_after_tools(state):
 
 # =========================================================== 5. dedupe + relevance
 _STOP = {"and", "the", "of", "for", "a", "an", "in", "at", "to", "-", "/", "&"}
+_CANON = {"engineering": "engineer", "developer": "engineer", "development": "engineer", "developing": "engineer",
+          "programmer": "engineer", "analytics": "analyst", "analysis": "analyst"}
 
 
 def _tokens(s):
-    return {t.rstrip("s") for t in re.findall(r"[a-z0-9\+#\.]+", s.lower()) if t not in _STOP}
+    out = set()
+    for t in re.findall(r"[a-z0-9\+#\.]+", s.lower()):
+        if t in _STOP:
+            continue
+        t = _CANON.get(t, t)
+        if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+            t = t[:-1]
+        out.add(_CANON.get(t, t))
+    return out
 
 
 def is_relevant(title: str, role: str, variants: list[str]) -> bool:
+    """LOOSE pre-filter (stem + synonyms). Only removes clearly unrelated titles; the LLM makes the final semantic call."""
     tt = _tokens(title)
     for v in [role] + variants:
         vt = _tokens(v)
-        if vt and vt <= tt:
+        if not vt:
+            continue
+        score = len(vt & tt) / len(vt)
+        if score > 0.5 or (len(vt) == 1 and score == 1):
             return True
-    rt = _tokens(role)
-    return bool(rt) and len(rt & tt) / len(rt) >= 0.6
+    return False
 
 
 def dedupe(state):
     raw, req, plan = state.get("raw_postings", []), state["request"], state["search_plan"]
-    seen_id, seen_key, uniq, dup_rows, irrelevant = set(), set(), [], [], []
+    kept_id, kept_key, uniq, dup_rows, irrelevant = {}, {}, [], [], []
     for p in raw:
         key = (p["title"].lower(), p["company"].lower(), p["location"].lower())
-        if not p["id"] or p["id"] in seen_id or key in seen_key:
-            if len(dup_rows) < 5:
-                dup_rows.append({**_row(p), "why removed": "same posting id" if p["id"] in seen_id else "same title + company + location"})
+        orig, why = None, ""
+        if not p["id"]:
+            why = "no posting id"
+        elif p["id"] in kept_id:
+            orig, why = kept_id[p["id"]], "same posting id (returned by more than one search)"
+        elif key in kept_key:
+            orig, why = kept_key[key], "same title + company + location"
+        if why:
+            if len(dup_rows) < 3:
+                dup_rows.append({"removed copy": f"{p['title']} - {p['company']} ({p['location']}, {p['created'][:10]})",
+                                 "why removed": why,
+                                 "kept instead": f"{orig['title']} - {orig['company']} ({orig['location']}, {orig['created'][:10]})" if orig else "-"})
             continue
-        seen_id.add(p["id"])
-        seen_key.add(key)
+        kept_id[p["id"]] = kept_key[key] = p
         uniq.append(p)
     rel = []
     for p in uniq:
         if is_relevant(p["title"], req["role"], plan["title_variants"]):
             rel.append(p)
-        elif len(irrelevant) < 8:
-            irrelevant.append({"title": p["title"], "company": p["company"], "why removed": f"title does not match '{req['role']}'"})
+        elif len(irrelevant) < 6:
+            irrelevant.append({"title": p["title"], "company": p["company"], "why removed": f"no meaningful overlap with '{req['role']}'"})
     counts = {"raw": len(raw), "unique": len(uniq), "relevant": len(rel)}
     n, k = len(rel), state.get("retry_count", 0)
     if n >= config.MIN_POSTINGS:
@@ -329,16 +367,15 @@ def dedupe(state):
     else:
         decision = f"Only {n} postings but retries are used up -> continue with what we have (flagged in the brief)"
     return {"postings": rel, "counts": counts,
-            "trace": [f"Dedupe: {len(raw)} fetched -> {len(uniq)} unique -> {len(rel)} relevant to '{req['role']}'"],
+            "trace": [f"Dedupe: {len(raw)} fetched -> {len(uniq)} unique -> {len(rel)} pass the title pre-filter for '{req['role']}'"],
             "events": [_ev("dedupe", "Cleaning and de-duplicating", decision,
-                           {"Fetched in total": len(raw), "After removing duplicates": len(uniq), "Relevant to your role": len(rel),
-                            "Duplicates removed": len(raw) - len(uniq), "Dropped as a different job": len(uniq) - len(rel)},
-                           tables=[("Examples of duplicates removed", dup_rows),
-                                   ("Examples dropped as not relevant", irrelevant),
-                                   (f"First {min(5, len(rel))} postings kept (in Adzuna relevance order)", [_row(p) for p in rel[:5]])],
-                           why="Duplicates = same id or same title+company+location. Relevant = the title contains all words of your role or of a planned variant, "
-                               "or at least 60% of your role's words. Order is kept so the best search matches are analysed first if we hit the cap.")]}
-
+                           {"Fetched in total": len(raw), "After removing duplicates": len(uniq), "Passed the title pre-filter": len(rel),
+                            "Duplicates removed": len(raw) - len(uniq), "Dropped as clearly unrelated": len(uniq) - len(rel)},
+                           tables=[("Examples of duplicates removed (with the posting that was kept)", dup_rows),
+                                   ("Examples dropped as clearly unrelated", irrelevant),
+                                   (f"First {min(5, len(rel))} postings kept", [_row(p) for p in rel[:5]])],
+                           why="Duplicates = same id or same title+company+location. The title pre-filter is deliberately loose (word stems and synonyms such as "
+                               "engineering/engineer/developer). The LLM then judges relevance from title + snippet in the analyse step.")]}
 
 def route_enough(state):
     n = len(state.get("postings", []))
@@ -367,18 +404,21 @@ def broaden(state):
 
 # =========================================================== 6. analyse in batches (LLM extraction)
 EXTRACT_SYSTEM = """You extract structured facts from job-posting snippets. For EVERY posting id given, return one item.
-- relevant: false if the posting is a different job than the requested role.
-- skills: concrete tools/technologies/skills named in the text (e.g. SQL, Power BI, Python). No soft skills. Max 12.
+- relevant: true if this is the requested job or a seniority variant of it (Junior, Senior, Lead, Graduate, Intern). false if it is a different discipline, or a people-management role (Manager, Director, Supervisor) when an individual-contributor role was requested.- skills: concrete tools/technologies/skills named in the text (e.g. SQL, Power BI, Python). No soft skills. Max 12.
 - seniority/work_mode: only if stated; otherwise 'unspecified'. Do not guess."""
 
 
 def analyse(state):
     req, postings = state["request"], state.get("postings", [])
-    selected = postings[:config.MAX_POSTINGS_ANALYSED]
+    selected = postings
+    if len(postings) > config.MAX_POSTINGS_ANALYSED:
+        import random
+        keep = {p["id"] for p in random.Random(42).sample(postings, config.MAX_POSTINGS_ANALYSED)}
+        selected = [p for p in postings if p["id"] in keep]   # random sample, not first-N (avoids bias to the first variant)
     warnings, models, trace, extractions = [], [], [], {}
     if len(postings) > config.MAX_POSTINGS_ANALYSED:
-        warnings.append(f"{len(postings)} relevant postings found; analysed the top {config.MAX_POSTINGS_ANALYSED} by search "
-                        f"relevance to stay within free-tier limits.")
+        warnings.append(f"{len(postings)} relevant postings found; analysed a random sample of {config.MAX_POSTINGS_ANALYSED} "
+                        f"to stay within free-tier limits (demand and pay stats still use all {len(postings)}).")
     batches = list(_chunks(selected, config.BATCH_SIZE))
     for i, batch in enumerate(batches, 1):
         payload = [{"id": p["id"], "title": p["title"], "text": p["description"][:600]} for p in batch]
@@ -424,13 +464,15 @@ def compute_metrics(state):
     req = state["request"]
     now = datetime.now(timezone.utc)
     ex = {e["id"]: e for e in state.get("extractions", [])}
-    selected = [p for p in state.get("postings", []) if p["id"] in set(state.get("analysed_ids", []))]
-    final = [p for p in selected if ex.get(p["id"], {}).get("relevant", True)]  # drop posts the LLM flagged as another job
-    dropped = len(selected) - len(final)
-    demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])
-    salary = A.salary_stats(final, req["currency"])
-    skills = A.skill_stats(final, ex)
-    mix = A.mix_stats(final, ex)
+    all_rel = state.get("postings", [])
+    analysed_ids = set(state.get("analysed_ids", []))
+    final = [p for p in all_rel if ex.get(p["id"], {}).get("relevant", True)]   # LLM-flagged different jobs removed
+    dropped = len(all_rel) - len(final)
+    analysed = [p for p in final if p["id"] in analysed_ids]
+    demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])   # all relevant postings (no LLM needed)
+    salary = A.salary_stats(final, req["currency"])                              # all relevant postings
+    skills = A.skill_stats(analysed, ex)                                         # LLM-read sample
+    mix = A.mix_stats(analysed, ex)
     signals = A.build_signals(demand, salary, skills, mix)
     base_label, base_pts = A.baseline_outlook(signals)
     metrics = {"final_ids": [p["id"] for p in final], "demand": demand, "salary": salary, "skills": skills, "mix": mix,
@@ -550,7 +592,7 @@ def build_insights(m: dict, req: dict) -> list[Insight]:
     n = d["n"]
     if n == 0:
         return out
-    out.append(Insight(finding=f"{n} relevant postings analysed; {d['recent_14d_share']:.0%} posted in the last 14 days and "
+    out.append(Insight(finding=f"{n} relevant postings; {d['recent_14d_share']:.0%} posted in the last 14 days and "
                                f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, from {d['distinct_employers']} employers.",
                        confidence=A.conf_estimate(n), n_postings=n, metric="demand", evidence_ids=_ids(m["final_ids"])))
     if d["top_employers"]:
@@ -587,6 +629,11 @@ def build_insights(m: dict, req: dict) -> list[Insight]:
                            evidence_ids=_ids(mix["senior_ids"])))
     return out
 
+
+def _final_questions(clarifications):
+    """Unanswered questions that were asked again in a later round are dropped, so the notes show no duplicates."""
+    last = max((c.get("round", 0) for c in clarifications), default=0)
+    return [QA(question=c["question"], answer=c["answer"]) for c in clarifications if c["answer"] or c.get("round", 0) == last]
 
 def write_brief(state):
     req, m, out = state["request"], state["metrics"], state["outlook"]
@@ -636,9 +683,8 @@ def write_brief(state):
 
     counts = state.get("counts", {})
     notes = RunNotes(
-        questions_asked=[QA(**q) for q in state.get("clarifications", [])],
-        postings_found=counts.get("raw", 0), postings_after_dedupe=counts.get("unique", 0), postings_relevant=counts.get("relevant", 0),
-        postings_analysed=d["n"], broaden_retries_used=state.get("retry_count", 0), api_calls=state.get("api_calls", 0),
+        questions_asked=_final_questions(state.get("clarifications", [])),        postings_found=counts.get("raw", 0), postings_after_dedupe=counts.get("unique", 0), postings_relevant=counts.get("relevant", 0),
+        postings_analysed=len(state.get("analysed_ids", [])), broaden_retries_used=state.get("retry_count", 0), api_calls=state.get("api_calls", 0),
         assumptions=list(dict.fromkeys(state.get("assumptions", []))), warnings=list(dict.fromkeys(state.get("warnings", []) + warnings)),
         limitations=["Adzuna returns truncated descriptions, so skills reflect the snippet, not the full ad.",
                      "Hiring outlook uses demand-side evidence only; candidate supply is not measured.",

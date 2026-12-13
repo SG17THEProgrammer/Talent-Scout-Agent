@@ -1,14 +1,15 @@
 """Streamlit UI.
 
-Shows (1) live steps while the agent runs, (2) the brief + hiring outlook when done, and
-(3) a full walkthrough: what each step saw, what it decided and why - so every number can be verified.
+Home page = run history (every run is saved to disk). Run page = live steps while the agent works,
+then the brief + hiring outlook, and a full walkthrough of what every step saw, decided and why.
 """
 import json
+from pathlib import Path
 
 import streamlit as st
 from langgraph.checkpoint.memory import MemorySaver
 
-from scout import config, runner
+from scout import config, history, runner
 from scout.graph import build_graph
 from scout.nodes import SIGNAL_GLOSSARY
 
@@ -22,12 +23,30 @@ STEP_ICON = {"intake": "1️⃣", "clarify": "🙋", "plan_search": "🗺️", "
              "broaden": "↔️", "analyse": "🔍", "compute_metrics": "🧮", "assess_outlook": "⚖️", "write_brief": "📝"}
 CONF_ICON = {"High": "🟢", "Medium": "🟡", "Low": "🔴"}
 OUTLOOK_ICON = {"Favourable": "✅", "Competitive": "⚔️", "Hard to fill": "🧗"}
+STATUS_ICON = {"finished": "✅", "paused": "⏸️", "running": "⏳", "error": "❌"}
+
+st.markdown("""<style>
+.kpi-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.kpi{flex:1 1 160px;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:10px 14px}
+.kpi .l{font-size:.75rem;opacity:.7}
+.kpi .v{font-size:1.1rem;font-weight:600;white-space:nowrap}
+</style>""", unsafe_allow_html=True)
+
+
+def _code_version() -> str:
+    """Changes whenever any scout/*.py file changes, so a stale cached graph is never reused."""
+    return "|".join(str(p.stat().st_mtime_ns) for p in sorted(Path("scout").glob("*.py")))
 
 
 @st.cache_resource
-def get_graph():
+def get_graph(code_version: str):
     # One MemorySaver for the whole server process: a paused run survives Streamlit reruns.
     return build_graph(MemorySaver())
+
+
+def kpis(items):
+    cells = "".join(f'<div class="kpi"><div class="l">{label}</div><div class="v">{value}</div></div>' for label, value in items)
+    st.markdown(f'<div class="kpi-row">{cells}</div>', unsafe_allow_html=True)
 
 
 def _show_value(v):
@@ -66,128 +85,195 @@ def render_event(ev, expander=True):
             render_event_body(ev)
 
 
-graph = get_graph()
+graph = get_graph(_code_version())
 ss = st.session_state
-ss.setdefault("tid", None)
+ss.setdefault("tid", None)    # the run currently held by the graph (can be paused)
+ss.setdefault("view", None)   # which saved run is on screen (None = home / history)
 
 COUNTRY_CHOICES = {"India (Default)": ""}
 COUNTRY_CHOICES.update({f"{name} ({code})": code for code, (name, _) in sorted(config.COUNTRIES.items(), key=lambda kv: kv[1][0])})
 
 
-def run_stream(stream):
-    """Consume graph updates and show each step live. Returns True if the run finished (not paused)."""
-    with st.status("Agent is working...", expanded=True) as status:
-        for node, upd in stream:
-            status.update(label=NODE_LABEL.get(node, node) + "...")
-            for ev in upd.get("events", []):
-                render_event(ev, expander=False)
-        paused = runner.pending_questions(graph, ss.tid) is not None
-        status.update(label="Paused - waiting for your answers" if paused else "Finished", state="complete")
-    return not paused
+def run_stream(stream, rec):
+    """Show each step live, saving the run after every step. Never raises: errors are saved and shown."""
+    try:
+        with st.status("Agent is working...", expanded=True) as status:
+            for node, upd in stream:
+                status.update(label=NODE_LABEL.get(node, node) + "...")
+                for ev in upd.get("events", []):
+                    rec["events"].append(ev)
+                    render_event(ev, expander=False)
+                history.save(rec)
+            pending = runner.pending_questions(graph, rec["id"])
+            status.update(label="Paused - waiting for your answers" if pending else "Finished", state="complete")
+        history.finish(rec, runner.final_values(graph, rec["id"]), pending)
+    except Exception as exc:  # noqa: BLE001 - keep whatever was collected and show the failure
+        history.fail(rec, exc)
+        st.error(f"The run stopped with an error: {type(exc).__name__}: {exc}. The steps completed so far are saved in the run history.")
 
 
-st.title("🧭 Talent Market Scout")
-st.caption("A human-in-the-loop LangGraph agent: hiring request -> evidence-backed market brief. Job data: The Adzuna API.")
-
+# ----------------------------------------------------------------------------- sidebar
 with st.sidebar:
     st.header("Hiring request")
     role = st.text_input("Role", "Data Analyst")
     location = st.text_input("Location", "Bangalore")
     country_label = st.selectbox("Country", list(COUNTRY_CHOICES), help="Leave on Auto to let the agent infer it (default: India).")
-    details = st.text_area("Optional details", placeholder="Seniority, Remote/on-site, etc...")
-    go = st.button("Run agent", type="primary")
-    if st.button("Reset"):
-        ss.tid = None
+    details = st.text_area("Optional details", placeholder="Seniority, remote/on-site, etc...")
+    go = st.button("Run agent", type="primary", width="stretch")
+    if st.button("🏠 Home / run history", width="stretch"):
+        ss.view = None
         st.rerun()
+
+st.title("🧭 Talent Market Scout")
+st.caption("A human-in-the-loop LangGraph agent: hiring request -> evidence-backed market brief. Job data: The Adzuna API.")
 
 if go:
-    ss.tid = runner.new_thread_id()
-    if run_stream(runner.start(graph, ss.tid, role, location, details, COUNTRY_CHOICES[country_label])):
-        st.rerun()
+    rid = runner.new_thread_id()
+    ss.tid, ss.view = rid, rid
+    rec = history.new_record(rid, role, location, COUNTRY_CHOICES[country_label], details)
+    run_stream(runner.start(graph, rid, role, location, details, COUNTRY_CHOICES[country_label]), rec)
+    st.rerun()
 
-paused = runner.pending_questions(graph, ss.tid) if ss.tid else None
-if paused:
+# ----------------------------------------------------------------------------- home: run history
+if ss.view is None:
+    st.subheader("Run history")
+    runs = history.list_runs()
+    if not runs:
+        st.info("No runs yet. Enter a role and location in the sidebar and click **Run agent**. Every run is saved here.")
+    st.caption("Every run is saved to disk (the `runs/` folder), including runs that were paused or failed.")
+    for r in runs:
+        with st.container(border=True):
+            c1, c2 = st.columns([8, 1])
+            outlook = f" · {OUTLOOK_ICON.get(r['outlook'], '')} {r['outlook']} ({r['confidence']} conf.)" if r["outlook"] else ""
+            c1.markdown(f"**{r['role']} - {r['location']}** · {STATUS_ICON.get(r['status'], '')} {r['status']}{outlook}")
+            c1.caption(f"{r['created'].replace('T', ' ')} UTC · {r['country'] or 'country pending'}"
+                       + (f" · {r['postings']} postings analysed" if r["postings"] is not None else ""))
+            if c2.button("Open", key=f"open_{r['id']}"):
+                ss.view = r["id"]
+                st.rerun()
+    st.stop()
+
+# ----------------------------------------------------------------------------- one run
+rec = history.load(ss.view)
+if rec is None:
+    st.error("This run could not be found.")
+    st.stop()
+
+top1, top2 = st.columns([6, 1])
+top1.caption(f"Run {rec['id']} · started {rec['created'].replace('T', ' ')} UTC · "
+             f"{STATUS_ICON.get(rec['status'], '')} {rec['status']} · input: {rec['input']['role']} / {rec['input']['location']}")
+if top2.button("← History"):
+    ss.view = None
+    st.rerun()
+
+pending = runner.pending_questions(graph, rec["id"]) if rec["id"] == ss.tid else None
+if rec["status"] == "paused" and pending:
     st.subheader("🙋 The agent needs a bit more information")
-    st.caption("The graph is paused (LangGraph interrupt). Your answers resume it on the same thread.")
-    with st.form("clarify"):
-        answers = [st.text_input(q, key=f"ans{i}") for i, q in enumerate(paused["questions"])]
-        if st.form_submit_button("Submit answers & resume"):
-            if run_stream(runner.resume(graph, ss.tid, answers)):
-                st.rerun()
-            else:
-                st.rerun()
+    st.caption("The graph is paused (LangGraph interrupt). Your answers resume it on the same thread. "
+               "Press Ctrl+Enter inside a box or click the button when ALL answers are filled in.")
+    rnd = pending.get("round", 0)
+    with st.form(f"clarify_{rnd}"):
+        answers = [st.text_area(q, key=f"ans_{rec['id']}_{rnd}_{i}", height=68) for i, q in enumerate(pending["questions"])]
+        submitted = st.form_submit_button("Submit answers & resume")
+    if submitted:
+        blanks = [q for q, a in zip(pending["questions"], answers) if not a.strip()]
+        warned_key = (rnd, tuple(pending["questions"]))
+        if blanks and ss.get("blank_warned") != warned_key:
+            ss.blank_warned = warned_key
+            st.warning(f"{len(blanks)} question(s) are still empty. Fill them in, or press submit again to continue without them "
+                       "(the agent may ask again).")
+        else:
+            ss.blank_warned = None
+            history.mark_running(rec)
+            run_stream(runner.resume(graph, rec["id"], answers), rec)
+            st.rerun()
+    if rec["events"]:
+        with st.expander("Steps so far"):
+            for ev in rec["events"]:
+                render_event(ev, expander=False)
+    st.stop()
 
-if ss.tid and not paused:
-    vals = runner.final_values(graph, ss.tid)
-    brief = vals.get("brief")
-    if brief:
-        o, r, n = brief["hiring_outlook"], brief["recommendations"], brief["run_notes"]
-        st.header(f"{brief['role']} - {brief['location']}, {brief['country']}")
-        st.markdown(brief["summary"])
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Hiring outlook", f"{OUTLOOK_ICON[o['label']]} {o['label']}")
-        c2.metric("Outlook confidence", f"{CONF_ICON[o['confidence']]} {o['confidence']}")
-        c3.metric("Postings analysed", n["postings_analysed"])
-        sb = r.get("salary_band")
-        c4.metric("Median pay / yr", f"{sb['currency']} {sb['median']:,.0f}" if sb else "n/a")
-        st.info(f"**Why {o['label']}:** {o['reason']}")
-        if o["drivers"]:
-            st.markdown("**What drove this call** (hover the table for meanings)")
-            st.dataframe([{"signal": d["signal"], "value": d["value"], "what it means": SIGNAL_GLOSSARY.get(d["signal"], "")}
-                          for d in o["drivers"]], hide_index=True)
-        for cv in o["caveats"]:
-            st.caption(f"⚠️ {cv}")
-        st.caption(f"ℹ️ {o['basis']} Rule-based cross-check said: **{o['baseline_label']}**.")
+if rec["status"] == "paused":
+    st.info("This run was waiting for your answers, but the app was restarted so it can no longer be resumed. Start it again from the sidebar.")
+if rec["status"] == "error":
+    st.error(f"This run stopped with an error: {rec['error']}")
+
+brief = rec.get("brief")
+if not brief:
+    st.subheader("Steps completed")
+    for ev in rec["events"]:
+        render_event(ev)
+    st.stop()
+
+o, r, n = brief["hiring_outlook"], brief["recommendations"], brief["run_notes"]
+sb = r.get("salary_band")
+st.header(f"{brief['role']} - {brief['location']}, {brief['country']}")
+st.markdown(brief["summary"])
+banner = {"Favourable": st.success, "Competitive": st.warning, "Hard to fill": st.error}[o["label"]]
+banner(f"**{OUTLOOK_ICON[o['label']]} Hiring outlook: {o['label']}** ({CONF_ICON[o['confidence']]} {o['confidence']} confidence)\n\n{o['reason']}")
+kpis([("Postings analysed", n["postings_analysed"]), ("Employers hiring", rec["signals"]["distinct_employers"] if rec.get("signals") else "n/a"),
+      ("Median pay / year", f"{sb['currency']} {sb['median']:,.0f}" if sb else "n/a"),
+      ("Pay stated in", f"{rec['signals']['pay_disclosure_rate']:.0%} of postings" if rec.get("signals") else "n/a")])
+with st.expander("What drove this call, and how far to trust it"):
+    if o["drivers"]:
+        st.dataframe([{"signal": d["signal"], "value": d["value"], "what it means": SIGNAL_GLOSSARY.get(d["signal"], "")}
+                      for d in o["drivers"]], hide_index=True)
+    for cv in o["caveats"]:
+        st.markdown(f"- ⚠️ {cv}")
+    st.caption(f"{o['basis']} The independent rule-based cross-check said: **{o['baseline_label']}**.")
+if n["warnings"]:
+    with st.expander(f"⚠️ {len(n['warnings'])} warning(s) from this run"):
         for w in n["warnings"]:
-            st.warning(w)
+            st.markdown(f"- {w}")
 
-        tabs = st.tabs(["Recommendations & insights", "How the agent got here", "Evidence", "Numbers explained", "Run notes & JSON"])
-        with tabs[0]:
-            st.markdown(f"**Suggested job title:** {r['suggested_title']}")
-            if sb:
-                st.markdown(f"**Salary band:** {sb['currency']} {sb['low']:,.0f} - {sb['high']:,.0f} per {sb['period']} "
-                            f"(median {sb['median']:,.0f}, from {sb['based_on_postings']} postings that state pay)")
-            if r["salary_note"]:
-                st.caption(r["salary_note"])
-            st.markdown("**Lead the job description with:** " + (", ".join(r["top_skills"]) or "n/a"))
-            st.markdown("**Insights** (confidence = how much evidence is behind each finding)")
-            st.dataframe([{"finding": i["finding"], "confidence": f"{CONF_ICON[i['confidence']]} {i['confidence']}", "postings": i["n_postings"]}
-                          for i in brief["insights"]], hide_index=True)
-        with tabs[1]:
-            st.caption("Every step the agent took: what it saw, what it decided, and why. Open any step to verify it.")
-            for ev in vals.get("events", []):
-                render_event(ev)
-        with tabs[2]:
-            st.caption("Every insight links to the real postings behind it.")
-            for ins in brief["insights"]:
-                with st.expander(f"{CONF_ICON[ins['confidence']]} {ins['finding']} ({ins['n_postings']} postings)"):
-                    for pid in ins["evidence_ids"][:15]:
-                        s = brief["sources"].get(pid)
-                        if s:
-                            st.markdown(f"- [{s['title']} - {s['company']}]({s['url']})")
-                    if len(ins["evidence_ids"]) > 15:
-                        st.caption(f"+{len(ins['evidence_ids']) - 15} more in the JSON")
-        with tabs[3]:
-            st.markdown("**Signals the outlook is judged on**")
-            sig = vals["metrics"]["signals"]
-            st.dataframe([{"signal": k, "value": v, "what it means": SIGNAL_GLOSSARY.get(k, "")} for k, v in sig.items()],
-                         hide_index=True)
-            st.markdown("**How confidence tags are set**")
-            st.markdown("- Estimates (median pay, mixes): 🟢 High >= 30 postings, 🟡 Medium 10-29, 🔴 Low < 10 (one level lower if many pay figures needed a guessed period)\n"
-                        "- Shares (\"X in N postings\"): 🟢 High if N >= 40 and X >= 15; 🔴 Low if N < 15 or X < 5; otherwise 🟡 Medium\n"
-                        "- Outlook: never High (only demand is measured); 🟡 Medium needs >= 30 postings and the LLM agreeing with the rule-based check")
-            st.markdown("**Known limits**")
-            for lim in n["limitations"]:
-                st.markdown(f"- {lim}")
-        with tabs[4]:
-            st.markdown("**Funnel:** " + f"{n['postings_found']} fetched -> {n['postings_after_dedupe']} unique -> "
-                        f"{n['postings_relevant']} relevant -> {n['postings_analysed']} analysed | "
-                        f"{n['api_calls']} Adzuna calls | {n['broaden_retries_used']} broaden retries | models: {', '.join(n['models_used']) or 'none'}")
-            for a in n["assumptions"]:
-                st.markdown(f"- Assumption: {a}")
-            for q in n["questions_asked"]:
-                st.markdown(f"- Q: {q['question']} -> A: {q['answer'] or '(no answer)'}")
-            js = json.dumps(brief, indent=2, ensure_ascii=False)
-            st.download_button("Download brief.json", js, "brief.json", "application/json")
-            st.download_button("Download brief.md", vals["markdown"], "brief.md", "text/markdown")
-            st.code(js, language="json")
+tabs = st.tabs(["Recommendations & insights", "How the agent got here", "Evidence", "Numbers explained", "Run notes & JSON"])
+with tabs[0]:
+    st.markdown(f"**Suggested job title:** {r['suggested_title']}")
+    if sb:
+        st.markdown(f"**Salary band:** {sb['currency']} {sb['low']:,.0f} - {sb['high']:,.0f} per {sb['period']} "
+                    f"(median {sb['median']:,.0f}, from {sb['based_on_postings']} postings that state pay)")
+    if r["salary_note"]:
+        st.caption(r["salary_note"])
+    st.markdown("**Lead the job description with:** " + (", ".join(r["top_skills"]) or "n/a"))
+    st.markdown("**Insights** (confidence = how much evidence is behind each finding)")
+    st.dataframe([{"finding": i["finding"], "confidence": f"{CONF_ICON[i['confidence']]} {i['confidence']}", "postings": i["n_postings"]}
+                  for i in brief["insights"]], hide_index=True)
+with tabs[1]:
+    st.caption("Every step the agent took: what it saw, what it decided, and why. Open any step to verify it.")
+    if not rec["events"]:
+        st.warning("No step records found. Stop Streamlit (Ctrl+C), make sure scout/state.py and scout/nodes.py are the new versions, and start it again.")
+    for ev in rec["events"]:
+        render_event(ev)
+with tabs[2]:
+    st.caption("Every insight links to the real postings behind it.")
+    for ins in brief["insights"]:
+        with st.expander(f"{CONF_ICON[ins['confidence']]} {ins['finding']} ({ins['n_postings']} postings)"):
+            for pid in ins["evidence_ids"][:15]:
+                s = brief["sources"].get(pid)
+                if s:
+                    st.markdown(f"- [{s['title']} - {s['company']}]({s['url']})")
+            if len(ins["evidence_ids"]) > 15:
+                st.caption(f"+{len(ins['evidence_ids']) - 15} more in the JSON")
+with tabs[3]:
+    st.markdown("**Signals the outlook is judged on**")
+    if rec.get("signals"):
+        st.dataframe([{"signal": k, "value": v, "what it means": SIGNAL_GLOSSARY.get(k, "")} for k, v in rec["signals"].items()], hide_index=True)
+    st.markdown("**How confidence tags are set**")
+    st.markdown("- Estimates (median pay, mixes): 🟢 High >= 30 postings, 🟡 Medium 10-29, 🔴 Low < 10 (one level lower if many pay figures needed a guessed period)\n"
+                "- Shares (\"X in N postings\"): 🟢 High if N >= 40 and X >= 15; 🔴 Low if N < 15 or X < 5; otherwise 🟡 Medium\n"
+                "- Outlook: never High (only demand is measured); 🟡 Medium needs >= 30 postings and the LLM agreeing with the rule-based check")
+    st.markdown("**Known limits**")
+    for lim in n["limitations"]:
+        st.markdown(f"- {lim}")
+with tabs[4]:
+    st.markdown("**Funnel:** " + f"{n['postings_found']} fetched -> {n['postings_after_dedupe']} unique -> "
+                f"{n['postings_relevant']} relevant -> {n['postings_analysed']} analysed | "
+                f"{n['api_calls']} Adzuna calls | {n['broaden_retries_used']} broaden retries | models: {', '.join(n['models_used']) or 'none'}")
+    for a in n["assumptions"]:
+        st.markdown(f"- Assumption: {a}")
+    for q in n["questions_asked"]:
+        st.markdown(f"- Q: {q['question']} -> A: {q['answer'] or '(no answer)'}")
+    js = json.dumps(brief, indent=2, ensure_ascii=False)
+    st.download_button("Download brief.json", js, "brief.json", "application/json")
+    st.download_button("Download brief.md", rec["markdown"], "brief.md", "text/markdown")
+    st.code(js, language="json")
