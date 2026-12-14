@@ -7,6 +7,7 @@ calls) and clear backoff on 429s. So we loop over providers ourselves.
 import os
 import time
 from functools import lru_cache
+from langchain_core.messages import HumanMessage
 
 from . import config
 
@@ -69,8 +70,9 @@ def _is_auth(exc: Exception) -> bool:
     return any(k in s for k in ("401", "403", "api key", "permission", "unauthenticated", "invalid_argument"))
 
 
-def _call(build, messages):
-    """Try each provider in order; on failure retry (with backoff), then fall back."""
+def _call(build, messages, validate=None):
+    """Try each provider in order; on failure retry (with backoff), then fall back.
+    `validate` (optional) runs INSIDE the attempt loop, so malformed output is retried like any other failure."""
     provs = providers()
     if not provs:
         raise LLMUnavailable("No LLM key configured (set GOOGLE_API_KEY and/or GROQ_API_KEY).")
@@ -81,12 +83,15 @@ def _call(build, messages):
         except Exception as exc:  # noqa: BLE001 - e.g. model can't do tools / structured output
             errors.append(f"{name}: build failed: {type(exc).__name__}: {str(exc)[:120]}")
             continue
+        msgs = list(messages)
         for attempt in range(config.LLM_ATTEMPTS):
             _limiters.get(name, _Limiter(30)).wait()
             try:
-                out = runnable.invoke(messages)
+                out = runnable.invoke(msgs)
                 if out is None:
                     raise ValueError("empty model output")
+                if validate:
+                    out = validate(out)   # Pydantic errors land in the except below
                 return out, name
             except Exception as exc:  # noqa: BLE001 - we classify below
                 errors.append(f"{name}: {type(exc).__name__}: {str(exc)[:160]}")
@@ -94,18 +99,21 @@ def _call(build, messages):
                     break  # retrying won't fix a bad key / bad request -> next provider
                 if _is_rate_limit(exc):
                     time.sleep(min(5 * 2 ** attempt, 40))
+                elif len(msgs) == len(messages):  # malformed output: tell the model once, then retry
+                    msgs.append(HumanMessage("Your previous reply was empty or did not match the required schema. "
+                                             "Reply again with ONLY valid output that follows the schema exactly."))
     raise LLMUnavailable("; ".join(errors[-4:]))
 
 
 def invoke_structured(schema, messages):
-    """Returns (pydantic_instance, provider_name). Output is validated by Pydantic."""
+    """Returns (pydantic_instance, provider_name). Malformed output is retried, then falls back to the next provider."""
     def build(model):
         return model.with_structured_output(schema)
 
-    out, name = _call(build, messages)
-    if isinstance(out, dict):
-        out = schema(**out)
-    return out, name
+    def validate(out):
+        return schema(**out) if isinstance(out, dict) else out
+
+    return _call(build, messages, validate)
 
 
 def invoke_with_tools(messages, tools):
