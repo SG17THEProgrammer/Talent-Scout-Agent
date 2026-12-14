@@ -5,10 +5,10 @@ Python from real job postings and links back to the postings behind it.
 Data: [The Adzuna API](https://www.adzuna.com). 100% free-tier friendly (Gemini + Groq + Adzuna).
 
 # How it works
-```
+
 <img width="437" height="304" alt="image" src="https://github.com/user-attachments/assets/9f48dc85-7ea8-4813-9a03-08a071305dbb" />
 
-```
+
 * **Typed state** (`scout/state.py`), `StateGraph`, `MemorySaver` checkpointer.
 * **Pause/resume:** `interrupt()` in `clarify`, resumed with `Command(resume=answers)` on the same `thread_id`.
 * **Two routing decisions** are conditional edges: *request clear?* and *enough postings?* (max 2 broaden retries).
