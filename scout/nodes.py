@@ -191,7 +191,7 @@ def plan_search(state):
               "target_postings": min(max(plan.target_postings, 30), config.MAX_POSTINGS_ANALYSED), "notes": plan.notes}
     system = SystemMessage(
         "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
-        f"(country='{req['country']}'). Request page 2 only if a variant returned a full page and more are needed. "
+        f"(country='{req['country']}')."
         "Stop calling tools when you have enough postings or the plan is covered; then reply with one short sentence. "
         "Tool results are summaries; full postings are stored for you.")
     human = HumanMessage(f"Search plan: {json.dumps(plan_d)}")
@@ -394,7 +394,7 @@ def broaden(state):
 
 # =========================================================== 6. analyse in batches (LLM extraction)
 EXTRACT_SYSTEM = """You extract structured facts from job-posting snippets. For EVERY posting id given, return one item.
-- relevant: true if this is the requested job or a seniority variant of it (Junior, Senior, Lead, Graduate, Intern). false if it is a different discipline, or a people-management role (Manager, Director, Supervisor) when an individual-contributor role was requested.- skills: concrete tools/technologies/skills named in the text (e.g. SQL, Power BI, Python). No soft skills. Max 12.
+- relevant: true if this is the requested job or a seniority variant of it (Junior, Senior, Lead, Graduate, Intern). false if it is a different discipline, or a people-management role (Manager, Director, Supervisor) when an individual-contributor role was requested.\n - skills: concrete tools/technologies/skills named in the text (e.g. SQL, Power BI, Python). No soft skills. Max 12.
 - seniority/work_mode: only if stated; otherwise 'unspecified'. Do not guess."""
 
 
@@ -408,7 +408,7 @@ def analyse(state):
     warnings, models, trace, extractions = [], [], [], {}
     if len(postings) > config.MAX_POSTINGS_ANALYSED:
         warnings.append(f"{len(postings)} relevant postings found; analysed a random sample of {config.MAX_POSTINGS_ANALYSED} "
-                        f"to stay within free-tier limits (demand and pay stats still use all {len(postings)}).")
+                        f"to stay within free-tier Adzuna/LLM limits (all statistics use this sample).")
     batches = list(_chunks(selected, config.BATCH_SIZE))
     for i, batch in enumerate(batches, 1):
         payload = [{"id": p["id"], "title": p["title"], "text": p["description"][:600]} for p in batch]
@@ -454,15 +454,23 @@ def compute_metrics(state):
     req = state["request"]
     now = datetime.now(timezone.utc)
     ex = {e["id"]: e for e in state.get("extractions", [])}
-    all_rel = state.get("postings", [])
+    # all_rel = state.get("postings", [])
+    # analysed_ids = set(state.get("analysed_ids", []))
+    # final = [p for p in all_rel if ex.get(p["id"], {}).get("relevant", True)]   # LLM-flagged different jobs removed
+    # dropped = len(all_rel) - len(final)
+    # analysed = [p for p in final if p["id"] in analysed_ids]
+    # demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])   # all relevant postings (no LLM needed)
+    # salary = A.salary_stats(final, req["currency"])                              # all relevant postings
+    # skills = A.skill_stats(analysed, ex)                                         # LLM-read sample
+    # mix = A.mix_stats(analysed, ex)
     analysed_ids = set(state.get("analysed_ids", []))
-    final = [p for p in all_rel if ex.get(p["id"], {}).get("relevant", True)]   # LLM-flagged different jobs removed
-    dropped = len(all_rel) - len(final)
-    analysed = [p for p in final if p["id"] in analysed_ids]
-    demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])   # all relevant postings (no LLM needed)
-    salary = A.salary_stats(final, req["currency"])                              # all relevant postings
-    skills = A.skill_stats(analysed, ex)                                         # LLM-read sample
-    mix = A.mix_stats(analysed, ex)
+    sample = [p for p in state.get("postings", []) if p["id"] in analysed_ids]   # the vetted, capped sample
+    final = [p for p in sample if ex.get(p["id"], {}).get("relevant", True)]      # LLM-flagged different jobs removed
+    dropped = len(sample) - len(final)
+    demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])
+    salary = A.salary_stats(final, req["currency"])
+    skills = A.skill_stats(final, ex)
+    mix = A.mix_stats(final, ex)
     signals = A.build_signals(demand, salary, skills, mix)
     base_label, base_pts = A.baseline_outlook(signals)
     metrics = {"final_ids": [p["id"] for p in final], "demand": demand, "salary": salary, "skills": skills, "mix": mix,

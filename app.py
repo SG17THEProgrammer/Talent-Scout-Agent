@@ -13,8 +13,6 @@ from scout import config, history, runner
 from scout.graph import build_graph
 from scout.nodes import SIGNAL_GLOSSARY
 
-from scout import config, history, runner
-
 st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="wide")
 
 NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search",
@@ -130,7 +128,7 @@ with st.sidebar:
         st.rerun()
 
 st.title("🧭 Talent Market Scout")
-st.caption("A human-in-the-loop LangGraph agent: hiring request -> evidence-backed market brief. Job data: The Adzuna API.")
+st.caption("A human-in-the-loop LangGraph agent: Hiring request (via form filling) -> Evidence-backed market brief. Job data API: The Adzuna API.")
 
 if go:
     rid = runner.new_thread_id()
@@ -145,7 +143,7 @@ if ss.view is None:
     runs = history.list_runs()
     if not runs:
         st.info("No runs yet. Enter a role and location in the sidebar and click **Run agent**. Every run is saved here.")
-    st.caption("Every run is saved to disk (the `runs/` folder), including runs that were paused or failed.")
+    st.caption("Every run is saved to a local SQLite database, including runs that were paused or failed.")
     for r in runs:
         with st.container(border=True):
             c1, c2 = st.columns([8, 1])

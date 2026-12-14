@@ -23,8 +23,9 @@ START -> intake -> [clear?] --no--> clarify (interrupt: asks 1-3 questions) --> 
 * **Structured output:** all LLM outputs and the final brief are Pydantic models.
 * **LLM does language, Python does maths:** the LLM extracts skills per posting and judges the outlook from a Python-built
   signal panel; medians, quartiles, counts and shares are computed in `analytics.py`.
-* **Free-tier safety:** analysis is capped (`MAX_POSTINGS_ANALYSED`, default 120, closest matches first), batched, paced to
-  your RPM, retried with backoff, with Groq as fallback. Anything capped or degraded is flagged in the brief's run notes.
+* **Free-tier safety:** pages per title are capped (`PAGES_PER_VARIANT`) and analysis is capped at `MAX_POSTINGS_ANALYSED` (default 200, random sample, not first-N), batched, paced to your RPM, retried with backoff, with Groq as fallback. All statistics use the same vetted sample. The brief states how many postings Adzuna reports vs how many were fetched and analysed.
+* **Run history:** every run (steps, brief, metrics, postings, LLM extractions, Q&A) is saved to a local SQLite file (`.data/scout.db`) and survives restarts. Adzuna responses are cached separately in `.cache/` for 24h. On Streamlit Cloud the disk resets when the container is replaced, so history is local-only there.
+* **Relevance:** a loose stemmed title pre-filter using the planner's synonym variants (no hardcoded synonym lists), then an LLM relevance judgement per posting.
 * **Evidence tracing:** each insight carries posting IDs; the brief JSON has a `sources` map and the UI shows clickable links.
 # Setup
 ```bash
@@ -55,3 +56,13 @@ cross-check; otherwise Low. Signals resting on fewer than 10 postings are report
 * Hiring outlook is **demand-side only** (candidate supply is not measured); a rule-based baseline is shown as a cross-check.
 * Broadened searches can drift from the requested location (flagged in assumptions).
 * Free-tier caps limit how many postings are analysed.
+* Large markets are analysed as a random sample (default 200); skills come only from postings whose truncated snippet names one.
+
+## Edge cases 
+| Case | Handling |
+|---|---|
+| 200+ postings | Auto-paginated fetch, random sample capped at 200, LLM extraction in batches, merged in Python. The brief states Adzuna's total vs fetched vs analysed. |
+| Niche role / small location | Under 30 relevant postings: broaden up to 2 times (wider dates and synonyms, then whole country), then continue and say so. Signals on tiny bases become null, confidence drops to Low, and no salary band is given with fewer than 5 pay figures. |
+| Vague request or answer | LLM clarity check plus deterministic guards; up to 2 clarify rounds, then proceed with the assumption recorded. |
+| Missing / inconsistent pay | Hourly/monthly converted to yearly by a documented heuristic, site-predicted salaries excluded, IQR outlier trimming, disclosure rate reported. |
+| API limits / errors | Retry with backoff and Retry-After on 429/5xx, fatal stop on 401/403, per-run call budget, 24h disk cache, Gemini to Groq fallback, rule-based degradation if all LLMs fail; failures appear as warnings. |
