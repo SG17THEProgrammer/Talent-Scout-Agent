@@ -6,15 +6,8 @@ Data: [The Adzuna API](https://www.adzuna.com). 100% free-tier friendly (Gemini 
 
 # How it works
 ```
-START -> intake -> [clear?] --no--> clarify (interrupt: asks 1-3 questions) --> back to intake
-                       | yes
-                       v
-   plan_search -> fetch_agent <-> run_tools (LLM tool-calls the Adzuna @tool)
-                       v
-                    dedupe -> [enough?] --no, retries<2--> broaden -> fetch_agent
-                       | yes / retries used up
-                       v
-   analyse (batched LLM extraction) -> compute_metrics (pure Python) -> assess_outlook -> write_brief -> END
+<img width="437" height="304" alt="image" src="https://github.com/user-attachments/assets/9f48dc85-7ea8-4813-9a03-08a071305dbb" />
+
 ```
 * **Typed state** (`scout/state.py`), `StateGraph`, `MemorySaver` checkpointer.
 * **Pause/resume:** `interrupt()` in `clarify`, resumed with `Command(resume=answers)` on the same `thread_id`.
