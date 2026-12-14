@@ -573,7 +573,7 @@ def assess_outlook(state):
 NARRATIVE_SYSTEM = """Write a market brief narrative from the metrics provided. Rules: summary = 2-3 sentences using ONLY numbers
 present in the metrics; write shares as whole-number percentages and money with thousand separators; suggested_title = a clear
 job title to advertise (max 6 words), chosen from the common titles list; lead_skills = 3-6 skills copied from the provided
-top-skills list."""
+top-skills list. If median_pay is null, do not mention any pay figure."""
 
 
 def _fmt_money(v, cur):
@@ -649,9 +649,10 @@ def write_brief(state):
 
     summary, title, lead, rejected_skills, narrator = None, None, None, [], "template (no LLM)"
     if d["n"] > 0:
+        pay_ok = s["disclosed_n"] >= 5   # same threshold as the salary band
         digest = {"role": req["role"], "location": loc_label, "postings": d["n"], "recent_14d_share": d["recent_14d_share"],
-                  "employers": d["distinct_employers"], "top_employers": d["top_employers"][:3], "median_pay": s.get("median"),
-                  "pay_range_middle_50": [s.get("p25"), s.get("p75")], "currency": s["currency"], "pay_disclosure_rate": s["disclosure_rate"],
+                  "employers": d["distinct_employers"], "top_employers": d["top_employers"][:3], "median_pay": s.get("median") if pay_ok else None,
+                  "pay_range_middle_50": [s.get("p25"), s.get("p75")] if pay_ok else None, "currency": s["currency"], "pay_disclosure_rate": s["disclosure_rate"],
                   "top_skills": top_skill_names[:10], "common_titles": common_titles, "outlook": out["label"]}
         try:
             nd, mdl = invoke_structured(NarrativeDraft, [SystemMessage(NARRATIVE_SYSTEM), HumanMessage(json.dumps(digest))])

@@ -43,10 +43,11 @@ def _path() -> str:
 def _db():
     path = _path()
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    c = sqlite3.connect(path, timeout=15)
+    c = sqlite3.connect(path, timeout=30)
     c.row_factory = sqlite3.Row
     try:
         if path not in _ready:
+            c.execute("PRAGMA journal_mode=WAL")
             c.executescript(SCHEMA)
             _ready.add(path)
         yield c

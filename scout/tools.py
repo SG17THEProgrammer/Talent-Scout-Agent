@@ -8,6 +8,7 @@ Design notes
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -30,8 +31,9 @@ class SearchJobsInput(BaseModel):
 
 
 def _cache_path(params: dict) -> Path:
-    key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:24]
-    return Path(config.CACHE_DIR) / f"{key}.json"
+    key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:8]
+    slug = re.sub(r"[^a-z0-9]+", "-", f"{params.get('country')}-{params.get('what')}-{params.get('where') or 'all'}".lower()).strip("-")[:60]
+    return Path(config.CACHE_DIR) / f"{slug}-{params.get('max_days_old')}d-p{params.get('page', 1)}-{key}.json"
 
 
 def _cache_get(params: dict):

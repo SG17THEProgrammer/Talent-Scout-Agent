@@ -1,0 +1,1135 @@
+{
+  "role": "Software Engineer",
+  "location": "Houston",
+  "country": "United States",
+  "summary": "There are 138 job postings for this role with 68 employers actively hiring. The market activity shows a 60% share of listings within the last 14 days and a median pay of $118,600.",
+  "insights": [
+    {
+      "finding": "138 relevant postings; 60% posted in the last 14 days and 28% older than 21 days, from 68 employers.",
+      "confidence": "High",
+      "n_postings": 138,
+      "metric": "demand",
+      "evidence_ids": [
+        "5994771972",
+        "5996233695",
+        "5996789173",
+        "5994772110",
+        "5973258212",
+        "5973283770",
+        "5993502164",
+        "5993502122",
+        "5993502863",
+        "5993502156",
+        "5993502409",
+        "5993502240",
+        "5989981122",
+        "5989979890",
+        "5993502923",
+        "5993502459",
+        "5993502455",
+        "5993502880",
+        "5993502271",
+        "5993502901",
+        "5995535353",
+        "5996259411",
+        "5998411458",
+        "5996653337",
+        "5988076698",
+        "5974684035",
+        "5977097690",
+        "5988264893",
+        "5996259407",
+        "5977326978",
+        "5976722617",
+        "6002336821",
+        "5980606145",
+        "5979846833",
+        "5965605013",
+        "5972562448",
+        "5987469209",
+        "5997491922",
+        "5984898893",
+        "5998965215"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Elastic (12), JPMorgan Chase (9), JPMorganChase (7), Deloitte (7), Actalent (6) - together 30% of postings.",
+      "confidence": "High",
+      "n_postings": 41,
+      "metric": "top_employers",
+      "evidence_ids": [
+        "5993502164",
+        "5993502122",
+        "5993502863",
+        "5993502156",
+        "5993502409",
+        "5993502240",
+        "5993502923",
+        "5993502459",
+        "5993502455",
+        "5993502880",
+        "5993502271",
+        "5993502901",
+        "5977326978",
+        "5969231356",
+        "5977326999",
+        "5977326943",
+        "5994794720",
+        "5971863255",
+        "5974342363",
+        "5969231360",
+        "5994794732",
+        "5977097690",
+        "5970067716",
+        "5978021994",
+        "5996083755",
+        "5972840209",
+        "5975000275",
+        "5994453869",
+        "6002708717",
+        "6002709262",
+        "6002709257",
+        "5998082085",
+        "5988266932",
+        "6001433223",
+        "5971850910",
+        "5996789173",
+        "5989979890",
+        "5996653337",
+        "5984898893",
+        "5984148220"
+      ]
+    },
+    {
+      "finding": "Only 14% of postings state pay (19 of 138); another 119 carry only a site-estimated salary, which was excluded.",
+      "confidence": "High",
+      "n_postings": 138,
+      "metric": "pay_disclosure",
+      "evidence_ids": [
+        "5974684035",
+        "5976722617",
+        "5972562448",
+        "5987469209",
+        "5997491922",
+        "5966789263",
+        "5972841828",
+        "6003009101",
+        "6000451682",
+        "5986028187",
+        "5972473827",
+        "6003322144",
+        "5970265805",
+        "5967633597",
+        "6002494672",
+        "5992255333",
+        "5996746248",
+        "5998796980",
+        "5973561040"
+      ]
+    },
+    {
+      "finding": "Median pay is USD 118,600 per year (middle 50%: USD 92,825 - USD 149,288), based on 19 postings that state pay; 2 needed hourly/monthly conversion.",
+      "confidence": "Medium",
+      "n_postings": 19,
+      "metric": "pay",
+      "evidence_ids": [
+        "5974684035",
+        "5976722617",
+        "5972562448",
+        "5987469209",
+        "5997491922",
+        "5966789263",
+        "5972841828",
+        "6003009101",
+        "6000451682",
+        "5986028187",
+        "5972473827",
+        "6003322144",
+        "5970265805",
+        "5967633597",
+        "6002494672",
+        "5992255333",
+        "5996746248",
+        "5998796980",
+        "5973561040"
+      ]
+    },
+    {
+      "finding": "AI is named in 32 of the 84 postings whose text lists skills (38%); 53 truncated snippets named none.",
+      "confidence": "High",
+      "n_postings": 32,
+      "metric": "skill:AI",
+      "evidence_ids": [
+        "5993502863",
+        "5993502156",
+        "5993502409",
+        "5993502240",
+        "5993502923",
+        "5993502459",
+        "5993502455",
+        "5993502880",
+        "5993502271",
+        "5993502901",
+        "5965605013",
+        "5969663886",
+        "6002982882",
+        "5972670868",
+        "5998082085",
+        "5988266932",
+        "5977318401",
+        "5972840209",
+        "5971863255",
+        "5969231360",
+        "5999320732",
+        "5998405041",
+        "5971850910",
+        "5994453869",
+        "5994794732",
+        "5995244156",
+        "5970265805",
+        "5999235716",
+        "5998245548",
+        "5996746248",
+        "5998404670",
+        "5998544863"
+      ]
+    },
+    {
+      "finding": "Java is named in 16 of the 84 postings whose text lists skills (19%); 53 truncated snippets named none.",
+      "confidence": "High",
+      "n_postings": 16,
+      "metric": "skill:Java",
+      "evidence_ids": [
+        "5971886626",
+        "6002982882",
+        "5982200988",
+        "6003009992",
+        "5977677727",
+        "6002705420",
+        "5972840209",
+        "5971863255",
+        "5975000275",
+        "5974342363",
+        "6003322144",
+        "5994453869",
+        "5994794732",
+        "5995244156",
+        "5994976601",
+        "5976263791"
+      ]
+    },
+    {
+      "finding": "C++ is named in 10 of the 84 postings whose text lists skills (12%); 53 truncated snippets named none.",
+      "confidence": "Medium",
+      "n_postings": 10,
+      "metric": "skill:C++",
+      "evidence_ids": [
+        "5996789173",
+        "5989979890",
+        "5996653337",
+        "5984898893",
+        "5977209833",
+        "5984148220",
+        "5974933327",
+        "5984898900",
+        "5975101922",
+        "5971128358"
+      ]
+    },
+    {
+      "finding": "Python is named in 8 of the 84 postings whose text lists skills (10%); 53 truncated snippets named none.",
+      "confidence": "Medium",
+      "n_postings": 8,
+      "metric": "skill:Python",
+      "evidence_ids": [
+        "6002336821",
+        "5969175088",
+        "5978021994",
+        "5977326999",
+        "5977677727",
+        "5975000275",
+        "5974342363",
+        "5998945015"
+      ]
+    },
+    {
+      "finding": "React is named in 8 of the 84 postings whose text lists skills (10%); 53 truncated snippets named none.",
+      "confidence": "Medium",
+      "n_postings": 8,
+      "metric": "skill:React",
+      "evidence_ids": [
+        "5978021994",
+        "5977326999",
+        "5994453869",
+        "5994794732",
+        "5995244156",
+        "5979767238",
+        "5996370781",
+        "5994976601"
+      ]
+    },
+    {
+      "finding": "Among 24 postings that state a work mode: 75% on-site, 8% hybrid, 17% remote.",
+      "confidence": "Medium",
+      "n_postings": 24,
+      "metric": "work_mode",
+      "evidence_ids": [
+        "5996789173",
+        "5973258212",
+        "5989979890",
+        "5998411458",
+        "5996653337",
+        "5984898893",
+        "5971886626",
+        "6002982882",
+        "5984148220",
+        "5984898900",
+        "5998405041",
+        "5998245548",
+        "5998404670",
+        "5998945015",
+        "5970646191",
+        "5967899999",
+        "5976263791",
+        "5998544863",
+        "5972562448",
+        "5979981744",
+        "6003009101",
+        "6000451682",
+        "6003322144",
+        "5999235716"
+      ]
+    },
+    {
+      "finding": "82% of the 78 postings that state a level ask for senior/lead profiles (the other 60 state none, so this over-represents senior roles).",
+      "confidence": "High",
+      "n_postings": 78,
+      "metric": "seniority",
+      "evidence_ids": [
+        "5994772110",
+        "5993502863",
+        "5993502240",
+        "5993502923",
+        "5993502459",
+        "5993502455",
+        "5993502271",
+        "5974684035",
+        "5977097690",
+        "5996259407",
+        "5977326978",
+        "5976722617",
+        "5980606145",
+        "5979846833",
+        "5965605013",
+        "5998965215",
+        "5971886626",
+        "5977209833",
+        "5969663886",
+        "6002982882",
+        "5988264890",
+        "5972841828",
+        "5995752748",
+        "5975258363",
+        "6000451682",
+        "5978626977",
+        "5970265805",
+        "5967633597",
+        "5970526181",
+        "5998404670",
+        "5998945015",
+        "5985995082",
+        "5984909208",
+        "5967899999",
+        "5972574259",
+        "5972772611",
+        "5971128358",
+        "5996370781",
+        "5986462402",
+        "5998544863"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Senior Software Engineer",
+    "salary_band": {
+      "low": 92825.0,
+      "high": 149288.0,
+      "median": 118600.0,
+      "currency": "USD",
+      "period": "year",
+      "based_on_postings": 19
+    },
+    "salary_note": "",
+    "top_skills": [
+      "AI",
+      "Java",
+      "Python",
+      "React",
+      "Cloud",
+      "Machine Learning"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "High demand is indicated by a large volume of recent job postings from many distinct employers, alongside a high senior share suggesting organizations are competing for experienced talent.",
+    "drivers": [
+      {
+        "signal": "posting_count",
+        "value": 138.0
+      },
+      {
+        "signal": "recent_14d_share",
+        "value": 0.601
+      },
+      {
+        "signal": "distinct_employers",
+        "value": 68.0
+      },
+      {
+        "signal": "senior_share",
+        "value": 0.821
+      }
+    ],
+    "caveats": [
+      "The pay disclosure rate is low, limiting the ability to assess how competitive compensation packages are across the market.",
+      "The sample size for pay known n is relatively small."
+    ],
+    "confidence": "Medium",
+    "baseline_label": "Competitive",
+    "basis": "Based on job-posting evidence only (demand side). Candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [
+      {
+        "question": "What specific type of engineer are you (e.g., Software, Civil, Mechanical)?",
+        "answer": "Software"
+      },
+      {
+        "question": "What specific city in Texas are you looking for?",
+        "answer": "Houston"
+      }
+    ],
+    "postings_found": 488,
+    "postings_after_dedupe": 235,
+    "postings_relevant": 160,
+    "postings_analysed": 160,
+    "broaden_retries_used": 0,
+    "api_calls": 10,
+    "assumptions": [
+      "Assumed seniority level is open.",
+      "Assumed work mode preference is open.",
+      "Coverage: Adzuna reports 510 postings matching 'Software Engineer'; fetched the 150 most relevant (API budget / page limit).",
+      "Coverage: Adzuna reports 472 postings matching 'Software Developer'; fetched the 150 most relevant (API budget / page limit).",
+      "Coverage: Adzuna reports 510 postings matching 'Software Engineering'; fetched the 150 most relevant (API budget / page limit)."
+    ],
+    "warnings": [],
+    "limitations": [
+      "Adzuna returns truncated descriptions, so skills reflect the snippet, not the full ad.",
+      "Hiring outlook uses demand-side evidence only; candidate supply is not measured.",
+      "Site-estimated (predicted) salaries are excluded from pay statistics.",
+      "Free-tier caps limit the number of postings analysed; see warnings."
+    ],
+    "models_used": [
+      "gemini"
+    ]
+  },
+  "sources": {
+    "5976722617": {
+      "title": "Senior Software Engineer",
+      "company": "Lynx Software Technologies, Inc.",
+      "url": "https://www.adzuna.com/details/5976722617?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-23T23:16:06Z"
+    },
+    "5971850910": {
+      "title": "Software Engineer II - Full-stack Developer with Anthropic Experience",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/5971850910?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-19T11:42:33Z"
+    },
+    "6000451682": {
+      "title": "Senior Full Stack Software Engineer",
+      "company": "Maximus",
+      "url": "https://www.adzuna.com/details/6000451682?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-11T20:19:15Z"
+    },
+    "5992255333": {
+      "title": "Early Career NASA Spacecraft Flight Software Development Engineer",
+      "company": "CACI",
+      "url": "https://www.adzuna.com/land/ad/5992255333?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=3F317E6E2AA3189BDFCEE5EE3967B558CF3C5B00",
+      "created": "2026-12-06T06:10:35Z"
+    },
+    "5984148220": {
+      "title": "Embedded Software Engineer (C/C++)",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/details/5984148220?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-01T02:32:03Z"
+    },
+    "5977097690": {
+      "title": "Software Engineer III",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5977097690?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=BED1E3BC29B06BFD1B7968C06BA4940EFE2CC928",
+      "created": "2026-11-24T07:06:38Z"
+    },
+    "5970646191": {
+      "title": "DoD SkillBridge Internship - Cybersecurity Software and Systems Engineer",
+      "company": "Amentum",
+      "url": "https://www.adzuna.com/details/5970646191?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-18T12:38:52Z"
+    },
+    "5974342363": {
+      "title": "Lead Software Engineer - Java/Python, SQL, Databricks",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5974342363?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-21T11:52:52Z"
+    },
+    "5974933327": {
+      "title": "Software Engineer, Data Infrastructure (C++)",
+      "company": "Bot Auto",
+      "url": "https://www.adzuna.com/details/5974933327?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-22T06:09:41Z"
+    },
+    "6002494672": {
+      "title": "NASA Space Reactor-1 Freedom Software Systems Engineer",
+      "company": "CACI",
+      "url": "https://www.adzuna.com/land/ad/6002494672?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=28DD3D879340B80AD1E319C39CE506CB227ECFEB",
+      "created": "2026-12-13T07:42:05Z"
+    },
+    "5986028187": {
+      "title": "Full-Stack Software Engineer (University Relations)",
+      "company": "Occidental Petroleum",
+      "url": "https://www.adzuna.com/details/5986028187?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-02T05:35:13Z"
+    },
+    "5975000275": {
+      "title": "Lead Software Engineer - Java/Python, SQL, Databricks",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5975000275?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=A7236889E8E59AEB14B6D40156CBBD0C0887ED1B",
+      "created": "2026-11-22T07:36:07Z"
+    },
+    "5988264893": {
+      "title": "Software Engineer, AI",
+      "company": "Constellation",
+      "url": "https://www.adzuna.com/details/5988264893?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-03T11:39:59Z"
+    },
+    "5979981744": {
+      "title": "Associate Software Engineer - Pathway (June 2027 & January 2027)",
+      "company": "National Oilwell Varco",
+      "url": "https://www.adzuna.com/details/5979981744?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-26T14:21:05Z"
+    },
+    "5967633597": {
+      "title": "NASA Commercial Spacecraft Flight Software Systems Engineer",
+      "company": "CACI",
+      "url": "https://www.adzuna.com/land/ad/5967633597?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=54765C082AB3C4819F8BD716601278225BC393E4",
+      "created": "2026-11-16T05:17:17Z"
+    },
+    "5977326943": {
+      "title": "Lead Software Engineer - Developer Platform (SCM)",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5977326943?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T11:48:48Z"
+    },
+    "5998544863": {
+      "title": "B2- Sr. Full Stack SW Engineer - Angular / .NET / AI Foundry",
+      "company": "Apex Systems",
+      "url": "https://www.adzuna.com/land/ad/5998544863?se=vJbhCdH38RGj6o5JssM-ew&utm_medium=api&utm_source=b84b2089&v=C9FC2C9C3B4FAD946B0DE18E7E47C9471E9391AF",
+      "created": "2026-12-10T17:38:55Z"
+    },
+    "5978626977": {
+      "title": "Sr. Software Engineer, Development Platform",
+      "company": "Crane Worldwide Logistics",
+      "url": "https://www.adzuna.com/details/5978626977?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-25T11:41:45Z"
+    },
+    "5998404670": {
+      "title": "Sr. Full Stack SW Engineer - Angular / .NET / AI Foundry",
+      "company": "Apex Systems",
+      "url": "https://www.adzuna.com/land/ad/5998404670?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=C516265240D4BAFB79291E055F0EF5E20374D4F1",
+      "created": "2026-12-10T15:36:42Z"
+    },
+    "5982200988": {
+      "title": "Lead Software Engineer- Java - JPA",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "url": "https://www.adzuna.com/details/5982200988?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-28T20:13:14Z"
+    },
+    "5972840209": {
+      "title": "Lead Software Engineer - Software Architect / AI Supply Chain / Java",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5972840209?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=EC14502076EA24CD4100560977DB62DB6B095335",
+      "created": "2026-11-20T07:12:13Z"
+    },
+    "5993502164": {
+      "title": "Principal Software Engineer - Search Infra",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502164?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=D9EA13C994AAF4980981BAA3290C2ED6BB332FEC",
+      "created": "2026-12-07T11:08:42Z"
+    },
+    "5993502863": {
+      "title": "Senior Software Engineer - Performance Tuning",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502863?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=2DEA43204D3327EA0EE2F04BC1CBEACB719482E6",
+      "created": "2026-12-07T11:09:40Z"
+    },
+    "5972473827": {
+      "title": "Software Systems Engineer",
+      "company": "HP",
+      "url": "https://www.adzuna.com/details/5972473827?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T00:13:07Z"
+    },
+    "5996259407": {
+      "title": "Senior Software Engineer",
+      "company": "Marathon Petroleum Corporation",
+      "url": "https://www.adzuna.com/details/5996259407?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T11:49:28Z"
+    },
+    "5972841828": {
+      "title": "Principal Application Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.com/details/5972841828?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T07:20:22Z"
+    },
+    "5988076698": {
+      "title": "Senior Software Engineer, Foundational Data Engineering - NYC / Houston, TX- Systematic Quant Fund",
+      "company": "Oxford Knight",
+      "url": "https://www.adzuna.com/land/ad/5988076698?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=BC167C4C0C7E2CD9A53FC9C09E53610E56CB1B0D",
+      "created": "2026-12-03T08:30:48Z"
+    },
+    "5995535353": {
+      "title": "Software Engineer",
+      "company": "Baker Hughes",
+      "url": "https://www.adzuna.com/details/5995535353?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T00:10:31Z"
+    },
+    "5996259411": {
+      "title": "Software Engineer",
+      "company": "Marathon Petroleum Corporation",
+      "url": "https://www.adzuna.com/details/5996259411?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T11:49:28Z"
+    },
+    "5993502240": {
+      "title": "Senior Software Engineer - Vector Search",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502240?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=F458B06FC73FB4124AA4F11FDE8D2B74A78332BB",
+      "created": "2026-12-07T11:09:01Z"
+    },
+    "5972772611": {
+      "title": "Sr Principal Software Developer (Knowledge of Advanced Process Control)",
+      "company": "AspenTech",
+      "url": "https://www.adzuna.com/details/5972772611?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T06:22:32Z"
+    },
+    "5988264890": {
+      "title": "Principal Software Engineer - Monarch",
+      "company": "Constellation",
+      "url": "https://www.adzuna.com/details/5988264890?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-03T11:39:59Z"
+    },
+    "5965605013": {
+      "title": "Principal Software Engineer",
+      "company": "Baylor Genetics",
+      "url": "https://www.adzuna.com/details/5965605013?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-14T05:21:36Z"
+    },
+    "5998796980": {
+      "title": "Backend Software Developer",
+      "company": "Maximus",
+      "url": "https://www.adzuna.com/details/5998796980?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T20:19:05Z"
+    },
+    "5972574259": {
+      "title": "Sr Software Developer (Exp w/C# &.NET)",
+      "company": "AspenTech",
+      "url": "https://www.adzuna.com/details/5972574259?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T01:51:24Z"
+    },
+    "6002705420": {
+      "title": "Angular UI/Java Software Engineer 6501062",
+      "company": "Accenture",
+      "url": "https://www.adzuna.com/details/6002705420?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T11:40:27Z"
+    },
+    "5973561040": {
+      "title": "Software Developer – Entry Level",
+      "company": "CGI",
+      "url": "https://www.adzuna.com/land/ad/5973561040?se=vgYpBdH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=71CC386EFFE6DB4E139588DBB9C4041F036BE477",
+      "created": "2026-11-20T23:58:09Z"
+    },
+    "5993502271": {
+      "title": "Senior Software Engineer - Storage Engine, Database Internals",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502271?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=FD7F936130A5E7C981A7C50D2FC9F610F1081AB1",
+      "created": "2026-12-07T11:09:01Z"
+    },
+    "5971128358": {
+      "title": "Principal Software Developer (C++/Design Pattern/TDD/Parallel Programming Exp)",
+      "company": "AspenTech",
+      "url": "https://www.adzuna.com/details/5971128358?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-19T00:32:39Z"
+    },
+    "5977326978": {
+      "title": "Software Engineer III",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5977326978?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T11:48:54Z"
+    },
+    "5975101922": {
+      "title": "Command and Data Handling (C&DH) Flight software engineer - (ACFSE111926.1)",
+      "company": "Cimarron",
+      "url": "https://www.adzuna.com/land/ad/5975101922?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=291061D349544B044FB64F7F8AA018BFCA7DFF4B",
+      "created": "2026-11-22T08:30:08Z"
+    },
+    "5967899999": {
+      "title": "Endur Software Developer V",
+      "company": "Community Talent Partners",
+      "url": "https://www.adzuna.com/details/5967899999?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-16T10:13:36Z"
+    },
+    "5993502880": {
+      "title": "Principal Software Engineer I - Platform Billing Core",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502880?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=552F3620623C8F9428D7CC5730B312A6568B40BA",
+      "created": "2026-12-07T11:09:40Z"
+    },
+    "5989981122": {
+      "title": "Software Engineer & System Analyst",
+      "company": "SBS Corp.",
+      "url": "https://www.adzuna.com/land/ad/5989981122?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=AC0168DA9DA55C110F3A7988AD83F4CF8E93BAA0",
+      "created": "2026-12-04T15:19:08Z"
+    },
+    "5977318401": {
+      "title": "AI Native Software Engineer - Americas Market",
+      "company": "Accenture",
+      "url": "https://www.adzuna.com/details/5977318401?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T11:37:25Z"
+    },
+    "5997491922": {
+      "title": "Flight Software Engineer",
+      "company": "Amentum",
+      "url": "https://www.adzuna.com/details/5997491922?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T06:07:23Z"
+    },
+    "5998405041": {
+      "title": "Software & DevOps/AI Engineer",
+      "company": "Apex Systems",
+      "url": "https://www.adzuna.com/land/ad/5998405041?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=94208CA7B005206DE921EAF13106E407AE0CCC4D",
+      "created": "2026-12-10T15:36:47Z"
+    },
+    "5995244156": {
+      "title": "Lead Software Engineer - Java/Full Stack/React/Cloud/AI",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "url": "https://www.adzuna.com/details/5995244156?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-08T20:18:22Z"
+    },
+    "5966789263": {
+      "title": "Embedded Firmware and Software Engineer",
+      "company": "HP",
+      "url": "https://www.adzuna.com/details/5966789263?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-15T06:30:00Z"
+    },
+    "6002708717": {
+      "title": "Lead Appian Software Engineer",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/6002708717?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T11:43:39Z"
+    },
+    "5996370781": {
+      "title": "Senior Full Stack Developer React.js / Node.js",
+      "company": "VDart, Inc.",
+      "url": "https://www.adzuna.com/land/ad/5996370781?se=Bo7uBtH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=EEC999F173071CF593833EC02917BFCFDAC19E91",
+      "created": "2026-12-09T13:34:10Z"
+    },
+    "5989979890": {
+      "title": "Embedded Software Engineer (C/C++)",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/land/ad/5989979890?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=6BEE1AAF95012C16CB9ED70A6024A2F4036940BF",
+      "created": "2026-12-04T15:18:45Z"
+    },
+    "5999320732": {
+      "title": "Data Scientist Spatial Portal and Scientific Software Engineering",
+      "company": "UT MD Anderson Cancer Center",
+      "url": "https://www.adzuna.com/details/5999320732?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-11T04:57:58Z"
+    },
+    "6003322144": {
+      "title": "Junior Data Warehouse Developer/Junior Software Engineer – Remote",
+      "company": "SynergisticIT",
+      "url": "https://www.adzuna.com/details/6003322144?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-14T02:01:53Z"
+    },
+    "5969175088": {
+      "title": "Full Stack Front Office Software Engineer | Houston, TX- Leading Global Energy Commodities Trading",
+      "company": "Oxford Knight",
+      "url": "https://www.adzuna.com/land/ad/5969175088?se=jOy-AdH38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=E630D609C7807E5940BF748998FDEE1F1E37F376",
+      "created": "2026-11-17T10:30:18Z"
+    },
+    "6003009992": {
+      "title": "Lead Software Engineer - Java - Equities",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "url": "https://www.adzuna.com/details/6003009992?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T20:22:56Z"
+    },
+    "5971863255": {
+      "title": "Lead Software Engineer - Software Architect / AI Supply Chain / Java",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5971863255?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-19T11:50:54Z"
+    },
+    "5996233695": {
+      "title": "Staff Software Engineer",
+      "company": "dbt Labs",
+      "url": "https://www.adzuna.com/land/ad/5996233695?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=12832A1BE2E0A10983669854E037E8375D21D6E0",
+      "created": "2026-12-09T11:10:59Z"
+    },
+    "5993502923": {
+      "title": "Senior Software Engineer - Query Engine, Database Internals",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502923?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=554BF0DF296AFCDB7DC64345AC9E90A32E6137AD",
+      "created": "2026-12-07T11:09:40Z"
+    },
+    "6001433223": {
+      "title": "Mobile Developer - Project Software Engineer III",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/6001433223?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-12T11:43:35Z"
+    },
+    "5995752748": {
+      "title": "Senior Specialist - Software Engineering",
+      "company": "Baker Hughes",
+      "url": "https://www.adzuna.com/details/5995752748?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T03:25:51Z"
+    },
+    "5998245548": {
+      "title": "Full Stack AI Engineer",
+      "company": "INSPYR Solutions",
+      "url": "https://www.adzuna.com/land/ad/5998245548?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=4C59736E48B84DA9A9E85E133ADC7168D75F5F30",
+      "created": "2026-12-10T13:39:44Z"
+    },
+    "6002709257": {
+      "title": "Agentic Delivery Software Engineer III",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/6002709257?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T11:44:13Z"
+    },
+    "5969231356": {
+      "title": "Lead Software Engineer - Data Engineer",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5969231356?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-17T11:43:49Z"
+    },
+    "5998411458": {
+      "title": "Software & Integrations Engineer",
+      "company": "Apex Systems",
+      "url": "https://www.adzuna.com/land/ad/5998411458?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=F0651F2D6163290F631D5A9E4CE206F066411B07",
+      "created": "2026-12-10T15:38:20Z"
+    },
+    "5974684035": {
+      "title": "Principal Software Engineer",
+      "company": "S3",
+      "url": "https://www.adzuna.com/land/ad/5974684035?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=A1D39EB148729B27B9B2E721C2339203371FE503",
+      "created": "2026-11-22T00:12:12Z"
+    },
+    "5998082085": {
+      "title": "Software Engineer II- Full-stack Developer",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/5998082085?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T11:43:08Z"
+    },
+    "5979767238": {
+      "title": "Full-Stack Software Developer",
+      "company": "myDNA",
+      "url": "https://www.adzuna.com/details/5979767238?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-26T09:25:21Z"
+    },
+    "5970067716": {
+      "title": "Lead Software Engineer - Data Engineer",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5970067716?se=jOy-AdH38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=E0B7B995C51B4A8DEC0210F51CD872A71297D966",
+      "created": "2026-11-18T03:55:25Z"
+    },
+    "5979846833": {
+      "title": "Sr Software Engineer",
+      "company": "Cengage Group",
+      "url": "https://www.adzuna.com/details/5979846833?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-26T11:36:07Z"
+    },
+    "5984898893": {
+      "title": "Flight Software Engineer",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/details/5984898893?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-01T11:42:18Z"
+    },
+    "5993502455": {
+      "title": "Senior Software Engineer - Serverless - Platform Control Plane",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502455?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=50FA0F38AF62E5CB1BF10AEB04D48E31BFAD9B47",
+      "created": "2026-12-07T11:09:24Z"
+    },
+    "5988266932": {
+      "title": "Mainframe Application Modernization Software Engineer and Architect",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/5988266932?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-03T11:40:58Z"
+    },
+    "5978021994": {
+      "title": "Lead Software Engineer - Python/React",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5978021994?se=jOy-AdH38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=ED9901DFD75AD752821B4D6D351321AFA916CF64",
+      "created": "2026-11-25T02:20:04Z"
+    },
+    "5996746248": {
+      "title": "Lead Engineer, AI Software",
+      "company": "Maximus",
+      "url": "https://www.adzuna.com/details/5996746248?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T20:19:12Z"
+    },
+    "6002336821": {
+      "title": "Software Engineer III",
+      "company": "FCCU Career",
+      "url": "https://www.adzuna.com/details/6002336821?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T05:24:44Z"
+    },
+    "5970526181": {
+      "title": "NASA Commercial Spacecraft Flight Software Systems Engineer",
+      "company": "CACI International",
+      "url": "https://www.adzuna.com/details/5970526181?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-18T11:38:37Z"
+    },
+    "5999235716": {
+      "title": "AI Coding Tools Expert Contributor - Software Developers & Engineers (Remote, Freelance)",
+      "company": "NewtonX",
+      "url": "https://www.adzuna.com/land/ad/5999235716?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=DDE0EFDCF1CEA87A4D777218F7C2C48A0EA3A2CC",
+      "created": "2026-12-11T03:09:40Z"
+    },
+    "5994453869": {
+      "title": "Lead Software Engineer - Java/Full Stack/React/Cloud/AI",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5994453869?se=lom7A9H38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=68E4C20920D1BD6F21B70F96AAA5D18CB32D5144",
+      "created": "2026-12-08T06:41:01Z"
+    },
+    "6002709262": {
+      "title": "Appian Architect - Software Engineer",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.com/details/6002709262?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T11:44:13Z"
+    },
+    "5977326999": {
+      "title": "Lead Software Engineer - Python/React",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5977326999?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T11:48:55Z"
+    },
+    "5996789173": {
+      "title": "Flight Software Engineer",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/land/ad/5996789173?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=2168D3A594D76FCD532F13B6F7DDB2ED6DEE86BE",
+      "created": "2026-12-09T21:38:10Z"
+    },
+    "5994794732": {
+      "title": "Lead Software Engineer - Java/Full Stack/React/Cloud/AI",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5994794732?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-08T11:46:51Z"
+    },
+    "5996083755": {
+      "title": "Lead Software Engineer - Market Risk Tech",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.com/land/ad/5996083755?se=jOy-AdH38RGSCe0hnxOY1A&utm_medium=api&utm_source=b84b2089&v=DFBE0AA1EFAA1520BE3D53F2ECDEAC44837315F4",
+      "created": "2026-12-09T08:36:40Z"
+    },
+    "5994771972": {
+      "title": "Architect Software Engineer",
+      "company": "Housecall Pro",
+      "url": "https://www.adzuna.com/land/ad/5994771972?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=AF1B92C0B86A8918952F365EC136BD8EBE848533",
+      "created": "2026-12-08T11:15:50Z"
+    },
+    "5996653337": {
+      "title": "Flight Software Engineer",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/details/5996653337?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-09T19:12:45Z"
+    },
+    "6002982882": {
+      "title": "Software Engineer-Other - Advanced",
+      "company": "Pinnacle Technical Resources",
+      "url": "https://www.adzuna.com/details/6002982882?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T19:59:11Z"
+    },
+    "5985995082": {
+      "title": "Senior Software Developer",
+      "company": "Home Depot",
+      "url": "https://www.adzuna.com/land/ad/5985995082?se=vgYpBdH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=DF30B45092811AD2BE98A552ECF5E3566B523818",
+      "created": "2026-12-02T05:12:39Z"
+    },
+    "5998945015": {
+      "title": "Full stack Developer - C#, Python",
+      "company": "VDart Inc",
+      "url": "https://www.adzuna.com/details/5998945015?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T23:06:54Z"
+    },
+    "5969663886": {
+      "title": "Staff Software Engineer ID99041",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.com/details/5969663886?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-17T21:58:36Z"
+    },
+    "5973283770": {
+      "title": "Principal Application Software Engineer",
+      "company": "Oracle Corporation",
+      "url": "https://www.adzuna.com/land/ad/5973283770?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=0E4655382D6FEB8B4417264845F83E81D6CDF54B",
+      "created": "2026-11-20T18:08:12Z"
+    },
+    "5998965215": {
+      "title": "Principal Software Engineer",
+      "company": "American Bureau of Shipping",
+      "url": "https://www.adzuna.com/details/5998965215?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-10T23:20:44Z"
+    },
+    "5977677727": {
+      "title": "Lead Software Engineer - Java/Python/Cloud",
+      "company": "JPMorgan Chase Bank, N.A.",
+      "url": "https://www.adzuna.com/details/5977677727?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T20:12:57Z"
+    },
+    "5977209833": {
+      "title": "Senior Software Engineer",
+      "company": "Lynx Software Technologies",
+      "url": "https://www.adzuna.com/details/5977209833?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-24T08:46:16Z"
+    },
+    "5986462402": {
+      "title": "Senior Full-Stack Developer (.net) - Oil & Gas",
+      "company": "Capgemini",
+      "url": "https://www.adzuna.com/details/5986462402?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-02T11:37:32Z"
+    },
+    "5994772110": {
+      "title": "Senior Staff Software Engineer",
+      "company": "Housecall Pro",
+      "url": "https://www.adzuna.com/land/ad/5994772110?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=97887085BEC112416DB0D24549E99616FF4F57D8",
+      "created": "2026-12-08T11:15:53Z"
+    },
+    "5993502409": {
+      "title": "Principal Software Engineer - Storage Engine",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502409?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=54579CF6EEB17DAE21FB1840A408A73FE6DAFA18",
+      "created": "2026-12-07T11:09:23Z"
+    },
+    "5993502459": {
+      "title": "Senior Software Engineer - IAM - Control Plane - Platform",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502459?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=292ECBF2218D2A09C01B52931776F8AF12984FAC",
+      "created": "2026-12-07T11:09:24Z"
+    },
+    "5993502156": {
+      "title": "Principal Software Engineer - Performance Tuning",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502156?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=72EBD3F5A64027A373C1487F7516F21720F165A3",
+      "created": "2026-12-07T11:08:42Z"
+    },
+    "5973258212": {
+      "title": "Principal Software Engineer",
+      "company": "Strategic Staffing Solutions",
+      "url": "https://www.adzuna.com/land/ad/5973258212?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=DBD7C8D24BB15C5B287B332F6911D2DB009B2900",
+      "created": "2026-11-20T16:01:49Z"
+    },
+    "5984898900": {
+      "title": "Embedded Software Engineer (C/C++)",
+      "company": "Actalent",
+      "url": "https://www.adzuna.com/details/5984898900?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-01T11:42:18Z"
+    },
+    "5980606145": {
+      "title": "Senior Software Engineer",
+      "company": "Hope Media Group",
+      "url": "https://www.adzuna.com/details/5980606145?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-27T06:20:24Z"
+    },
+    "5972670868": {
+      "title": "Mid-Level Software Engineer",
+      "company": "Ignite",
+      "url": "https://www.adzuna.com/details/5972670868?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T03:23:49Z"
+    },
+    "5975258363": {
+      "title": "Principal Application Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.com/details/5975258363?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-22T11:59:30Z"
+    },
+    "5984909208": {
+      "title": "Senior Software Developer",
+      "company": "Home Depot",
+      "url": "https://www.adzuna.com/details/5984909208?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-01T11:55:53Z"
+    },
+    "5993502901": {
+      "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502901?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=9102A3670119757D1ABAB2882CA499167E501BF5",
+      "created": "2026-12-07T11:09:40Z"
+    },
+    "6003009101": {
+      "title": "Associate Engineer, Software Engineering",
+      "company": "Maximus",
+      "url": "https://www.adzuna.com/details/6003009101?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-13T20:22:48Z"
+    },
+    "5969231360": {
+      "title": "Lead Software Engineer - AI/ML OPS Engineer",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5969231360?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-17T11:43:49Z"
+    },
+    "5994794720": {
+      "title": "Lead Software Engineer - Market Risk Tech",
+      "company": "JPMorgan Chase",
+      "url": "https://www.adzuna.com/details/5994794720?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-08T11:46:51Z"
+    },
+    "5970265805": {
+      "title": "[Agentic AI] Senior Software Engineer, AI Memory Systems & Resource Management",
+      "company": "HP",
+      "url": "https://www.adzuna.com/details/5970265805?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-18T07:33:31Z"
+    },
+    "5976263791": {
+      "title": "Actimize Full-stack Engineer",
+      "company": "Huntington National Bank",
+      "url": "https://www.adzuna.com/details/5976263791?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-23T12:02:38Z"
+    },
+    "5987469209": {
+      "title": "Embedded Software Engineer",
+      "company": "Amentum",
+      "url": "https://www.adzuna.com/details/5987469209?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-03T02:22:42Z"
+    },
+    "5971886626": {
+      "title": "Senior Data Engineer / Software Engineer (SQL, Databricks, Java, Spark)",
+      "company": "Intuitive Insights LLC",
+      "url": "https://www.adzuna.com/land/ad/5971886626?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=E1613629E217602C4BAA1F4F393B213F8DE2895F",
+      "created": "2026-11-19T12:08:14Z"
+    },
+    "5994976601": {
+      "title": "Full Stack Java Developer",
+      "company": "Scalable Systems",
+      "url": "https://www.adzuna.com/land/ad/5994976601?se=Bo7uBtH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=A1E5C2B5FAFC378D603616ECBDE2FDCBD316302B",
+      "created": "2026-12-08T15:29:41Z"
+    },
+    "5972562448": {
+      "title": "AI Software Engineer",
+      "company": "Arva Intelligence",
+      "url": "https://www.adzuna.com/details/5972562448?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-11-20T01:21:34Z"
+    },
+    "5993502122": {
+      "title": "Principal Software Engineer - Vector Search",
+      "company": "Elastic",
+      "url": "https://www.adzuna.com/land/ad/5993502122?se=QPdHANH38RGtX7yeciEipw&utm_medium=api&utm_source=b84b2089&v=9A2544BA00C00A52CED274646D031AADD621E11F",
+      "created": "2026-12-07T11:08:42Z"
+    }
+  },
+  "attribution": "Job data: The Adzuna API (https://www.adzuna.com)"
+}

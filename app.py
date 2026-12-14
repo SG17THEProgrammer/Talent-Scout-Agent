@@ -3,6 +3,7 @@
 Home page = run history (every run is saved to disk). Run page = live steps while the agent works,
 then the brief + hiring outlook, and a full walkthrough of what every step saw, decided and why.
 """
+import re
 import json
 from pathlib import Path
 
@@ -214,7 +215,7 @@ st.header(f"{brief['role']} - {brief['location']}, {brief['country']}")
 st.markdown(brief["summary"])
 banner = {"Favourable": st.success, "Competitive": st.warning, "Hard to fill": st.error}[o["label"]]
 banner(f"**{OUTLOOK_ICON[o['label']]} Hiring outlook: {o['label']}** ({CONF_ICON[o['confidence']]} {o['confidence']} confidence)\n\n{o['reason']}")
-kpis([("Postings analysed", n["postings_analysed"]), ("Employers hiring", rec["signals"]["distinct_employers"] if rec.get("signals") else "n/a"),
+kpis([("Relevant postings counted", rec["signals"]["posting_count"] if rec.get("signals") else n["postings_analysed"]), ("Employers hiring", rec["signals"]["distinct_employers"] if rec.get("signals") else "n/a"),
       ("Median pay / year", f"{sb['currency']} {sb['median']:,.0f}" if sb else "n/a"),
       ("Pay stated in", f"{rec['signals']['pay_disclosure_rate']:.0%} of postings" if rec.get("signals") else "n/a")])
 with st.expander("What drove this call, and how far to trust it"):
@@ -279,4 +280,12 @@ with tabs[4]:
     js = json.dumps(brief, indent=2, ensure_ascii=False)
     st.download_button("Download brief.json", js, "brief.json", "application/json")
     st.download_button("Download brief.md", rec["markdown"], "brief.md", "text/markdown")
+    if st.button("Save as sample in samples/ folder"):
+        slug = re.sub(r"[^a-z0-9]+", "-", f"{rec['input']['role']}-{rec['input']['location']}".lower()).strip("-")
+        out = Path("samples") / slug
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "brief.json").write_text(js, encoding="utf-8")
+        (out / "brief.md").write_text(rec["markdown"], encoding="utf-8")
+        (out / "questions.json").write_text(json.dumps(n["questions_asked"], indent=2), encoding="utf-8")
+        st.success(f"Saved to {out}/")
     st.code(js, language="json")
