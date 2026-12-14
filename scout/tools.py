@@ -114,7 +114,8 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
                 "postings": [_normalise(r, what) for r in data.get("results", [])],
                 "total_available": int(data.get("count", 0)),
             }
-            _cache_set(cache_key, out)
+            if out["postings"]:
+                _cache_set(cache_key, out)
             return {**out, "from_cache": False}
         except requests.Timeout:
             last_err = "timeout"

@@ -238,7 +238,7 @@ def approve_plan(state):
     system = SystemMessage(
         "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
         f"(country='{req['country']}'). "
-        "Stop calling tools when you have enough postings or the plan is covered; then reply with one short sentence. "
+        "Do NOT judge whether there are enough postings: the graph checks that. Stop when every title variant has been searched; then reply with one short sentence. "
         "Tool results are summaries; full postings are stored for you.")
     human = HumanMessage(f"Approved search plan: {json.dumps(plan)}")
     return {"search_plan": plan, "messages": [system, human], "fetch_rounds": 0,
@@ -268,9 +268,16 @@ def fetch_agent(state):
                 "events": [_ev("fetch_agent", "Agent choosing searches", "LLM unavailable - running the planned searches directly",
                                why="Fallback so the run still completes.")]}
     calls = list(getattr(ai, "tool_calls", []) or [])
+    if not calls and state.get("fetch_rounds", 0) == 0:   # model skipped searching entirely -> run the plan ourselves
+        plan, req = state["search_plan"], state["request"]
+        calls = [{"name": "search_jobs", "id": f"forced-{i}", "type": "tool_call",
+                  "args": {"what": v, "where": plan["location_query"], "country": req["country"], "max_days_old": plan["max_days_old"]}}
+                 for i, v in enumerate(plan["title_variants"])]
+        ai = AIMessage(content="(model made no searches; running the planned ones)", tool_calls=calls)
     rows = [{"search for": c["args"].get("what"), "where": c["args"].get("where") or "(whole country)",
              "days": c["args"].get("max_days_old"), "page": c["args"].get("page", 1)} for c in calls]
-    decision = f"The model decided to call the jobs tool {len(calls)}x" if calls else "The model decided it has enough - no more searches"
+    decision = (f"The model decided to call the jobs tool {len(calls)}x" if calls
+                else "The model finished its searches; the graph now checks whether there are enough postings")
     return {"messages": [ai], "fetch_rounds": state.get("fetch_rounds", 0) + 1, "models_used": [model],
             "trace": [f"Agent decided to call the jobs tool {len(calls)}x" if calls else "Agent finished searching"],
             "events": [_ev("fetch_agent", "Agent choosing searches", decision, {"Model": model},
@@ -325,14 +332,14 @@ def run_tools(state):
             args = {**base, "page": page}
             _progress(f"Searching Adzuna: '{args.get('what')}' in '{args.get('where') or 'whole country'}' (page {page})...")
             res = search_jobs.invoke(args)
-            calls += 1
+            calls += 0 if res.get("from_cache") else 1
             if page == first and not res.get("error") and not res.get("postings") and args.get("where"):
                 for alt in _location_fallbacks(args["where"], alternates):   # 0 hits: maybe Adzuna spells the place differently
                     if calls >= config.MAX_API_CALLS:
                         break
                     _progress(f"0 results for '{args['where']}' - retrying with '{alt}'...")
                     res2 = search_jobs.invoke({**args, "where": alt})
-                    calls += 1
+                    calls += 0 if res.get("from_cache") else 1
                     if res2.get("postings"):
                         coverage.append(f"Location '{args['where']}' returned 0 postings on Adzuna; used '{alt}' instead.")
                         res, args, base = res2, {**args, "where": alt}, {**base, "where": alt}
@@ -465,8 +472,9 @@ def broaden(state):
     k = state.get("retry_count", 0) + 1
     n = len(state.get("postings", []))
     if k == 1:
-        instr = ("Too few relevant postings. Broaden: use max_days_old=90 and search 2-3 additional close title synonyms "
-                 "of the SAME job (keep the same location).")
+        instr = ("Too few relevant postings. Broaden: use max_days_old=90 and search 2-3 more spellings, word orders or abbreviations of the SAME "
+                 "job title as before. Do NOT switch to a broader or neighbouring role (e.g. a generic 'Software Engineer' or a "
+                 "'Frontend'/'Backend' specialisation when the request is a different specialisation).")
         note = f"Search broadened (retry 1): date range widened to 90 days and synonyms added (only {n} relevant postings)."
     else:
         instr = ("Still too few. Broaden the location: call search_jobs with where='' (whole country) and max_days_old=90 "

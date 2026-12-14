@@ -308,7 +308,10 @@ with tabs[4]:
     st.download_button("Download brief.md", rec["markdown"], "brief.md", "text/markdown")
     if st.button("Save as sample in samples/ folder"):
         slug = re.sub(r"[^a-z0-9]+", "-", f"{rec['input']['role']}-{rec['input']['location']}".lower()).strip("-")
-        out = Path("samples") / slug
+        n = 1
+        while (Path("samples") / f"{slug}-{n}").exists():
+            n += 1
+        out = Path("samples") / f"{slug}-{n}"
         out.mkdir(parents=True, exist_ok=True)
         (out / "brief.json").write_text(js, encoding="utf-8")
         (out / "brief.md").write_text(rec["markdown"], encoding="utf-8")
