@@ -109,3 +109,18 @@ def test_jobs_api_error_does_not_crash(monkeypatch):
     g = build_graph(MemorySaver())
     _, st = run_all(g, "t7", "Data Analyst", "Bangalore")
     assert any("HTTP 500" in w for w in st["brief"]["run_notes"]["warnings"])
+
+
+def test_plan_approval_pause_and_edit(monkeypatch):
+    monkeypatch.setattr(config, "REQUIRE_PLAN_APPROVAL", True)
+    inv, _ = fake_search([make_postings(60)])
+    monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
+    g = build_graph(MemorySaver())
+    ran = [n for n, _ in runner.start(g, "t8", "Data Analyst", "Bangalore")]
+    q = runner.pending_questions(g, "t8")
+    assert q["kind"] == "plan" and "fetch_agent" not in ran          # paused BEFORE any fetching
+    [n for n, _ in runner.resume(g, "t8", {"title_variants": ["Data Analyst", "BI Analyst"], "max_days_old": 14})]
+    st = runner.final_values(g, "t8")
+    assert st["search_plan"]["title_variants"] == ["Data Analyst", "BI Analyst"] and st["search_plan"]["max_days_old"] == 14
+    assert runner.pending_questions(g, "t8") is None
+    assert any("edited" in a for a in st["brief"]["run_notes"]["assumptions"])

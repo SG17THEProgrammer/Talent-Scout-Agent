@@ -32,6 +32,13 @@ def main():
         paused = runner.pending_questions(graph, tid)
         if not paused:
             break
+        if paused.get("kind") == "plan":
+            p = paused["plan"]
+            print("\nProposed search plan:")
+            print(f"  titles: {p['title_variants']}\n  location: {p['location_query']!r}\n  days: {p['max_days_old']}  target: {p['target_postings']}")
+            raw = input("Press Enter to approve, or type new title variants separated by commas > ").strip()
+            stream = runner.resume(graph, tid, {"title_variants": [t.strip() for t in raw.split(",")]} if raw else {})
+            continue
         print("\nThe agent needs more information:")
         answers = [input(f"  {i}. {q}\n     > ") for i, q in enumerate(paused["questions"], 1)]
         stream = runner.resume(graph, tid, answers)

@@ -189,19 +189,66 @@ def plan_search(state):
     plan_d = {"title_variants": variants, "location_query": plan.location_query or req["location"],
               "max_days_old": min(max(plan.max_days_old, 7), 180),
               "target_postings": min(max(plan.target_postings, 30), config.MAX_POSTINGS_ANALYSED), "notes": plan.notes}
-    system = SystemMessage(
-        "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
-        f"(country='{req['country']}')."
-        "Stop calling tools when you have enough postings or the plan is covered; then reply with one short sentence. "
-        "Tool results are summaries; full postings are stored for you.")
-    human = HumanMessage(f"Search plan: {json.dumps(plan_d)}")
-    return {"search_plan": plan_d, "messages": [system, human], "fetch_rounds": 0, "models_used": models, "warnings": warnings,
+    # system = SystemMessage(
+    #     "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
+    #     f"(country='{req['country']}')."
+    #     "Stop calling tools when you have enough postings or the plan is covered; then reply with one short sentence. "
+    #     "Tool results are summaries; full postings are stored for you.")
+    # human = HumanMessage(f"Search plan: {json.dumps(plan_d)}")
+    return {"search_plan": plan_d, 
+            # "messages": [system, human], "fetch_rounds": 0, 
+            "models_used": models, "warnings": warnings,
             "trace": [f"Search plan: {len(variants)} title variants {variants}, '{plan_d['location_query']}', last {plan_d['max_days_old']} days"],
             "events": [_ev("plan_search", "Planning the search", f"Will search {len(variants)} title variants",
                            {"Planned by": source, "Title variants": variants, "Location sent to API": plan_d["location_query"],
                             "Country": req["country_name"], "Only postings newer than": f"{plan_d['max_days_old']} days",
                             "Target postings": plan_d["target_postings"]},
                            why="The plan is a suggestion: Python clamps the date window (7-180 days) and always keeps your original title first.")]}
+
+
+
+# =========================================================== 3b. approve the plan (second human-in-the-loop pause)
+def approve_plan(state):
+    """Second pause: the user approves or edits the search plan before any API call is made.
+    NOTE: on resume LangGraph re-runs this node from its first line, so nothing before interrupt() has side effects."""
+    req, plan = state["request"], dict(state["search_plan"])
+    edits = []
+    if config.REQUIRE_PLAN_APPROVAL:
+        reply = interrupt({"kind": "plan", "plan": plan})
+        if isinstance(reply, dict):
+            variants = list(dict.fromkeys(str(v).strip() for v in (reply.get("title_variants") or []) if str(v).strip()))[:6]
+            if variants and variants != plan["title_variants"]:
+                edits.append(f"title variants -> {variants}")
+                plan["title_variants"] = variants
+            if "location_query" in reply and str(reply["location_query"]).strip() != plan["location_query"]:
+                plan["location_query"] = str(reply["location_query"]).strip()
+                edits.append(f"location -> '{plan['location_query'] or 'whole country'}'")
+            for key, lo, hi in (("max_days_old", 7, 180), ("target_postings", 30, config.MAX_POSTINGS_ANALYSED)):
+                try:
+                    val = min(max(int(reply[key]), lo), hi) if key in reply else plan[key]
+                except (TypeError, ValueError):
+                    val = plan[key]
+                if val != plan[key]:
+                    edits.append(f"{key} -> {val}")
+                    plan[key] = val
+        decision = "You edited the plan: " + "; ".join(edits) if edits else "You approved the plan as proposed"
+    else:
+        decision = "Plan approval is switched off (REQUIRE_PLAN_APPROVAL=0) - using the plan as proposed"
+
+    system = SystemMessage(
+        "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
+        f"(country='{req['country']}'). "
+        "Stop calling tools when you have enough postings or the plan is covered; then reply with one short sentence. "
+        "Tool results are summaries; full postings are stored for you.")
+    human = HumanMessage(f"Approved search plan: {json.dumps(plan)}")
+    return {"search_plan": plan, "messages": [system, human], "fetch_rounds": 0,
+            "assumptions": [f"Search plan edited by the user: {'; '.join(edits)}."] if edits else [],
+            "trace": [decision],
+            "events": [_ev("approve_plan", "Approving the search plan", decision,
+                           {"Title variants": plan["title_variants"], "Location sent to API": plan["location_query"] or "(whole country)",
+                            "Only postings newer than": f"{plan['max_days_old']} days", "Target postings": plan["target_postings"]},
+                           why="Second human-in-the-loop point: the graph is paused with interrupt() before any Jobs API call, so you can fix "
+                               "a bad title variant or date window. Python re-validates your edits (dates clamped to 7-180 days).")]}
 
 
 # =========================================================== 4. fetch: agent <-> tools loop

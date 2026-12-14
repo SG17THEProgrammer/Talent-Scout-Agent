@@ -16,11 +16,11 @@ from scout.nodes import SIGNAL_GLOSSARY
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="wide")
 
-NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search",
+NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search", "approve_plan": "Waiting for plan approval",
               "fetch_agent": "Agent choosing searches", "run_tools": "Fetching job postings", "dedupe": "Cleaning & de-duplicating",
               "broaden": "Broadening the search", "analyse": "Reading postings with the LLM", "compute_metrics": "Computing statistics",
               "assess_outlook": "Judging hiring outlook", "write_brief": "Writing the brief"}
-STEP_ICON = {"intake": "1️⃣", "clarify": "🙋", "plan_search": "🗺️", "fetch_agent": "🤖", "run_tools": "🌐", "dedupe": "🧹",
+STEP_ICON = {"intake": "1️⃣", "clarify": "🙋", "plan_search": "🗺️", "approve_plan": "✅" , "fetch_agent": "🤖", "run_tools": "🌐", "dedupe": "🧹",
              "broaden": "↔️", "analyse": "🔍", "compute_metrics": "🧮", "assess_outlook": "⚖️", "write_brief": "📝"}
 CONF_ICON = {"High": "🟢", "Medium": "🟡", "Low": "🔴"}
 OUTLOOK_ICON = {"Favourable": "✅", "Competitive": "⚔️", "Hard to fill": "🧗"}
@@ -171,6 +171,28 @@ if top2.button("← History"):
     st.rerun()
 
 pending = runner.pending_questions(graph, rec["id"]) if rec["id"] == ss.tid else None
+if rec["status"] == "paused" and pending and pending.get("kind") == "plan":
+    plan = pending["plan"]
+    st.subheader("🗺️ Review the search plan")
+    st.caption("Second pause (LangGraph interrupt): nothing has been fetched yet. Approve as is, or edit and resume on the same thread.")
+    with st.form(f"plan_{rec['id']}"):
+        variants = st.text_area("Job titles to search (one per line)", "\n".join(plan["title_variants"]), height=110)
+        loc = st.text_input("Location sent to the jobs API (empty = whole country)", plan["location_query"])
+        days = st.number_input("Only postings newer than (days)", min_value=7, max_value=180, value=int(plan["max_days_old"]))
+        target = st.number_input("Target number of postings", min_value=30,
+                                 max_value=max(config.MAX_POSTINGS_ANALYSED, int(plan["target_postings"])), value=int(plan["target_postings"]))
+        ok = st.form_submit_button("Approve plan & fetch postings")
+    if ok:
+        history.mark_running(rec)
+        run_stream(runner.resume(graph, rec["id"], {"title_variants": variants.splitlines(), "location_query": loc,
+                                                    "max_days_old": int(days), "target_postings": int(target)}), rec)
+        st.rerun()
+    if rec["events"]:
+        with st.expander("Steps so far"):
+            for ev in rec["events"]:
+                render_event(ev, expander=False)
+    st.stop()
+    
 if rec["status"] == "paused" and pending:
     st.subheader("🙋 The agent needs a bit more information")
     st.caption("The graph is paused (LangGraph interrupt). Your answers resume it on the same thread. "

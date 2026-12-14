@@ -8,7 +8,7 @@ from .state import ScoutState
 
 def build_graph(checkpointer=None):
     g = StateGraph(ScoutState)
-    for name in ("intake", "clarify", "plan_search", "fetch_agent", "run_tools", "dedupe", "broaden",
+    for name in ("intake", "clarify", "plan_search","approve_plan", "fetch_agent", "run_tools", "dedupe", "broaden",
                  "analyse", "compute_metrics", "assess_outlook", "write_brief"):
         g.add_node(name, getattr(N, name))
 
@@ -16,7 +16,8 @@ def build_graph(checkpointer=None):
     # DECISION 1: is the request clear?  no -> pause and ask; yes -> plan
     g.add_conditional_edges("intake", N.route_after_intake, {"clarify": "clarify", "plan_search": "plan_search"})
     g.add_edge("clarify", "intake")          # re-assess with the user's answers
-    g.add_edge("plan_search", "fetch_agent")
+    g.add_edge("plan_search", "approve_plan")      # PAUSE 2: user approves/edits the plan
+    g.add_edge("approve_plan", "fetch_agent")
     # tool-calling loop
     g.add_conditional_edges("fetch_agent", N.route_after_agent, {"run_tools": "run_tools", "dedupe": "dedupe"})
     g.add_conditional_edges("run_tools", N.route_after_tools, {"fetch_agent": "fetch_agent", "dedupe": "dedupe"})

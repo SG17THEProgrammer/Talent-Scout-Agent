@@ -30,6 +30,7 @@ PAGES_PER_VARIANT = _int("PAGES_PER_VARIANT", 2)   # NEW: up to 100 postings per
 MAX_FETCH_ROUNDS = 4                          # agent<->tool loops per fetch phase
 MAX_CLARIFY_ROUNDS = 2                        # clarification rounds before proceeding with assumptions
 DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")
+REQUIRE_PLAN_APPROVAL = os.getenv("REQUIRE_PLAN_APPROVAL", "1").strip().lower() not in ("0", "false", "no")
 
 # --- Adzuna ------------------------------------------------------------------
 CACHE_DIR = os.getenv("CACHE_DIR", ".cache/adzuna")
