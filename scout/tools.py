@@ -91,6 +91,9 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
     params = {k: v for k, v in params.items() if v != ""}
     country = (country or "us").lower()
     cache_key = {**params, "country": country, "page": page}
+    cache_key["what"] = cache_key["what"].strip().lower()
+    if "where" in cache_key:
+        cache_key["where"] = cache_key["where"].strip().lower()
 
     cached = _cache_get(cache_key)
     if cached is not None:

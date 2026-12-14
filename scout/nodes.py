@@ -323,7 +323,11 @@ def run_tools(state):
                               {"Budget": f"{config.MAX_API_CALLS} calls per run"}))
             continue
         # results_per_page is forced to 50: if the model picks 30, the "short page = last page" check would stop paging early
-        base = {**tc["args"], "country": req["country"], "results_per_page": 50}
+        plan = state["search_plan"]
+        base = {**tc["args"], "country": req["country"], "results_per_page": 50,
+                "max_days_old": plan["max_days_old"]}
+        if tc["args"].get("where") and tc["args"]["where"].lower() != plan["location_query"].lower() and state.get("retry_count", 0) < 2:
+            base["where"] = plan["location_query"]   # the user-approved location wins over the model's spelling
         first = int(base.get("page", 1) or 1)
         got, total, err = [], None, None
         for page in range(first, first + config.PAGES_PER_VARIANT):
