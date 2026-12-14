@@ -1,46 +1,46 @@
-# Talent Market Brief: Full Stack Developer - Gurugram (widened to all of India), India
+# Talent Market Brief: Full Stack Developer - Gurugram, India
 
 ## Summary
-This market includes 53 job postings from 52 unique employers. The recent 14-day share of activity is 21 percent, with a median pay of 830,000 INR and a disclosure rate of 72 percent.
+These 39 postings describe a sample of the most relevant postings out of 114 matches, featuring a median pay of 1,650,000 INR. Employers hired across 25 companies, with 33% of roles listed in the last 14 days and a pay disclosure rate of 18%.
 
-## Hiring outlook: **Hard to fill** (🟡 Medium confidence)
-High demand is evidenced by a very high stale share combined with a majority senior share and a broad pay spread ratio, indicating difficulty in finding qualified candidates at standard rates.
+## Hiring outlook: **Competitive** (🔴 Low confidence)
+The combination of a high count of distinct employers relative to total postings and a high concentration of senior-level requirements indicates strong market demand and a candidate-driven environment.
 
-Drivers: `stale_share` = 0.717; `senior_share` = 0.625; `pay_spread_ratio` = 1.416
-- Caveat: The senior_share sample size is relatively small at 16, which should be considered when weighing the seniority factor.
+Drivers: `posting_count` = 39.0; `distinct_employers` = 25.0; `senior_share` = 0.762
+- Caveat: The sample size for pay data is very small, limiting the reliability of the median pay signal.
+- Caveat: The sample size for seniority is moderate, though it remains a significant indicator.
 _Based on job-posting evidence only (demand side). Candidate supply was not measured._
 
 ## Recommendations
-- **Suggested job title:** Full Stack Developer
-- **Salary band:** INR 562,500 - 1,737,500 per year (median 830,000; 38 postings)
-- **Lead the job description with:** React, Java, Python, JavaScript, HTML, Node.js
+- **Suggested job title:** Senior Software Engineer
+- **Salary band:** INR 1,225,000 - 1,924,999 per year (median 1,650,000; 7 postings)
+- Salary note: Few postings state pay - treat the band as directional.
+- **Lead the job description with:** Java, AI, Angular, Selenium, Python, React
 
 ## Insights
 | Finding | Confidence | Postings |
 |---|---|---|
-| 53 relevant postings; 21% posted in the last 14 days and 72% older than 21 days, from 52 employers. | 🟢 High | 53 |
-| Top hiring employers: Vrinda International (2), The Future University (1), CRUX (1), BU Consultants (1), Insight Therapy Solutions (1) - together 11% of postings. | 🔴 Low | 6 |
-| Only 72% of postings state pay (38 of 53). | 🟢 High | 53 |
-| Median pay is INR 830,000 per year (middle 50%: INR 562,500 - INR 1,737,500), based on 38 postings that state pay; 4 needed hourly/monthly conversion. | 🟢 High | 38 |
-| React is named in 14 of the 35 postings whose text lists skills (40%); 18 truncated snippets named none. | 🟡 Medium | 14 |
-| Java is named in 9 of the 35 postings whose text lists skills (26%); 18 truncated snippets named none. | 🟡 Medium | 9 |
-| Python is named in 8 of the 35 postings whose text lists skills (23%); 18 truncated snippets named none. | 🟡 Medium | 8 |
-| JavaScript is named in 8 of the 35 postings whose text lists skills (23%); 18 truncated snippets named none. | 🟡 Medium | 8 |
-| HTML is named in 8 of the 35 postings whose text lists skills (23%); 18 truncated snippets named none. | 🟡 Medium | 8 |
-| Among 15 postings that state a work mode: 33% on-site, 20% hybrid, 47% remote. | 🟡 Medium | 15 |
-| 62% of the 16 postings that state a level ask for senior/lead profiles (the other 37 state none, so this over-represents senior roles). | 🟡 Medium | 16 |
+| 39 sample of relevant postings; Adzuna lists 114 + matches in total. 33% posted in the last 14 days and 13% older than 63 days, from 25 employers. | 🟢 High | 39 |
+| Top hiring employers: Trigent Software Private Limited (4), IBM (3), UnitedHealth Group (3), Sauce Labs (3), AgileEngine (2) - together 38% of postings. | 🟡 Medium | 15 |
+| Only 18% of postings state pay (7 of 39). | 🟢 High | 39 |
+| Median pay is INR 1,650,000 per year (middle 50%: INR 1,225,000 - INR 1,924,999), based on 7 postings that state pay; 1 needed hourly/monthly conversion. | 🔴 Low | 7 |
+| Java is named in 4 of the 21 postings whose text lists skills (19%); 18 truncated snippets named none. | 🔴 Low | 4 |
+| AI is named in 4 of the 21 postings whose text lists skills (19%); 18 truncated snippets named none. | 🔴 Low | 4 |
+| Angular is named in 3 of the 21 postings whose text lists skills (14%); 18 truncated snippets named none. | 🔴 Low | 3 |
+| Selenium is named in 3 of the 21 postings whose text lists skills (14%); 18 truncated snippets named none. | 🔴 Low | 3 |
+| Python is named in 3 of the 21 postings whose text lists skills (14%); 18 truncated snippets named none. | 🔴 Low | 3 |
+| 76% of the 21 postings that state a level ask for senior/lead profiles (the other 18 state none, so this over-represents senior roles). | 🟡 Medium | 21 |
 
 ## Run notes
-- Postings: 90 fetched -> 71 unique -> 55 relevant -> 55 analysed
-- Search retries used: 2; Adzuna calls: 9; models: gemini
+- Postings: 178 fetched -> 143 unique -> 108 relevant -> 108 analysed
+- Search retries used: 1; Adzuna calls: 15; models: gemini
 **Assumptions:**
-- Defaulted to India based on Gurugram location.
-- Search plan edited by the user: title variants -> ['Full Stack Developer', 'Full Stack Engineer', 'Web Application Developer'].
-- Search broadened (retry 1): date range widened to 90 days and synonyms added (only 0 relevant postings).
-- Search broadened (retry 2): location widened to country level (only 0 relevant postings) - results may not be location-specific.
-- Coverage: Adzuna reports 2808 postings matching 'Full Stack Developer'; fetched the 30 most relevant (API budget / page limit).
-- Coverage: Adzuna reports 1493 postings matching 'Full Stack Engineer'; fetched the 30 most relevant (API budget / page limit).
-- Coverage: Adzuna reports 1159 postings matching 'Web Application Developer'; fetched the 30 most relevant (API budget / page limit).
+- Assumed 'Full Stack Developer' implies a generalist software engineering role.
+- Assumed 'any' work mode since no preference was specified.
+- Location 'Gurugram, India' returned 0 postings on Adzuna; used 'Gurgaon' instead.
+- Search broadened (retry 1): date range widened to 90 days and synonyms added (only 9 relevant postings).
+**Warnings:**
+- Outlook cross-check: model said 'Competitive', rule-based baseline says 'Favourable'.
 **Limitations:**
 - Adzuna returns truncated descriptions, so skills reflect the snippet, not the full ad.
 - Hiring outlook uses demand-side evidence only; candidate supply is not measured.

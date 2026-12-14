@@ -169,7 +169,7 @@ def clarify(state):
 
 # =========================================================== 3. plan the search
 PLAN_SYSTEM = """You plan a job-postings search. Give 2-4 title variants (most important first; include common synonyms and spelling forms used for the SAME job (e.g. for 'Software Engineer': 'Software Developer') , never a different role), a location string for the API, max_days_old (usually 30), and a target
-number of postings (60-120)."""
+number of postings (60-120).Also give location_alternates: other spellings or older names of the location that job sites might use (e.g. Gurugram -> Gurgaon, Bengaluru -> Bangalore); empty if none."""
 
 
 def plan_search(state):
@@ -186,7 +186,7 @@ def plan_search(state):
         warnings.append(f"Planner LLM unavailable ({str(exc)[:80]}); used a default search plan.")
         source = "default plan (LLM unavailable)"
     variants = list(dict.fromkeys([req["role"]] + [v.strip() for v in plan.title_variants if v.strip()]))[:4]
-    plan_d = {"title_variants": variants, "location_query": plan.location_query or req["location"],
+    plan_d = {"title_variants": variants, "location_alternates": [a.strip() for a in plan.location_alternates if a.strip()][:3], "location_query": plan.location_query or req["location"],
               "max_days_old": min(max(plan.max_days_old, 7), 180),
               "target_postings": min(max(plan.target_postings, 30), config.MAX_POSTINGS_ANALYSED), "notes": plan.notes}
     # system = SystemMessage(
@@ -283,11 +283,29 @@ def route_after_agent(state):
     return "run_tools" if getattr(last, "tool_calls", None) else "dedupe"
 
 
+def _location_fallbacks(where: str, alternates: list[str]) -> list[str]:
+    out = [a for a in alternates if a and a.lower() != where.lower()]
+    head = where.split(",")[0].strip()          # "Gurugram, India" -> "Gurugram"
+    if head and head.lower() != where.lower():
+        out.append(head)
+    return list(dict.fromkeys(out))
+
+
+def _progress(line: str):
+    """Pushes a live progress line to the UI/CLI while a long node is still running."""
+    try:
+        from langgraph.config import get_stream_writer
+        get_stream_writer()({"progress": line})
+    except Exception:  # noqa: BLE001 - progress is cosmetic; never break the run
+        pass
+
+
 def run_tools(state):
     """Executes every tool call (ALWAYS answers each one). The model picks the query; Python pages through results.
-    Guardrails: country forced to the resolved country; total API calls budgeted."""
+    Guardrails: country forced; 50 results/page forced; total API calls budgeted; 0 hits -> retry location spellings."""
     last, req = state["messages"][-1], state["request"]
-    calls, out_msgs, new, trace, warnings, events, coverage = state.get("api_calls", 0), [], [], [], [], [], []
+    alternates = (state.get("search_plan") or {}).get("location_alternates", [])
+    calls, out_msgs, new, trace, warnings, events, coverage, totals = state.get("api_calls", 0), [], [], [], [], [], [], []
     for tc in last.tool_calls:
         if tc["name"] != "search_jobs":
             out_msgs.append(ToolMessage(json.dumps({"error": "unknown tool"}), tool_call_id=tc["id"]))
@@ -297,15 +315,28 @@ def run_tools(state):
             events.append(_ev("run_tools", "Jobs API call skipped", "API call budget reached",
                               {"Budget": f"{config.MAX_API_CALLS} calls per run"}))
             continue
-        base = {**tc["args"], "country": req["country"]}
+        # results_per_page is forced to 50: if the model picks 30, the "short page = last page" check would stop paging early
+        base = {**tc["args"], "country": req["country"], "results_per_page": 50}
         first = int(base.get("page", 1) or 1)
         got, total, err = [], None, None
         for page in range(first, first + config.PAGES_PER_VARIANT):
             if calls >= config.MAX_API_CALLS:
                 break
             args = {**base, "page": page}
+            _progress(f"Searching Adzuna: '{args.get('what')}' in '{args.get('where') or 'whole country'}' (page {page})...")
             res = search_jobs.invoke(args)
             calls += 1
+            if page == first and not res.get("error") and not res.get("postings") and args.get("where"):
+                for alt in _location_fallbacks(args["where"], alternates):   # 0 hits: maybe Adzuna spells the place differently
+                    if calls >= config.MAX_API_CALLS:
+                        break
+                    _progress(f"0 results for '{args['where']}' - retrying with '{alt}'...")
+                    res2 = search_jobs.invoke({**args, "where": alt})
+                    calls += 1
+                    if res2.get("postings"):
+                        coverage.append(f"Location '{args['where']}' returned 0 postings on Adzuna; used '{alt}' instead.")
+                        res, args, base = res2, {**args, "where": alt}, {**base, "where": alt}
+                        break
             label = f"Jobs API call: '{args.get('what')}' in '{args.get('where') or 'whole country'}' (page {page})"
             if res.get("error"):
                 err = res["error"]
@@ -318,6 +349,7 @@ def run_tools(state):
             posts = res["postings"]
             got.extend(posts)
             total = res.get("total_available", total)
+            _progress(f"Got {len(posts)} postings for '{args.get('what')}' page {page} ({total if total is not None else '?'} match on Adzuna)")
             trace.append(f"Fetched {len(posts)} postings for '{args.get('what')}' page {page} "
                          f"({total if total is not None else '?'} exist{', cached' if res.get('from_cache') else ''})")
             events.append(_ev("run_tools", label, f"Got {len(posts)} postings ({total if total is not None else '?'} match on Adzuna)",
@@ -330,15 +362,20 @@ def run_tools(state):
             if len(posts) < 50 or len(got) >= (total or 0):
                 break
         new.extend(got)
+        if total:
+            totals.append({"what": base.get("what"), "total": total})
         if err and not got:
             out_msgs.append(ToolMessage(json.dumps({"error": err}), tool_call_id=tc["id"]))
         else:
-            out_msgs.append(ToolMessage(json.dumps({"returned": len(got), "total_available": total,
-                                                    "sample_titles": [p["title"] for p in got[:4]]}), tool_call_id=tc["id"]))
+            payload = {"returned": len(got), "total_available": total, "sample_titles": [p["title"] for p in got[:4]]}
+            if not got:
+                payload["note"] = ("0 postings. The location may be spelled differently on Adzuna or be too narrow. "
+                                   "Do NOT conclude there are none: try an alternate spelling or where='' before stopping.")
+            out_msgs.append(ToolMessage(json.dumps(payload), tool_call_id=tc["id"]))
             if total and len(got) < total:
                 coverage.append(f"Coverage: Adzuna reports {total} postings matching '{base.get('what')}'; fetched the {len(got)} "
                                 f"most relevant (API budget / page limit).")
-    return {"messages": out_msgs, "raw_postings": new, "api_calls": calls, "warnings": warnings,
+    return {"messages": out_msgs, "raw_postings": new, "api_calls": calls, "warnings": warnings, "adzuna_totals": totals,
             "assumptions": coverage, "trace": trace, "events": events}
 
 
@@ -357,14 +394,17 @@ def _tokens(s):
 
 
 def is_relevant(title: str, role: str, variants: list[str]) -> bool:
-    """LOOSE pre-filter (stem + synonyms). Only removes clearly unrelated titles; the LLM makes the final semantic call."""
+    """LOOSE pre-filter: stems, plus compound spellings ('full stack' ~ 'fullstack'). Only removes clearly unrelated titles;
+    the LLM makes the final semantic call in the analyse step."""
     tt = _tokens(title)
+    compact = re.sub(r"[^a-z0-9]", "", title.lower())
     for v in [role] + variants:
         vt = _tokens(v)
         if not vt:
             continue
-        score = len(vt & tt) / len(vt)
-        if score > 0.5 or (len(vt) == 1 and score == 1):
+        matched = sum(1 for w in vt if w in tt or (len(w) >= 4 and w in compact))
+        score = matched / len(vt)
+        if score >= 0.3 or (len(vt) == 1 and score == 1):
             return True
     return False
 
@@ -432,7 +472,7 @@ def broaden(state):
         instr = ("Still too few. Broaden the location: call search_jobs with where='' (whole country) and max_days_old=90 "
                  "for the main title variants.")
         note = f"Search broadened (retry 2): location widened to country level (only {n} relevant postings) - results may not be location-specific."
-    return {"retry_count": k, "fetch_rounds": 0, "messages": [HumanMessage(instr)], "assumptions": [note],
+    return {"retry_count": k, "fetch_rounds": 0, "messages": [HumanMessage(instr)], "assumptions": [note], "search_plan": {**state["search_plan"], "max_days_old": 90},
             "trace": [f"Only {n} relevant postings (< {config.MIN_POSTINGS}) - broadening search (retry {k}/{config.MAX_BROADEN_RETRIES})"],
             "events": [_ev("broaden", f"Broadening the search (retry {k} of {config.MAX_BROADEN_RETRIES})", note,
                            {"Instruction given to the agent": instr},
@@ -620,7 +660,9 @@ def assess_outlook(state):
 NARRATIVE_SYSTEM = """Write a market brief narrative from the metrics provided. Rules: summary = 2-3 sentences using ONLY numbers
 present in the metrics; write shares as whole-number percentages and money with thousand separators; suggested_title = a clear
 job title to advertise (max 6 words), chosen from the common titles list; lead_skills = 3-6 skills copied from the provided
-top-skills list. If median_pay is null, do not mention any pay figure."""
+top-skills list. If median_pay is null, do not mention any pay figure.
+If adzuna_total_matches is greater than postings, say the figures describe a sample of the most relevant postings out of that many matches.
+"""
 
 
 def _fmt_money(v, cur):
@@ -631,15 +673,24 @@ def _ids(ids, cap=40):
     return list(dict.fromkeys(ids))[:cap]
 
 
-def build_insights(m: dict, req: dict) -> list[Insight]:
+def build_insights(m: dict, req: dict, market_total: int = 0) -> list[Insight]:
     d, s, sk, mix = m["demand"], m["salary"], m["skills"], m["mix"]
     cur, out = req["currency"], []
     n = d["n"]
     if n == 0:
         return out
-    out.append(Insight(finding=f"{n} relevant postings; {d['recent_14d_share']:.0%} posted in the last 14 days and "
-                               f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, from {d['distinct_employers']} employers.",
-                       confidence=A.conf_estimate(n), n_postings=n, metric="demand", evidence_ids=_ids(m["final_ids"])))
+    out.append(Insight(
+    finding=(
+        f"{n} sample of relevant postings; Adzuna lists {market_total:,} + matches in total. "
+        f"{d['recent_14d_share']:.0%} posted in the last 14 days and "
+        f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, "
+        f"from {d['distinct_employers']} employers."
+    ) if market_total > n else "",
+    confidence=A.conf_estimate(n),
+    n_postings=n,
+    metric="demand",
+    evidence_ids=_ids(m["final_ids"])
+))
     if d["top_employers"]:
         te = d["top_employers"]
         ids = [i for e in te for i in d["top_employer_ids"][e["employer"]]]
@@ -685,7 +736,9 @@ def write_brief(state):
     s, sk, d = m["salary"], m["skills"], m["demand"]
     loc_label = req["location"] + (f" (widened to all of {req['country_name']})" if state.get("retry_count", 0) >= 2 else "")
     postings_by_id = {p["id"]: p for p in state.get("postings", [])}
-    insights = build_insights(m, req)
+    # insights = build_insights(m, req)
+    market_total = max((t["total"] for t in state.get("adzuna_totals", []) if t.get("total")), default=0)
+    insights = build_insights(m, req, market_total)
     top_skill_names = [t["skill"] for t in sk["top"]]
     title_counts = {}
     for pid in m["final_ids"]:
@@ -697,7 +750,7 @@ def write_brief(state):
     summary, title, lead, rejected_skills, narrator = None, None, None, [], "template (no LLM)"
     if d["n"] > 0:
         pay_ok = s["disclosed_n"] >= 5   # same threshold as the salary band
-        digest = {"role": req["role"], "location": loc_label, "postings": d["n"], "recent_14d_share": d["recent_14d_share"],
+        digest = {"role": req["role"], "location": loc_label, "postings": d["n"], "recent_14d_share": d["recent_14d_share"], "adzuna_total_matches": market_total,
                   "employers": d["distinct_employers"], "top_employers": d["top_employers"][:3], "median_pay": s.get("median") if pay_ok else None,
                   "pay_range_middle_50": [s.get("p25"), s.get("p75")] if pay_ok else None, "currency": s["currency"], "pay_disclosure_rate": s["disclosure_rate"],
                   "top_skills": top_skill_names[:10], "common_titles": common_titles, "outlook": out["label"]}

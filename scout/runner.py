@@ -25,7 +25,10 @@ def resume(graph, thread_id, answers):
 
 
 def _stream(graph, thread_id, payload):
-    for chunk in graph.stream(payload, _cfg(thread_id), stream_mode="updates"):
+    for mode, chunk in graph.stream(payload, _cfg(thread_id), stream_mode=["updates", "custom"]):
+        if mode == "custom":                      # live progress lines from long nodes
+            yield "progress", {"trace": [chunk.get("progress", "")]}
+            continue
         for node, update in chunk.items():
             if node != "__interrupt__":
                 yield node, (update or {})

@@ -16,7 +16,7 @@ from scout.nodes import SIGNAL_GLOSSARY
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="wide")
 
-NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search", "approve_plan": "Waiting for plan approval",
+NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search", "approve_plan": "Plan approved - fetching postings (can take a while)",
               "fetch_agent": "Agent choosing searches", "run_tools": "Fetching job postings", "dedupe": "Cleaning & de-duplicating",
               "broaden": "Broadening the search", "analyse": "Reading postings with the LLM", "compute_metrics": "Computing statistics",
               "assess_outlook": "Judging hiring outlook", "write_brief": "Writing the brief"}
@@ -100,6 +100,10 @@ def run_stream(stream, rec):
     try:
         with st.status("Agent is working...", expanded=True) as status:
             for node, upd in stream:
+                if node == "progress":
+                    status.update(label="Fetching postings...")
+                    status.write("⏳ " + upd["trace"][0])
+                    continue
                 status.update(label=NODE_LABEL.get(node, node) + "...")
                 for ev in upd.get("events", []):
                     rec["events"].append(ev)
@@ -192,7 +196,7 @@ if rec["status"] == "paused" and pending and pending.get("kind") == "plan":
             for ev in rec["events"]:
                 render_event(ev, expander=False)
     st.stop()
-    
+
 if rec["status"] == "paused" and pending:
     st.subheader("🙋 The agent needs a bit more information")
     st.caption("The graph is paused (LangGraph interrupt). Your answers resume it on the same thread. "

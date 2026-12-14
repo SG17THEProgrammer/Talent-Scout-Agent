@@ -27,6 +27,7 @@ class ScoutState(TypedDict, total=False):
     messages: Annotated[list, add_messages]  # conversation with the fetch agent (tool calling)
     raw_postings: Annotated[list[dict], operator.add]  # everything the tool returned
     api_calls: int            # Adzuna calls made this run (budget)
+    adzuna_totals: Annotated[list[dict], operator.add]  # [{what, total}] Adzuna's own match counts per title searched    
     fetch_rounds: int         # agent<->tool loops in the CURRENT fetch phase
     retry_count: int          # broaden retries used (max 2)
 

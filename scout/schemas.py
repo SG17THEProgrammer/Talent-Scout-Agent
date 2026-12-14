@@ -24,6 +24,7 @@ class RequestAssessment(BaseModel):
 class SearchPlan(BaseModel):
     title_variants: list[str] = Field(description="2-4 job-title variants to search, most important first.")
     location_query: str = Field(description="Location string to pass to the jobs API.")
+    location_alternates: list[str] = Field(default_factory=list, description="0-3 alternate spellings/older names of the location that job sites may use (e.g. 'Gurugram' -> 'Gurgaon').")
     max_days_old: int = Field(description="Only postings newer than this many days (e.g. 30).")
     target_postings: int = Field(description="Desired number of relevant postings (e.g. 60-120).")
     notes: str = ""
