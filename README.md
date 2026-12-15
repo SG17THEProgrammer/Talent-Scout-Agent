@@ -266,7 +266,7 @@ An estimate is downgraded one level when more than 30% of the pay figures needed
 
 4. Click **Deploy**. Secrets are exposed to the app as environment variables.
 
-Live app: _add your link here_
+Live app: [_add your link here_](https://talent-scout-agent-shray-gupta.streamlit.app/)
 
 ---
 
@@ -294,7 +294,7 @@ All tests run **offline** (no keys, no network): a fake LLM and mocked HTTP cove
 
 ---
 
-## 13. Assessment checklist
+## 13. Agent Checklist
 
 | Requirement | Where |
 |---|---|
