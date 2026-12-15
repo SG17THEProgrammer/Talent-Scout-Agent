@@ -7,7 +7,7 @@ from .state import ScoutState
 
 
 def build_graph(checkpointer=None):
-    g = StateGraph(ScoutState)
+    g = StateGraph(ScoutState) # LangGraph workflow using your typed state schema
     for name in ("intake", "clarify", "plan_search","approve_plan", "fetch_agent", "run_tools", "dedupe", "broaden",
                  "analyse", "compute_metrics", "assess_outlook", "write_brief"):
         g.add_node(name, getattr(N, name))

@@ -39,6 +39,7 @@ def _code_version() -> str:
     return "|".join(str(p.stat().st_mtime_ns) for p in sorted(Path("scout").glob("*.py")))
 
 
+# get_graph() function is cached using Streamlit's st.cache_resource, the graph does not  rebuilt on every UI rerun
 @st.cache_resource
 def get_graph(code_version: str):
     # One MemorySaver for the whole server process: a paused run survives Streamlit reruns.
@@ -136,10 +137,11 @@ st.title("🧭 Talent Market Scout")
 st.caption("A human-in-the-loop LangGraph agent: Hiring request (via form filling) -> Evidence-backed market brief. Job data API: The Adzuna API.")
 
 if go:
-    rid = runner.new_thread_id()
+    rid = runner.new_thread_id() # generate new thread id 
     ss.tid, ss.view = rid, rid
     rec = history.new_record(rid, role, location, COUNTRY_CHOICES[country_label], details)
-    run_stream(runner.start(graph, rid, role, location, details, COUNTRY_CHOICES[country_label]), rec)
+    # run_stream : consumes the graph's execution updates.
+    run_stream(runner.start(graph, rid, role, location, details, COUNTRY_CHOICES[country_label]), rec) # runner.start : initializes the graph with the user's input
     st.rerun()
 
 # ----------------------------------------------------------------------------- home: run history
