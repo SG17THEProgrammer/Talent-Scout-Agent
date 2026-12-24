@@ -343,7 +343,7 @@ def run_tools(state):
                         break
                     _progress(f"0 results for '{args['where']}' - retrying with '{alt}'...")
                     res2 = search_jobs.invoke({**args, "where": alt})
-                    calls += 0 if res.get("from_cache") else 1
+                    calls += 0 if res2.get("from_cache") else 1
                     if res2.get("postings"):
                         coverage.append(f"Location '{args['where']}' returned 0 postings on Adzuna; used '{alt}' instead.")
                         res, args, base = res2, {**args, "where": alt}, {**base, "where": alt}
@@ -374,7 +374,7 @@ def run_tools(state):
                 break
         new.extend(got)
         if total:
-            totals.append({"what": base.get("what"), "total": total})
+            totals.append({"what": base.get("what"), "total": total, "fetched": len(got)})
         if err and not got:
             out_msgs.append(ToolMessage(json.dumps({"error": err}), tool_call_id=tc["id"]))
         else:
@@ -656,7 +656,13 @@ def assess_outlook(state):
     agrees = out["label"] == base
     if not agrees:
         warnings.append(f"Outlook cross-check: model said '{out['label']}', rule-based baseline says '{base}'.")
-    out.update(confidence=A.outlook_confidence(sig, agrees), baseline_label=base)
+    fetched = {t["what"].lower(): t for t in state.get("adzuna_totals", [])}  # latest entry per title
+    total = sum(t["total"] for t in fetched.values())
+    got = sum(t.get("fetched", 0) for t in fetched.values())
+    read = len(state.get("analysed_ids", [])) / max(len(state.get("postings", [])), 1)
+    coverage = min(got / total, 1.0) * read if total else 0.0
+    level, reasons = A.outlook_confidence(sig, agrees, coverage, state.get("retry_count", 0) >= 2)
+    out.update(confidence=level, confidence_reasons=reasons, baseline_label=base)
     return {"outlook": out, "models_used": models, "warnings": warnings, "trace": [f"Hiring outlook: {out['label']} (baseline: {base})"],
             "events": [_ev("assess_outlook", "Judging the hiring outlook", f"{out['label']} ({out['confidence']} confidence)",
                            {"Judged by": source, "Reason given": out["reason"], "Signals it cited": [d["signal"] for d in out["drivers"]],
@@ -665,7 +671,7 @@ def assess_outlook(state):
                             "Rule-based rules": BASELINE_RULES},
                            tables=[("The signal panel the judgement was based on (null = too little data, ignored)", panel_rows)],
                            why="Python builds the panel; the LLM weighs all signals together. Citing a signal that is not in the panel is rejected. "
-                               "Confidence is never High because only demand (job ads) is measured, not candidate supply.")]}
+                               "Confidence describes the demand evidence only; candidate supply is not measured.")]}
 
 
 # =========================================================== 9. write the structured brief
@@ -691,18 +697,11 @@ def build_insights(m: dict, req: dict, market_total: int = 0) -> list[Insight]:
     n = d["n"]
     if n == 0:
         return out
+    scope = f" (a sample; Adzuna lists {market_total:,}+ matches)" if market_total > n else ""
     out.append(Insight(
-    finding=(
-        f"{n} sample of relevant postings; Adzuna lists {market_total:,} + matches in total. "
-        f"{d['recent_14d_share']:.0%} posted in the last 14 days and "
-        f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, "
-        f"from {d['distinct_employers']} employers."
-    ) if market_total > n else "",
-    confidence=A.conf_estimate(n),
-    n_postings=n,
-    metric="demand",
-    evidence_ids=_ids(m["final_ids"])
-))
+        finding=(f"{n} relevant postings{scope}: {d['recent_14d_share']:.0%} posted in the last 14 days, "
+                 f"{d['stale_share']:.0%} older than {d['stale_after_days']} days, from {d['distinct_employers']} employers."),
+        confidence=A.conf_estimate(n), n_postings=n, metric="demand", evidence_ids=_ids(m["final_ids"])))
     if d["top_employers"]:
         te = d["top_employers"]
         ids = [i for e in te for i in d["top_employer_ids"][e["employer"]]]

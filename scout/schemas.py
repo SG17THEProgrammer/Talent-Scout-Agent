@@ -94,6 +94,7 @@ class HiringOutlook(BaseModel):
     drivers: list[DriverValue] = Field(default_factory=list)
     caveats: list[str] = Field(default_factory=list)
     confidence: Confidence
+    confidence_reasons: list[str] = Field(default_factory=list)
     baseline_label: str = Field(description="Label from the rule-based cross-check.")
     basis: str = "Based on job-posting evidence only (demand side). Candidate supply was not measured."
 

@@ -43,7 +43,7 @@
 ## 8. Hiring outlook
 - LLM judges a Python signal panel
 - Rule-based baseline as cross-check
-- Confidence never High (demand side only)
+- Confidence based on demand
 - LLM may cite only signals that exist
 
 ## 9. Trust and honesty

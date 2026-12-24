@@ -8,7 +8,8 @@ import os
 import time
 from functools import lru_cache
 from langchain_core.messages import HumanMessage
-
+import threading
+from collections import deque
 from . import config
 
 
@@ -17,21 +18,33 @@ class LLMUnavailable(Exception):
 
 
 class _Limiter:
-    """Keeps us under a requests-per-minute budget by sleeping between calls."""
+    """Thread-safe pacing for requests per minute and (optionally) tokens per minute."""
 
-    def __init__(self, rpm: int):
+    def __init__(self, rpm: int, tpm: int = 0):
         self.gap = 60.0 / max(rpm, 1)
-        self.last = 0.0
+        self.tpm = tpm
+        self.next_slot = 0.0
+        self.used = deque()  # (start_time, tokens) within the last minute
+        self.lock = threading.Lock()
 
-    def wait(self):
-        delta = time.monotonic() - self.last
-        if delta < self.gap:
-            time.sleep(self.gap - delta)
-        self.last = time.monotonic()
+    def wait(self, tokens: int = 0):
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                while self.used and now - self.used[0][0] >= 60:
+                    self.used.popleft()
+                if not self.tpm or not self.used or sum(t for _, t in self.used) + tokens <= self.tpm:
+                    start = max(now, self.next_slot)
+                    self.next_slot = start + self.gap
+                    self.used.append((start, tokens))
+                    break
+                delay = 60 - (now - self.used[0][0])
+            time.sleep(max(delay, 0.1))  # sleep outside the lock
+        time.sleep(max(start - time.monotonic(), 0))
 
 
-_limiters = {"gemini": _Limiter(config.GEMINI_RPM), "groq": _Limiter(config.GROQ_RPM)}
-_OVERRIDE: list | None = None  # tests inject fake providers here: [(name, model), ...]
+_limiters = {"gemini": _Limiter(config.GEMINI_RPM, config.GEMINI_TPM),
+             "groq": _Limiter(config.GROQ_RPM, config.GROQ_TPM)}
 
 
 def set_test_providers(providers):
@@ -83,9 +96,15 @@ def _call(build, messages, validate=None):
         except Exception as exc:  # noqa: BLE001 - e.g. model can't do tools / structured output
             errors.append(f"{name}: build failed: {type(exc).__name__}: {str(exc)[:120]}")
             continue
+        # rough estimate: 4 characters per token, plus room for the reply
+        tokens = sum(len(str(getattr(m, "content", m))) for m in messages) // 4 + 1500
+        limiter = _limiters.get(name) or _Limiter(30)
+        if limiter.tpm and tokens > limiter.tpm:
+            errors.append(f"{name}: request (~{tokens} tokens) is over its {limiter.tpm} tokens/minute limit")
+            continue
         msgs = list(messages)
         for attempt in range(config.LLM_ATTEMPTS):
-            _limiters.get(name, _Limiter(30)).wait()
+            limiter.wait(tokens)
             try:
                 out = runnable.invoke(msgs)
                 if out is None:

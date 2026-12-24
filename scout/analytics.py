@@ -261,7 +261,26 @@ def baseline_outlook(sig: dict) -> tuple[str, dict]:
     return label, {"competition_points": comp, "scarcity_points": scar}
 
 
-def outlook_confidence(sig: dict, agrees_with_baseline: bool) -> str:
-    """Never 'High': the outlook rests on demand-side evidence only (supply is unmeasured).
-    Medium needs >= 30 postings AND the model agreeing with the rule-based cross-check; otherwise Low."""
-    return "Medium" if sig["posting_count"] >= 30 and agrees_with_baseline else "Low"
+def outlook_confidence(sig: dict, agrees_with_baseline: bool, coverage: float, widened: bool) -> tuple[str, list[str]]:
+    """Confidence in the DEMAND-side evidence behind the label (candidate supply is not measured).
+    Returns (level, reasons why it is not higher).
+    Low: fewer than 30 postings, or the LLM disagrees with the rule-based check.
+    High: also >= 100 postings, >= 60% of matches analysed, >= 30 employers, location not widened."""
+    n = sig["posting_count"]
+    low = []
+    if n < 30:
+        low.append(f"only {n} postings (need 30)")
+    if not agrees_with_baseline:
+        low.append("LLM and rule-based check disagree")
+    if low:
+        return "Low", low
+    gaps = []
+    if n < 100:
+        gaps.append(f"{n} postings (High needs 100)")
+    if coverage < 0.6:
+        gaps.append(f"about {coverage:.0%} of matching postings analysed (High needs 60%)")
+    if sig["distinct_employers"] < 30:
+        gaps.append(f"{sig['distinct_employers']} employers (High needs 30)")
+    if widened:
+        gaps.append("search was widened to the whole country")
+    return ("Medium" if gaps else "High"), gaps

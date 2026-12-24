@@ -226,7 +226,7 @@ WRITEUP.md             One-page write-up
 
 An estimate is downgraded one level when more than 30% of the pay figures needed a guessed period (hourly/monthly to yearly). Shares resting on fewer than 10 postings are reported as null and ignored.
 
-**Hiring outlook** is a single label. The LLM weighs a Python-built signal panel (posting volume, freshness, stale and reposted ads, employer spread, pay spread, senior share, skill-stack size). A transparent rule-based baseline is shown as a cross-check. Outlook confidence is **never High**, because only demand (job ads) is measured, not candidate supply. **Medium** needs at least 30 postings and the LLM agreeing with the baseline; otherwise **Low**.
+**Hiring outlook** is a single label. The LLM weighs a Python-built signal panel (posting volume, freshness, stale and reposted ads, employer spread, pay spread, senior share, skill-stack size). A transparent rule-based baseline is shown as a cross-check. Outlook confidence is based on demand (job ads), not candidate supply. **Medium** needs at least 30 postings and the LLM agreeing with the baseline; otherwise **Low**.
 
 ---
 

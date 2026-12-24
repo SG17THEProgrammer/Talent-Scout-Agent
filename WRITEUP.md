@@ -79,7 +79,7 @@ sequenceDiagram
 | Sample is not the whole market | Free-tier caps; Adzuna returns best matches first | Brief states total matches vs fetched vs analysed |
 | Broaden can drift | Model may pick a neighbouring role or wider area | Prompt forbids role drift; drift is flagged in assumptions |
 | LLM drops valid titles | Relevance judged from title + short snippet | Visible in the analyse step; loose pre-filter before it |
-| Outlook is demand-side only | Candidate supply is not in the data | Confidence **never High**; baseline cross-check shown |
+| Outlook is demand-side only | Candidate supply is not in the data | Confidence is based on demand ; baseline cross-check shown |
 | Run-to-run variation | Gemini is non-deterministic | Approved plan fixes location and dates; Adzuna responses cached 24h |
 | Paused run lost on restart | `MemorySaver` lives in memory | Documented; swap for SQLite/Postgres checkpointer |
 | Period guess for pay (hourly vs yearly) | Heuristic thresholds | Count of guessed figures reported; confidence downgraded |

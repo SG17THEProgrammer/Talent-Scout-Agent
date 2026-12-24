@@ -150,11 +150,11 @@ if ss.view is None:
     runs = history.list_runs()
     if not runs:
         st.info("No runs yet. Enter a role and location in the sidebar and click **Run agent**. Every run is saved here.")
-    st.caption("Every run is saved to a local SQLite database, including runs that were paused or failed.")
+    st.caption("Every run is saved to a database, including runs that were paused or failed.")
     for r in runs:
         with st.container(border=True):
             c1, c2 = st.columns([8, 1])
-            outlook = f" · {OUTLOOK_ICON.get(r['outlook'], '')} {r['outlook']} ({r['confidence']} conf.)" if r["outlook"] else ""
+            outlook = f" · {OUTLOOK_ICON.get(r['outlook'], '')} {r['outlook']} ({r['confidence']} confidence)" if r["outlook"] else ""
             c1.markdown(f"**{r['role']} - {r['location']}** · {STATUS_ICON.get(r['status'], '')} {r['status']}{outlook}")
             c1.caption(f"{r['created'].replace('T', ' ')} UTC · {r['country'] or 'country pending'}"
                        + (f" · {r['postings']} postings analysed" if r["postings"] is not None else ""))
@@ -251,6 +251,8 @@ with st.expander("What drove this call, and how far to trust it"):
         st.dataframe([{"signal": d["signal"], "value": d["value"], "what it means": SIGNAL_GLOSSARY.get(d["signal"], "")}
                       for d in o["drivers"]], hide_index=True)
     for cv in o["caveats"]:
+        if o.get("confidence_reasons"):
+            st.caption("Why not higher confidence: " + "; ".join(o["confidence_reasons"]))
         st.markdown(f"- ⚠️ {cv}")
     st.caption(f"{o['basis']} The independent rule-based cross-check said: **{o['baseline_label']}**.")
 if n["warnings"]:
@@ -293,7 +295,7 @@ with tabs[3]:
     st.markdown("**How confidence tags are set**")
     st.markdown("- Estimates (median pay, mixes): 🟢 High >= 30 postings, 🟡 Medium 10-29, 🔴 Low < 10 (one level lower if many pay figures needed a guessed period)\n"
                 "- Shares (\"X in N postings\"): 🟢 High if N >= 40 and X >= 15; 🔴 Low if N < 15 or X < 5; otherwise 🟡 Medium\n"
-                "- Outlook: never High (only demand is measured); 🟡 Medium needs >= 30 postings and the LLM agreeing with the rule-based check")
+                "- Demand is measured); 🟡 Medium needs >= 30 postings and the LLM agreeing with the rule-based check")
     st.markdown("**Known limits**")
     for lim in n["limitations"]:
         st.markdown(f"- {lim}")

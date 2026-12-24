@@ -18,11 +18,13 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GEMINI_RPM = _int("GEMINI_RPM", 10)   # free-tier pacing (min seconds between calls = 60/RPM)
 GROQ_RPM = _int("GROQ_RPM", 20)
+GEMINI_TPM = _int("GEMINI_TPM", 250_000)
+GROQ_TPM = _int("GROQ_TPM", 8_000)
 LLM_ATTEMPTS = _int("LLM_ATTEMPTS", 3)  # attempts per provider before falling back
 
 # --- agent budget (protects the free tiers) ---------------------------------
 MAX_POSTINGS_ANALYSED = _int("MAX_POSTINGS_ANALYSED", 200)  # hard cap sent to the LLM
-BATCH_SIZE = _int("BATCH_SIZE", 40)           # postings per LLM extraction call
+BATCH_SIZE = _int("BATCH_SIZE", 20)           # postings per LLM extraction call
 MIN_POSTINGS = _int("MIN_POSTINGS", 30)       # below this -> broaden the search
 MAX_BROADEN_RETRIES = 2                       # spec: at most 2 retries
 MAX_API_CALLS = _int("MAX_API_CALLS", 15)     # Adzuna calls per run (whole run)
