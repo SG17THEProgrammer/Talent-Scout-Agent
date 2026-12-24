@@ -38,6 +38,9 @@ class ScoutState(TypedDict, total=False):
     # ---- 5. analysis
     extractions: list[dict]   # per-posting LLM extraction (skills, seniority, work mode)
     analysed_ids: list[str]   # ids actually sent to the LLM (after the cap)
+    batches: list[dict]       # postings still to be read, split into batches
+    cached_extractions: list[dict]
+    batch_results: Annotated[list[dict], operator.add]  # filled by parallel workers
     metrics: dict             # Python-computed stats + signal panel
     outlook: dict             # final hiring outlook
 

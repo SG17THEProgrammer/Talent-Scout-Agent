@@ -10,11 +10,13 @@ import json
 import os
 import re
 import time
+import threading
 from pathlib import Path
 
 import requests
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
+from collections import deque
 
 from . import config
 
@@ -74,6 +76,23 @@ def _normalise(r: dict, query: str) -> dict:
     }
 
 
+_calls, _calls_lock = deque(), threading.Lock()
+
+
+def _throttle():
+    """At most ADZUNA_RPM real requests in any 60 seconds."""
+    while True:
+        with _calls_lock:
+            now = time.monotonic()
+            while _calls and now - _calls[0] >= 60:
+                _calls.popleft()
+            if len(_calls) < config.ADZUNA_RPM:
+                _calls.append(now)
+                return
+            delay = 60 - (now - _calls[0])
+        time.sleep(max(delay, 0.1))
+
+
 @tool(args_schema=SearchJobsInput)
 def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 30,
                 page: int = 1, results_per_page: int = 50) -> dict:
@@ -103,6 +122,7 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
     last_err = ""
     for attempt in range(3):
         try:
+            _throttle()
             resp = requests.get(url, params={**params, "app_id": app_id, "app_key": app_key}, timeout=20)
             if resp.status_code in (401, 403):
                 return {"error": f"Adzuna auth error ({resp.status_code}) - check keys", "fatal": True, "postings": []}

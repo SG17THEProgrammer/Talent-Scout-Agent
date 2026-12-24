@@ -5,13 +5,14 @@ from langgraph.types import Command
 
 from .graph import build_graph
 
+from . import config
 
 def new_thread_id() -> str:
     return uuid.uuid4().hex[:12]
 
 
 def _cfg(thread_id):
-    return {"configurable": {"thread_id": thread_id}}
+    return {"configurable": {"thread_id": thread_id}, "max_concurrency": config.LLM_CONCURRENCY}
 
 
 def start(graph, thread_id, role, location, details="", country_hint=""):

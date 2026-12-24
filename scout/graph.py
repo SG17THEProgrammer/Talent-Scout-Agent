@@ -4,14 +4,17 @@ from langgraph.graph import END, START, StateGraph
 
 from . import nodes as N
 from .state import ScoutState
-
+from . import extraction as X
 
 def build_graph(checkpointer=None):
     g = StateGraph(ScoutState) # LangGraph workflow using your typed state schema
     for name in ("intake", "clarify", "plan_search","approve_plan", "fetch_agent", "run_tools", "dedupe", "broaden",
-                 "analyse", "compute_metrics", "assess_outlook", "write_brief"):
+                  "compute_metrics", "assess_outlook", "write_brief"):
         g.add_node(name, getattr(N, name))
-
+    
+    g.add_node("analyse", X.analyse)
+    g.add_node("analyse_batch", X.analyse_batch)
+    g.add_node("collect_analysis", X.collect_analysis)
     g.add_edge(START, "intake")
     # DECISION 1: is the request clear?  no -> pause and ask; yes -> plan
     g.add_conditional_edges("intake", N.route_after_intake, {"clarify": "clarify", "plan_search": "plan_search"})
@@ -24,7 +27,9 @@ def build_graph(checkpointer=None):
     # DECISION 2: enough postings?  no (and retries left) -> broaden + fetch again; else analyse
     g.add_conditional_edges("dedupe", N.route_enough, {"broaden": "broaden", "analyse": "analyse"})
     g.add_edge("broaden", "fetch_agent")
-    g.add_edge("analyse", "compute_metrics")
+    g.add_conditional_edges("analyse", X.fan_out, ["analyse_batch", "collect_analysis"])
+    g.add_edge("analyse_batch", "collect_analysis")
+    g.add_edge("collect_analysis", "compute_metrics")
     g.add_edge("compute_metrics", "assess_outlook")
     g.add_edge("assess_outlook", "write_brief")
     g.add_edge("write_brief", END)

@@ -185,7 +185,15 @@ def plan_search(state):
         plan = SearchPlan(title_variants=[req["role"]], location_query=req["location"], max_days_old=30, target_postings=80)
         warnings.append(f"Planner LLM unavailable ({str(exc)[:80]}); used a default search plan.")
         source = "default plan (LLM unavailable)"
-    variants = list(dict.fromkeys([req["role"]] + [v.strip() for v in plan.title_variants if v.strip()]))[:4]
+    
+    seniority = r"\b(junior|senior|jr|sr|entry[- ]level|fresher|graduate|trainee|intern)\b\.?"
+    cleaned = [" ".join(re.sub(seniority, "", v, flags=re.I).split()) for v in plan.title_variants]
+    unique = {}
+    for v in [req["role"]] + cleaned:
+        if v:
+            unique.setdefault(v.lower(), v)
+    variants = list(unique.values())[:4]
+    
     plan_d = {"title_variants": variants, "location_alternates": [a.strip() for a in plan.location_alternates if a.strip()][:3], "location_query": plan.location_query or req["location"],
               "max_days_old": min(max(plan.max_days_old, 7), 180),
               "target_postings": min(max(plan.target_postings, 30), config.MAX_POSTINGS_ANALYSED), "notes": plan.notes}
@@ -239,6 +247,7 @@ def approve_plan(state):
         "You are a job-search agent. Use the search_jobs tool to collect real postings. Call it once per title variant "
         f"(country='{req['country']}'). "
         "Do NOT judge whether there are enough postings: the graph checks that. Stop when every title variant has been searched; then reply with one short sentence. "
+        "Never add seniority words (Junior, Senior, Fresher, Entry Level) to a search. "
         "Tool results are summaries; full postings are stored for you.")
     human = HumanMessage(f"Approved search plan: {json.dumps(plan)}")
     return {"search_plan": plan, "messages": [system, human], "fetch_rounds": 0,
@@ -492,60 +501,8 @@ def broaden(state):
 
 
 # =========================================================== 6. analyse in batches (LLM extraction)
-EXTRACT_SYSTEM = """You extract structured facts from job-posting snippets. For EVERY posting id given, return one item.
-- relevant: true if this is the requested job or a seniority variant of it (Junior, Senior, Lead, Graduate, Intern). false if it is a different discipline, or a people-management role (Manager, Director, Supervisor) when an individual-contributor role was requested.\n - skills: concrete tools/technologies/skills named in the text (e.g. SQL, Power BI, Python). No soft skills. Max 12.
-- seniority/work_mode: only if stated; otherwise 'unspecified'. Do not guess."""
 
 
-def analyse(state):
-    req, postings = state["request"], state.get("postings", [])
-    selected = postings
-    if len(postings) > config.MAX_POSTINGS_ANALYSED:
-        import random
-        keep = {p["id"] for p in random.Random(42).sample(postings, config.MAX_POSTINGS_ANALYSED)}
-        selected = [p for p in postings if p["id"] in keep]   # random sample, not first-N (avoids bias to the first variant)
-    warnings, models, trace, extractions = [], [], [], {}
-    if len(postings) > config.MAX_POSTINGS_ANALYSED:
-        warnings.append(f"{len(postings)} relevant postings found; analysed a random sample of {config.MAX_POSTINGS_ANALYSED} "
-                        f"to stay within free-tier Adzuna/LLM limits (all statistics use this sample).")
-    batches = list(_chunks(selected, config.BATCH_SIZE))
-    for i, batch in enumerate(batches, 1):
-        payload = [{"id": p["id"], "title": p["title"], "text": p["description"][:600]} for p in batch]
-        msg = [SystemMessage(EXTRACT_SYSTEM), HumanMessage(f"Requested role: {req['role']}\nPostings:\n{json.dumps(payload)}")]
-        try:
-            res, m = invoke_structured(BatchExtraction, msg)
-            models.append(m)
-            valid, got = {p["id"] for p in batch}, 0
-            for it in res.items:
-                if it.id in valid:
-                    extractions[it.id] = it.model_dump()
-                    got += 1
-            trace.append(f"Batch {i}/{len(batches)}: analysed {got}/{len(batch)} postings ({m})")
-            if got < len(batch):
-                warnings.append(f"Batch {i}: model returned {got} of {len(batch)} postings.")
-        except LLMUnavailable as exc:
-            warnings.append(f"Batch {i}/{len(batches)} failed ({str(exc)[:90]}); {len(batch)} postings used for pay/demand only.")
-            trace.append(f"Batch {i}/{len(batches)} failed - continuing without skills for those postings")
-    if not batches:
-        trace.append("No postings to analyse")
-    by_id = {p["id"]: p for p in selected}
-    sample = [{"posting": by_id[i]["title"] + " - " + by_id[i]["company"], "relevant?": e["relevant"],
-               "skills found in text": ", ".join(e["skills"]) or "(none in the snippet)", "seniority": e["seniority"], "work mode": e["work_mode"]}
-              for i, e in list(extractions.items())[:8]]
-    with_skills = sum(1 for e in extractions.values() if e["skills"])
-    flagged = sum(1 for e in extractions.values() if not e["relevant"])
-    capped = len(postings) > config.MAX_POSTINGS_ANALYSED
-    return {"extractions": list(extractions.values()), "analysed_ids": [p["id"] for p in selected],
-            "models_used": models, "warnings": warnings, "trace": trace,
-            "events": [_ev("analyse", "Reading postings with the LLM", f"Analysed {len(extractions)} of {len(selected)} postings in {len(batches)} batch(es)",
-                           {"Postings available": len(postings), "Sent to the LLM": len(selected),
-                           "Cap (free-tier protection)": f"{config.MAX_POSTINGS_ANALYSED} postings" + (" - CAP HIT, rest skipped" if capped else " - not hit"),
-                            "Batch size": config.BATCH_SIZE, "Batches": trace,
-                            "Postings whose snippet names >= 1 skill": with_skills,
-                            "Flagged by the LLM as a different job": flagged},
-                           tables=[("Sample of what the LLM extracted", sample)],
-                           why="Per posting the LLM sees only the title and the first 600 characters of Adzuna's snippet and returns skills, seniority and work mode - "
-                               "only if stated (it must not guess). It does no counting or maths; that happens in Python in the next step.")]}
 
 
 # =========================================================== 7. metrics (pure Python)
@@ -562,10 +519,9 @@ def compute_metrics(state):
     # salary = A.salary_stats(final, req["currency"])                              # all relevant postings
     # skills = A.skill_stats(analysed, ex)                                         # LLM-read sample
     # mix = A.mix_stats(analysed, ex)
-    analysed_ids = set(state.get("analysed_ids", []))
-    sample = [p for p in state.get("postings", []) if p["id"] in analysed_ids]   # the vetted, capped sample
-    final = [p for p in sample if ex.get(p["id"], {}).get("relevant", True)]      # LLM-flagged different jobs removed
-    dropped = len(sample) - len(final)
+    postings = state.get("postings", [])
+    final = [p for p in postings if ex.get(p["id"], {}).get("relevant", True)]  # unread ones passed the title filter
+    dropped = len(postings) - len(final)
     demand = A.demand_stats(final, now, state["search_plan"]["max_days_old"])
     salary = A.salary_stats(final, req["currency"])
     skills = A.skill_stats(final, ex)

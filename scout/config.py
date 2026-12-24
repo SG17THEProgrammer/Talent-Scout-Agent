@@ -23,12 +23,15 @@ GROQ_TPM = _int("GROQ_TPM", 8_000)
 LLM_ATTEMPTS = _int("LLM_ATTEMPTS", 3)  # attempts per provider before falling back
 
 # --- agent budget (protects the free tiers) ---------------------------------
-MAX_POSTINGS_ANALYSED = _int("MAX_POSTINGS_ANALYSED", 200)  # hard cap sent to the LLM
-BATCH_SIZE = _int("BATCH_SIZE", 20)           # postings per LLM extraction call
+ADZUNA_RPM = _int("ADZUNA_RPM", 24)
+LLM_CONCURRENCY = _int("LLM_CONCURRENCY", 4)
+EXTRACT_CACHE = os.getenv("EXTRACT_CACHE", "1") != "0"
+MAX_POSTINGS_ANALYSED = _int("MAX_POSTINGS_ANALYSED", 1000)  # hard cap sent to the LLM
+BATCH_SIZE = _int("BATCH_SIZE", 30)           # postings per LLM extraction call
 MIN_POSTINGS = _int("MIN_POSTINGS", 30)       # below this -> broaden the search
 MAX_BROADEN_RETRIES = 2                       # spec: at most 2 retries
-MAX_API_CALLS = _int("MAX_API_CALLS", 15)     # Adzuna calls per run (whole run)
-PAGES_PER_VARIANT = _int("PAGES_PER_VARIANT", 2)   # NEW: up to 100 postings per title variant
+MAX_API_CALLS = _int("MAX_API_CALLS", 60)     # Adzuna calls per run (whole run)
+PAGES_PER_VARIANT = _int("PAGES_PER_VARIANT", 40)   # NEW: up to 100 postings per title variant
 MAX_FETCH_ROUNDS = 4                          # agent<->tool loops per fetch phase
 MAX_CLARIFY_ROUNDS = 2                        # clarification rounds before proceeding with assumptions
 DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")

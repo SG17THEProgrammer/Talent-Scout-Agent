@@ -19,7 +19,7 @@ st.set_page_config(page_title="Talent Market Scout", page_icon="🧭", layout="w
 NODE_LABEL = {"intake": "Understanding the request", "clarify": "Asking you for details", "plan_search": "Planning the search", "approve_plan": "Plan approved - fetching postings (can take a while)",
               "fetch_agent": "Agent choosing searches", "run_tools": "Fetching job postings", "dedupe": "Cleaning & de-duplicating",
               "broaden": "Broadening the search", "analyse": "Reading postings with the LLM", "compute_metrics": "Computing statistics",
-              "assess_outlook": "Judging hiring outlook", "write_brief": "Writing the brief"}
+              "assess_outlook": "Judging hiring outlook", "write_brief": "Writing the brief" , "analyse_batch": "Reading postings in parallel", "collect_analysis": "Merging results",}
 STEP_ICON = {"intake": "1️⃣", "clarify": "🙋", "plan_search": "🗺️", "approve_plan": "✅" , "fetch_agent": "🤖", "run_tools": "🌐", "dedupe": "🧹",
              "broaden": "↔️", "analyse": "🔍", "compute_metrics": "🧮", "assess_outlook": "⚖️", "write_brief": "📝"}
 CONF_ICON = {"High": "🟢", "Medium": "🟡", "Low": "🔴"}
@@ -102,7 +102,7 @@ def run_stream(stream, rec):
         with st.status("Agent is working...", expanded=True) as status:
             for node, upd in stream:
                 if node == "progress":
-                    status.update(label="Fetching postings...")
+                    status.update(label="Working...")
                     status.write("⏳ " + upd["trace"][0])
                     continue
                 status.update(label=NODE_LABEL.get(node, node) + "...")
