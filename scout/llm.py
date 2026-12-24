@@ -46,6 +46,7 @@ class _Limiter:
 _limiters = {"gemini": _Limiter(config.GEMINI_RPM, config.GEMINI_TPM),
              "groq": _Limiter(config.GROQ_RPM, config.GROQ_TPM)}
 
+_OVERRIDE: list | None = None 
 
 def set_test_providers(providers):
     global _OVERRIDE
