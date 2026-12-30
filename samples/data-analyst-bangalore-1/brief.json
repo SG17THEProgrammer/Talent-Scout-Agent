@@ -1,0 +1,2290 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore (widened to all of India)",
+  "country": "India",
+  "summary": "Over the last 15 days, 569 postings were recorded across 280 employers, with 52% of these ads appearing in the last 7 days. These figures cover the 569 postings we could analyse out of 622 total matches, reflecting a median pay of 1,250,000 INR.",
+  "headline": {
+    "postings": 569,
+    "employers": 280,
+    "recent_7d_share": 0.525,
+    "window_days": 15,
+    "pay_n": 17,
+    "pay_disclosure_rate": 0.03,
+    "pay_median": 1250000.0,
+    "pay_p25": 550000.0,
+    "pay_p75": 1900000.0,
+    "pay_min": 100000.0,
+    "pay_max": 3000000.0,
+    "currency": "INR",
+    "market_total": 622,
+    "fetched": 1200,
+    "fetch_coverage": 1.0
+  },
+  "skills": [
+    {
+      "skill": "SQL",
+      "postings": 47,
+      "share": 0.205
+    },
+    {
+      "skill": "AI",
+      "postings": 45,
+      "share": 0.197
+    },
+    {
+      "skill": "Python",
+      "postings": 31,
+      "share": 0.135
+    },
+    {
+      "skill": "ETL",
+      "postings": 28,
+      "share": 0.122
+    },
+    {
+      "skill": "Power BI",
+      "postings": 28,
+      "share": 0.122
+    },
+    {
+      "skill": "Databricks",
+      "postings": 24,
+      "share": 0.105
+    },
+    {
+      "skill": "Azure",
+      "postings": 19,
+      "share": 0.083
+    },
+    {
+      "skill": "Snowflake",
+      "postings": 18,
+      "share": 0.079
+    },
+    {
+      "skill": "data governance",
+      "postings": 16,
+      "share": 0.07
+    },
+    {
+      "skill": "AWS",
+      "postings": 15,
+      "share": 0.066
+    }
+  ],
+  "experience": [
+    {
+      "band": "0-2 years",
+      "postings": 8,
+      "share": 0.094
+    },
+    {
+      "band": "3-5 years",
+      "postings": 53,
+      "share": 0.624
+    },
+    {
+      "band": "6+ years",
+      "postings": 24,
+      "share": 0.282
+    }
+  ],
+  "caveats": [
+    "Based on job ads only: candidate supply is not measured, so 'competition for talent' reflects employer demand, not how many candidates exist.",
+    "Adzuna provides only part of each ad's text, so skills and experience are minimums; many ads name none.",
+    "Only 3% of ads state pay; pay figures describe those ads only (site-estimated pay is excluded).",
+    "The search was broadened (see run notes); results may include nearby places or synonym titles.",
+    "243 postings have adjacent (closely related) titles and are included."
+  ],
+  "dropped_titles": [
+    {
+      "title": "Sr. Associate - F&A - I2C 5B",
+      "count": 8,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Interns",
+      "count": 5,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Associate - F&A - I2C 5A",
+      "count": 5,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Dev Engineer II, Ads AI Core Infra",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Applied Scientist II, Vertical Search Relevance",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Program Manager, RBS Organization Excellence",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Sales Specialist, Google Workspace Hybrid and Expansion",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Team Lead, Inbound",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Associate-Senior Specialist - Information Security",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Specialist - F&A - MDM 4A",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Principal Software Engineer - Data",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Program Manager, RBS BQA",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Alpha Business PMO - Team Lead",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Staff Data Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Experienced Professional, Supply Chain Management",
+      "count": 2,
+      "verdict": "unrelated"
+    }
+  ],
+  "insights": [
+    {
+      "finding": "569 unique relevant postings from the last 15 days (52% in the last 7 days) from 280 employers; Adzuna lists 622 for the biggest title search; 100% of Adzuna's matches were fetched.",
+      "confidence": "High",
+      "n_postings": 569,
+      "metric": "demand",
+      "evidence_ids": [
+        "6025056632",
+        "6024548653",
+        "6024476759",
+        "6024471566",
+        "6023806090",
+        "6023280573",
+        "6022977542",
+        "6022977584",
+        "6022780501",
+        "6021987892",
+        "6021618724",
+        "6021618677",
+        "6021618639",
+        "6021618540",
+        "6020992464",
+        "6020980825",
+        "6020971439",
+        "6020747844",
+        "6020747370",
+        "6020546044",
+        "6020544975",
+        "6020543699",
+        "6020543674",
+        "6020540886",
+        "6020368110",
+        "6020368086",
+        "6020366039",
+        "6020366028",
+        "6019867653",
+        "6019554819",
+        "6019554815",
+        "6018755552",
+        "6018755535",
+        "6018611576",
+        "6018608399",
+        "6018607825",
+        "6018606108",
+        "6018605701",
+        "6018598770",
+        "6018594563"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Genpact (58), Accenture (27), American Express (18), Amazon (13), EXL (12) - together 22% of postings.",
+      "confidence": "High",
+      "n_postings": 128,
+      "metric": "top_employers",
+      "evidence_ids": [
+        "6021987933",
+        "6021977606",
+        "6021976978",
+        "6020991320",
+        "6020988787",
+        "6020988412",
+        "6020986513",
+        "6020983980",
+        "6020975511",
+        "6020033632",
+        "6020025958",
+        "6020016349",
+        "6018612249",
+        "6018608231",
+        "6018603672",
+        "6018593012",
+        "6012634925",
+        "6011423044",
+        "6011417093",
+        "6011415238",
+        "6011409243",
+        "6011401063",
+        "6009948656",
+        "6008615273",
+        "6008613128",
+        "6008611073",
+        "6006956075",
+        "6006955107",
+        "6006950576",
+        "6006940791",
+        "6006936328",
+        "6006925253",
+        "6005268666",
+        "6005268253",
+        "6021983027",
+        "6020016079",
+        "6018612098",
+        "6018603746",
+        "6018601061",
+        "6018595608"
+      ]
+    },
+    {
+      "finding": "3% of postings state pay (17 of 569).",
+      "confidence": "High",
+      "n_postings": 569,
+      "metric": "pay_disclosure",
+      "evidence_ids": [
+        "6022780501",
+        "6017409870",
+        "6015271826",
+        "6009167715",
+        "6025055814",
+        "6025055596",
+        "6024449469",
+        "6024139407",
+        "6023134887",
+        "6020984730",
+        "6019909778",
+        "6019327875",
+        "6007651743",
+        "6007651531",
+        "6006480546",
+        "6024139294",
+        "6008325087"
+      ]
+    },
+    {
+      "finding": "Typical pay (middle 50%) is INR 550,000 - INR 1,900,000 per year, median INR 1,250,000; full spread INR 100,000 - INR 3,000,000; based on 17 postings that state pay (1 needed hourly/monthly conversion).",
+      "confidence": "Low",
+      "n_postings": 17,
+      "metric": "pay",
+      "evidence_ids": [
+        "6022780501",
+        "6017409870",
+        "6015271826",
+        "6009167715",
+        "6025055814",
+        "6025055596",
+        "6024449469",
+        "6024139407",
+        "6023134887",
+        "6020984730",
+        "6019909778",
+        "6019327875",
+        "6007651743",
+        "6007651531",
+        "6006480546",
+        "6024139294",
+        "6008325087"
+      ]
+    },
+    {
+      "finding": "SQL is named in 47 of the 229 postings whose partial text names a skill (20%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 47,
+      "metric": "skill:SQL",
+      "evidence_ids": [
+        "6022780501",
+        "6020368110",
+        "6018605701",
+        "6015271826",
+        "6012629993",
+        "6010124000",
+        "6009335734",
+        "6005010608",
+        "6024788162",
+        "6006953141",
+        "6004571274",
+        "6025055596",
+        "6024476797",
+        "6024139407",
+        "6023582065",
+        "6023582043",
+        "6023578394",
+        "6023578136",
+        "6021976556",
+        "6021836214",
+        "6020747497",
+        "6020173268",
+        "6019872807",
+        "6019327875",
+        "6019247281",
+        "6019247283",
+        "6019247280",
+        "6019247278",
+        "6019247274",
+        "6019247275",
+        "6019247271",
+        "6019247273",
+        "6019247272",
+        "6018300007",
+        "6017339370",
+        "6009976769",
+        "6009974627",
+        "6009971091",
+        "6009961008",
+        "6009950131"
+      ]
+    },
+    {
+      "finding": "AI is named in 45 of the 229 postings whose partial text names a skill (20%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 45,
+      "metric": "skill:AI",
+      "evidence_ids": [
+        "6020971439",
+        "6009333871",
+        "6009325427",
+        "6008248495",
+        "6007901948",
+        "6007901946",
+        "6007129415",
+        "6007129476",
+        "6006004704",
+        "6025233083",
+        "6025055814",
+        "6024473655",
+        "6020033632",
+        "6020025958",
+        "6020016349",
+        "6018593012",
+        "6011415238",
+        "6011411380",
+        "6011409243",
+        "6011402666",
+        "6011401063",
+        "6009978456",
+        "6008253134",
+        "6007901949",
+        "6007901947",
+        "6006936328",
+        "6006925253",
+        "6005268666",
+        "6005268253",
+        "6004070455",
+        "6021983027",
+        "6011401768",
+        "6011399120",
+        "6009980494",
+        "6009975706",
+        "6009965278",
+        "6009952494",
+        "6008603609",
+        "6008603056",
+        "6008325087"
+      ]
+    },
+    {
+      "finding": "Python is named in 31 of the 229 postings whose partial text names a skill (14%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 31,
+      "metric": "skill:Python",
+      "evidence_ids": [
+        "6022780501",
+        "6018605701",
+        "6015271826",
+        "6024788162",
+        "6024139407",
+        "6023582043",
+        "6021976556",
+        "6020747497",
+        "6020368105",
+        "6019554915",
+        "6019554923",
+        "6019327875",
+        "6019247281",
+        "6019247283",
+        "6019247280",
+        "6019247278",
+        "6019247274",
+        "6019247275",
+        "6019247271",
+        "6019247273",
+        "6019247272",
+        "6018596488",
+        "6018314073",
+        "6009976769",
+        "6009974627",
+        "6009971091",
+        "6009961008",
+        "6008611059",
+        "6008609434",
+        "6007651531",
+        "6004070455"
+      ]
+    },
+    {
+      "finding": "ETL is named in 28 of the 229 postings whose partial text names a skill (12%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 28,
+      "metric": "skill:ETL",
+      "evidence_ids": [
+        "6020368110",
+        "6020368086",
+        "6018605701",
+        "6005808221",
+        "6024788238",
+        "6024476797",
+        "6024473780",
+        "6023582065",
+        "6023578136",
+        "6022977558",
+        "6021836214",
+        "6020368105",
+        "6020185115",
+        "6019327875",
+        "6018598826",
+        "6018576738",
+        "6018435378",
+        "6018314286",
+        "6018314294",
+        "6018314167",
+        "6016958782",
+        "6014999789",
+        "6011401107",
+        "6009956807",
+        "6009943806",
+        "6009872070",
+        "6008253153",
+        "6006344812"
+      ]
+    },
+    {
+      "finding": "Power BI is named in 28 of the 229 postings whose partial text names a skill (12%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 28,
+      "metric": "skill:Power BI",
+      "evidence_ids": [
+        "6018755552",
+        "6018605701",
+        "6018579850",
+        "6012629993",
+        "6010124000",
+        "6009336815",
+        "6008760138",
+        "6006953484",
+        "6004571274",
+        "6025055596",
+        "6023700689",
+        "6023578394",
+        "6020973891",
+        "6020543946",
+        "6020173268",
+        "6020028974",
+        "6020020570",
+        "6020011522",
+        "6019872807",
+        "6018612278",
+        "6018435378",
+        "6011404694",
+        "6009950131",
+        "6009943806",
+        "6008590344",
+        "6006480546",
+        "6004792864",
+        "6004070455"
+      ]
+    },
+    {
+      "finding": "Of 85 postings that state years of experience (15% of those read): 0-2 years 9%, 3-5 years 62%, 6+ years 28%.",
+      "confidence": "Medium",
+      "n_postings": 85,
+      "metric": "experience",
+      "evidence_ids": [
+        "6019696672",
+        "6006953141",
+        "6024474097",
+        "6020032528",
+        "6017282882",
+        "6009971091",
+        "6020191922",
+        "6008325087",
+        "6022780501",
+        "6020747844",
+        "6017409870",
+        "6005305078",
+        "6007903175",
+        "6006953484",
+        "6025056530",
+        "6024473972",
+        "6023700677",
+        "6023582043",
+        "6021984979",
+        "6021977150",
+        "6020986681",
+        "6020969252",
+        "6020173268",
+        "6020020570",
+        "6019872807",
+        "6019872316",
+        "6019247281",
+        "6019247283",
+        "6019247280",
+        "6019247278",
+        "6019247274",
+        "6019247275",
+        "6019247271",
+        "6019247273",
+        "6019247272",
+        "6018755587",
+        "6018596488",
+        "6018593307",
+        "6018586405",
+        "6018578044"
+      ]
+    },
+    {
+      "finding": "Among 61 postings that state a work mode: 43% on-site, 39% hybrid, 18% remote.",
+      "confidence": "Medium",
+      "n_postings": 61,
+      "metric": "work_mode",
+      "evidence_ids": [
+        "6021618677",
+        "6020546044",
+        "6017999439",
+        "6018579454",
+        "6017999437",
+        "6025233992",
+        "6025056530",
+        "6025055596",
+        "6024139407",
+        "6023582065",
+        "6023578136",
+        "6023134887",
+        "6021618675",
+        "6020546043",
+        "6020546039",
+        "6020546047",
+        "6020546056",
+        "6017999390",
+        "6017337886",
+        "6017337358",
+        "6007700340",
+        "6006005675",
+        "6025233985",
+        "6024139294",
+        "6018579850",
+        "6010940066",
+        "6007871579",
+        "6005305078",
+        "6024175798",
+        "6020543946",
+        "6020022002",
+        "6018597342",
+        "6009971091",
+        "6007871580",
+        "6016170733",
+        "6011422182",
+        "6011399951",
+        "6009336104",
+        "6006948047",
+        "6024548453"
+      ]
+    },
+    {
+      "finding": "88% of the 232 postings that state a level ask for senior/lead profiles (the other 337 state none, so this over-represents senior roles).",
+      "confidence": "High",
+      "n_postings": 232,
+      "metric": "seniority",
+      "evidence_ids": [
+        "6025056632",
+        "6023806090",
+        "6020546044",
+        "6020544975",
+        "6020366039",
+        "6019554819",
+        "6018755535",
+        "6018611576",
+        "6018605701",
+        "6017999517",
+        "6017999524",
+        "6017978521",
+        "6017323971",
+        "6016555166",
+        "6012046877",
+        "6011399951",
+        "6010764632",
+        "6010124000",
+        "6009336596",
+        "6009336104",
+        "6009325427",
+        "6008760138",
+        "6008605870",
+        "6008253465",
+        "6007901948",
+        "6007901946",
+        "6007129415",
+        "6006948047",
+        "6005305078",
+        "6010616729",
+        "6024788162",
+        "6019551408",
+        "6018579454",
+        "6009956339",
+        "6006004704",
+        "6025233992",
+        "6024595740",
+        "6024548453",
+        "6024473972",
+        "6023788974"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": {
+      "low": 550000.0,
+      "high": 1900000.0,
+      "median": 1250000.0,
+      "currency": "INR",
+      "period": "year",
+      "based_on_postings": 17
+    },
+    "salary_note": "",
+    "experience_ask": "3-5 years (asked in 62% of the 85 postings that state it)",
+    "top_skills": [
+      "SQL",
+      "AI",
+      "Python",
+      "ETL",
+      "Power BI",
+      "Azure"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "The market shows high competitive pressure indicated by the large volume of distinct employers chasing talent and a very high senior share, while the low pay disclosure rate suggests employers are relying on brand or non-monetary incentives to attract candidates.",
+    "drivers": [
+      {
+        "signal": "distinct_employers",
+        "value": 280.0
+      },
+      {
+        "signal": "senior_share",
+        "value": 0.884
+      },
+      {
+        "signal": "pay_disclosure_rate",
+        "value": 0.03
+      },
+      {
+        "signal": "recent_7d_share",
+        "value": 0.525
+      }
+    ],
+    "caveats": [
+      "The pay_known_n is quite small at 17, limiting the reliability of pay-related insights.",
+      "The work_mode_known_n is relatively low compared to the total posting count."
+    ],
+    "confidence": "Low",
+    "confidence_reasons": [
+      "the search was widened to the whole country",
+      "the LLM label and the rule-based check disagree"
+    ],
+    "baseline_label": "Hard to fill",
+    "basis": "Based on job-posting evidence only (demand side). Candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "postings_found": 1200,
+    "postings_after_dedupe": 739,
+    "postings_relevant": 569,
+    "postings_analysed": 569,
+    "broaden_retries_used": 2,
+    "api_calls": 35,
+    "assumptions": [
+      "Defaulted to India based on Bangalore location.",
+      "Search broadened (retry 1): 3 title synonyms added, location widened to the region 'Karnataka'; date window kept at 15 days (only 104 relevant postings).",
+      "Search broadened (retry 2): location widened to the whole country, date window kept at 15 days (only 123 relevant postings) - results may not be location-specific."
+    ],
+    "warnings": [
+      "Outlook cross-check: model said 'Competitive', rule-based check says 'Hard to fill' (flag only; the model label stands)."
+    ],
+    "limitations": [
+      "Adzuna returns truncated descriptions, so skills and experience reflect the snippet, not the full ad.",
+      "Competition for talent uses demand-side evidence only; candidate supply is not measured.",
+      "Site-estimated (predicted) salaries are excluded from pay statistics.",
+      "Adzuna's free daily quota can truncate fetching; the brief is then labelled partial."
+    ],
+    "models_used": [
+      "gemini"
+    ],
+    "partial": false,
+    "coverage": 1.0
+  },
+  "sources": {
+    "6019909778": {
+      "title": "Data Analyst",
+      "company": "Magna Hire Workspace",
+      "url": "https://www.adzuna.in/details/6019909778?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:56:01Z"
+    },
+    "6015271826": {
+      "title": "Azure Databricks",
+      "company": "Arrow Point Management Services",
+      "url": "https://www.adzuna.in/details/6015271826?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T12:41:54Z"
+    },
+    "6020973891": {
+      "title": "Data Analyst- Power BI Developer",
+      "company": "Jobgether",
+      "url": "https://www.adzuna.in/details/6020973891?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:31:19Z"
+    },
+    "6009335734": {
+      "title": "Junior Data Analyst - INTL India",
+      "company": "Insight Global",
+      "url": "https://www.adzuna.in/details/6009335734?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:49:03Z"
+    },
+    "6009336104": {
+      "title": "Senior Lead Data Center Engineering Analyst",
+      "company": "SanDisk",
+      "url": "https://www.adzuna.in/details/6009336104?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:49:51Z"
+    },
+    "6021618639": {
+      "title": "Consultant, Data Analytics & Reporting - Ag & Trading",
+      "company": "Cargill",
+      "url": "https://www.adzuna.in/details/6021618639?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:28Z"
+    },
+    "6007651531": {
+      "title": "Senior Databricks Data Engineer",
+      "company": "Zorba Consulting India",
+      "url": "https://www.adzuna.in/details/6007651531?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T09:49:36Z"
+    },
+    "6019554915": {
+      "title": "Data Analyst - Qualtrics or Medallia, Python",
+      "company": "UnitedHealth Group",
+      "url": "https://www.adzuna.in/details/6019554915?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:53:16Z"
+    },
+    "6008590344": {
+      "title": "Data Analyst",
+      "company": "Esko",
+      "url": "https://www.adzuna.in/details/6008590344?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:16:51Z"
+    },
+    "6007901948": {
+      "title": "Principal Data Scientist",
+      "company": "Autodesk",
+      "url": "https://www.adzuna.in/details/6007901948?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:08Z"
+    },
+    "6018755552": {
+      "title": "Data Analyst (Power BI & Azure Databricks)",
+      "company": "Bridgestone Americas",
+      "url": "https://www.adzuna.in/details/6018755552?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T02:03:04Z"
+    },
+    "6009965278": {
+      "title": "Sr. Analyst, Domain Analytics, Claims & Underwriting 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6009965278?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:24:31Z"
+    },
+    "6023578136": {
+      "title": "Azure Data Engineer",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6023578136?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:44Z"
+    },
+    "6020546047": {
+      "title": "Analyst-Data Analytics",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6020546047?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:24Z"
+    },
+    "6006948047": {
+      "title": "Senior Analyst, Legal Sustainability",
+      "company": "Lowe's Home Centers",
+      "url": "https://www.adzuna.in/details/6006948047?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:31:28Z"
+    },
+    "6018598826": {
+      "title": "Data Analyst",
+      "company": "Equifax",
+      "url": "https://www.adzuna.in/details/6018598826?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:34:53Z"
+    },
+    "6023134887": {
+      "title": "Data Engineers (Fresher)",
+      "company": "Blumetra",
+      "url": "https://www.adzuna.in/details/6023134887?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T09:56:29Z"
+    },
+    "6025055814": {
+      "title": "AI/ML & Data Science Analyst",
+      "company": "BigMint Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6025055814?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:08Z"
+    },
+    "6020980825": {
+      "title": "Data Analysis Lv.5",
+      "company": "Coupang",
+      "url": "https://www.adzuna.in/details/6020980825?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:36:53Z"
+    },
+    "6011399120": {
+      "title": "Analyst, Domain Analytics, FCRM 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011399120?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:12:07Z"
+    },
+    "6008603609": {
+      "title": "[C]-Analyst - Process Analytics - F&A Level 5",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6008603609?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:25:55Z"
+    },
+    "6009976769": {
+      "title": "[India] - Associate Engagement Lead - Reporting (Non Pharma)",
+      "company": "ProcDNA",
+      "url": "https://www.adzuna.in/details/6009976769?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:34:59Z"
+    },
+    "6007129476": {
+      "title": "Data Automation Consultant",
+      "company": "Eurofins GSC IT DC",
+      "url": "https://www.adzuna.in/details/6007129476?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T01:24:20Z"
+    },
+    "6020988412": {
+      "title": "Analyst, Intelligent Data Management 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020988412?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:41:24Z"
+    },
+    "6020986513": {
+      "title": "Sr. Analyst, Intelligent Data Management 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020986513?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:40:14Z"
+    },
+    "6007129415": {
+      "title": "Senior Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "url": "https://www.adzuna.in/details/6007129415?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T01:24:20Z"
+    },
+    "6009978456": {
+      "title": "Senior Revenue Data Analyst",
+      "company": "Gainsight",
+      "url": "https://www.adzuna.in/details/6009978456?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:36:31Z"
+    },
+    "6009943806": {
+      "title": "Hiring Senior BI Developer (Power BI, SSIS & Microsoft Fabric) for Cloud based IT Company",
+      "company": "Post A Resume",
+      "url": "https://www.adzuna.in/details/6009943806?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:12:32Z"
+    },
+    "6007871579": {
+      "title": "Business Analyst (Agile BA)",
+      "company": "RED Global",
+      "url": "https://www.adzuna.in/details/6007871579?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:34:14Z"
+    },
+    "6011411380": {
+      "title": "I&P GN-I&E-Banking-Data AI-Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011411380?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:24:43Z"
+    },
+    "6020546043": {
+      "title": "Analyst-Data Analytics",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6020546043?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:24Z"
+    },
+    "6025056632": {
+      "title": "Cybersecurity Data/ Detection/ Implementation Engineer (Senior Analyst / Leads)",
+      "company": "NetEnrich Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6025056632?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:22Z"
+    },
+    "6009872070": {
+      "title": "Data Engineering Lead",
+      "company": "Training Basket",
+      "url": "https://www.adzuna.in/details/6009872070?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T21:00:41Z"
+    },
+    "6021987933": {
+      "title": "Sr. Analyst, BI, Reporting and Data Visualization 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6021987933?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:38:38Z"
+    },
+    "6023582065": {
+      "title": "Azure Data Engineer",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6023582065?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:34:15Z"
+    },
+    "6018608231": {
+      "title": "Lead Analyst, BI, Reporting and Data Visualization 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018608231?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:39Z"
+    },
+    "6019247271": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247271?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:55Z"
+    },
+    "6008611059": {
+      "title": "Sr. Data Engineer ( Databricks, Python, SQL, CI/CD)",
+      "company": "Sandvik",
+      "url": "https://www.adzuna.in/details/6008611059?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:33:30Z"
+    },
+    "6025056530": {
+      "title": "Azure Devops with Data Lake Engineer",
+      "company": "Talent Triumph Infotech Private Limited",
+      "url": "https://www.adzuna.in/details/6025056530?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:21Z"
+    },
+    "6018595608": {
+      "title": "Analyst, Domain Analytics, Claims & Underwriting 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018595608?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:32:25Z"
+    },
+    "6006953484": {
+      "title": "People Analyst, Scaled Analytics",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6006953484?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:36:57Z"
+    },
+    "6020969252": {
+      "title": "Clinical Data Svs Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020969252?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:26:02Z"
+    },
+    "6019554815": {
+      "title": "Logistics Operations & Analytics Lead Analyst - Extended Monitoring",
+      "company": "J&J Family of Companies",
+      "url": "https://www.adzuna.in/details/6019554815?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:52:51Z"
+    },
+    "6019247272": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247272?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:55Z"
+    },
+    "6024788238": {
+      "title": "AWS Data Engineer",
+      "company": "PalTech",
+      "url": "https://www.adzuna.in/details/6024788238?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6019872316": {
+      "title": "Staff Engineer (Data Analyst)",
+      "company": "Nagarro",
+      "url": "https://www.adzuna.in/details/6019872316?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:28Z"
+    },
+    "6020016349": {
+      "title": "Analyst, Intelligent Data Management 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020016349?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:21:29Z"
+    },
+    "6020988787": {
+      "title": "Analyst, BI, Reporting and Data Visualization 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020988787?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:41:45Z"
+    },
+    "6018612098": {
+      "title": "Specialist, Domain Analytics, Claims & Underwriting 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018612098?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:44:24Z"
+    },
+    "6024548453": {
+      "title": "Senior Product Analyst - I/II (Posters)",
+      "company": "Lokal App",
+      "url": "https://www.adzuna.in/details/6024548453?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T19:56:05Z"
+    },
+    "6010940066": {
+      "title": "Online Researcher & Data Analyst",
+      "company": "Bramwell Business Services Ltd",
+      "url": "https://www.adzuna.in/details/6010940066?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T15:17:28Z"
+    },
+    "6017337886": {
+      "title": "Data Analyst",
+      "company": "Lloyds Bank",
+      "url": "https://www.adzuna.in/details/6017337886?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:47:14Z"
+    },
+    "6025055596": {
+      "title": "Power BI Reporting Developer",
+      "company": "Atharv Consultings",
+      "url": "https://www.adzuna.in/details/6025055596?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:06Z"
+    },
+    "6009950131": {
+      "title": "Business Analyst Associate",
+      "company": "Hitachi",
+      "url": "https://www.adzuna.in/details/6009950131?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:15:20Z"
+    },
+    "6021618540": {
+      "title": "Lead Data Management Analyst",
+      "company": "Wells Fargo",
+      "url": "https://www.adzuna.in/details/6021618540?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:10Z"
+    },
+    "6023700689": {
+      "title": "Data Analyst & MIS",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6023700689?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T22:44:01Z"
+    },
+    "6018608399": {
+      "title": "Senior Data Migration Engineer",
+      "company": "Q2 Software",
+      "url": "https://www.adzuna.in/details/6018608399?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:48Z"
+    },
+    "6008760138": {
+      "title": "Senior Data Analyst / Business Analyst (Power BI & Power Platform) for LEADS Activities",
+      "company": "Bosch Group",
+      "url": "https://www.adzuna.in/details/6008760138?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T01:26:43Z"
+    },
+    "6009956339": {
+      "title": "Senior Analyst - Demand Planning",
+      "company": "Levi Strauss",
+      "url": "https://www.adzuna.in/details/6009956339?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:18:32Z"
+    },
+    "6009971091": {
+      "title": "Data Analyst",
+      "company": "Integrate",
+      "url": "https://www.adzuna.in/details/6009971091?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:29:29Z"
+    },
+    "6006925253": {
+      "title": "Sr. Data Analyst 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006925253?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:16:49Z"
+    },
+    "6023280573": {
+      "title": "Analyst Planview Platform Data & Reporting",
+      "company": "Magna International, Inc",
+      "url": "https://www.adzuna.in/details/6023280573?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T12:40:36Z"
+    },
+    "6019247281": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247281?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:56Z"
+    },
+    "6020368086": {
+      "title": "AWS Glue  Snowflake",
+      "company": "Alphacom Systems and Solutions Priavte Limited",
+      "url": "https://www.adzuna.in/details/6020368086?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:23Z"
+    },
+    "6023788974": {
+      "title": "Senior Analyst- Data Operations",
+      "company": "Experian",
+      "url": "https://www.adzuna.in/details/6023788974?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T01:40:29Z"
+    },
+    "6020546039": {
+      "title": "Senior Analyst-Data Science",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6020546039?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:24Z"
+    },
+    "6017999439": {
+      "title": "Analyst-Data Science",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6017999439?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:46Z"
+    },
+    "6020543699": {
+      "title": "Business Intelligence Engineer II, Worldwide Operations Security (WWOS), APAC S&LP",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6020543699?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:02Z"
+    },
+    "6019247273": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247273?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:55Z"
+    },
+    "6022977558": {
+      "title": "Data EngineerData Analyst",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6022977558?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T02:31:22Z"
+    },
+    "6020971439": {
+      "title": "Data Analyst - Sales MIS & CRM",
+      "company": "Twin Health",
+      "url": "https://www.adzuna.in/details/6020971439?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:28:30Z"
+    },
+    "6024139407": {
+      "title": "Lead Data Engineer (DBT)",
+      "company": "Blumetra",
+      "url": "https://www.adzuna.in/details/6024139407?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T09:55:33Z"
+    },
+    "6020543674": {
+      "title": "Business Intelligence Engineer, Risk and Compliance Solutions (RCS)",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6020543674?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:00Z"
+    },
+    "6018611576": {
+      "title": "Logistics Operations & Analytics Senior Analyst - Extended Monitoring",
+      "company": "Johnson & Johnson",
+      "url": "https://www.adzuna.in/details/6018611576?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:43:45Z"
+    },
+    "6018576738": {
+      "title": "Sr. Data Engineer",
+      "company": "Avantor",
+      "url": "https://www.adzuna.in/details/6018576738?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:18:08Z"
+    },
+    "6005268666": {
+      "title": "Analyst, Intelligent Data Management 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6005268666?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T22:29:16Z"
+    },
+    "6012629993": {
+      "title": "Data Optimization Analyst",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6012629993?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:35:01Z"
+    },
+    "6019247278": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247278?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:56Z"
+    },
+    "6018300007": {
+      "title": "Data Engineer -Databricks - Tieto Tech Consulting (m/f/d)",
+      "company": "Tieto",
+      "url": "https://www.adzuna.in/details/6018300007?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:07:15Z"
+    },
+    "6017999390": {
+      "title": "Analyst-Data Science",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6017999390?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:44Z"
+    },
+    "6019247283": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247283?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:56Z"
+    },
+    "6024476797": {
+      "title": "Azure Data Engineer",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6024476797?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:51Z"
+    },
+    "6018605701": {
+      "title": "Senior Analyst - Data Support",
+      "company": "BSR & Co",
+      "url": "https://www.adzuna.in/details/6018605701?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:38:23Z"
+    },
+    "6005268253": {
+      "title": "Sr. Data Analyst 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6005268253?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T22:28:33Z"
+    },
+    "6022977542": {
+      "title": "Data Analyst Fintech",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6022977542?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T02:31:22Z"
+    },
+    "6024139294": {
+      "title": "CRM Business Analyst",
+      "company": "Umanist Staffing LLC",
+      "url": "https://www.adzuna.in/details/6024139294?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T09:55:32Z"
+    },
+    "6009974627": {
+      "title": "Senior Databricks Engineer",
+      "company": "Stefanini Group",
+      "url": "https://www.adzuna.in/details/6009974627?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:32:37Z"
+    },
+    "6018594563": {
+      "title": "Data Analyst - Operations",
+      "company": "the Company",
+      "url": "https://www.adzuna.in/details/6018594563?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:31:34Z"
+    },
+    "6018586405": {
+      "title": "Sales Prog & Incentive Mgmt Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018586405?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:23:47Z"
+    },
+    "6018579454": {
+      "title": "Senior Financial Analyst - SOX and Financial Analytics",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6018579454?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:20:14Z"
+    },
+    "6017337358": {
+      "title": "Senior Technical Lead, Data Architecture & Design",
+      "company": "Stryker",
+      "url": "https://www.adzuna.in/details/6017337358?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:46:33Z"
+    },
+    "6006956075": {
+      "title": "Sr. Analyst, BI, Reporting and Data Visualization 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006956075?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:39:50Z"
+    },
+    "6020033632": {
+      "title": "Analyst, BI, Reporting and Data Visualization 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020033632?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:35:37Z"
+    },
+    "6025233985": {
+      "title": "Sr Analyst (Product Misuse Program Operations)",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6025233985?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:56:31Z"
+    },
+    "6017999517": {
+      "title": "SR. ANALYST DATA GOVERNANCE - MATERIAL MASTER DATA ANALYST",
+      "company": "TE Connectivity",
+      "url": "https://www.adzuna.in/details/6017999517?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:53Z"
+    },
+    "6008605870": {
+      "title": "Senior GRC Analyst (DPDP / Data Privacy)",
+      "company": "Exotel Techcom",
+      "url": "https://www.adzuna.in/details/6008605870?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:27:59Z"
+    },
+    "6020022002": {
+      "title": "Senior Data Engineer (Microsoft Fabric)",
+      "company": "Algoworks",
+      "url": "https://www.adzuna.in/details/6020022002?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:26:59Z"
+    },
+    "6008253134": {
+      "title": "Senior Data Analyst - Tariff Ops",
+      "company": "Arcadia",
+      "url": "https://www.adzuna.in/details/6008253134?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:34Z"
+    },
+    "6020020570": {
+      "title": "Measurement and Report Senior Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020020570?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:24:49Z"
+    },
+    "6019551408": {
+      "title": "Senior People Analytics Analyst - Cigna Healthcare",
+      "company": "The Cigna Group",
+      "url": "https://www.adzuna.in/details/6019551408?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:50:13Z"
+    },
+    "6020546056": {
+      "title": "Analyst Data Governance & Management",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6020546056?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:24Z"
+    },
+    "6020975511": {
+      "title": "Lead Analyst, BI, Reporting and Data Visualization 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020975511?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:32:52Z"
+    },
+    "6018606108": {
+      "title": "Data Migration Engineer",
+      "company": "Q2 Software",
+      "url": "https://www.adzuna.in/details/6018606108?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:38:51Z"
+    },
+    "6010124000": {
+      "title": "Senior Data Analyst",
+      "company": "Smiths Detection",
+      "url": "https://www.adzuna.in/details/6010124000?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T01:27:16Z"
+    },
+    "6020546044": {
+      "title": "Senior Analyst-Data Science",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6020546044?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:24Z"
+    },
+    "6007901947": {
+      "title": "Principal Data Scientist",
+      "company": "Autodesk",
+      "url": "https://www.adzuna.in/details/6007901947?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:08Z"
+    },
+    "6020992464": {
+      "title": "Associate, FP&A",
+      "company": "Revantage",
+      "url": "https://www.adzuna.in/details/6020992464?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:44:59Z"
+    },
+    "6018603746": {
+      "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018603746?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:37:16Z"
+    },
+    "6020747370": {
+      "title": "Product Analyst",
+      "company": "Headout",
+      "url": "https://www.adzuna.in/details/6020747370?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6021983027": {
+      "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6021983027?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:34:52Z"
+    },
+    "6018612278": {
+      "title": "Senior Analyst_Power BI and Alteryx",
+      "company": "Mitsubishi UFJ Financial Group",
+      "url": "https://www.adzuna.in/details/6018612278?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:44:41Z"
+    },
+    "6006005675": {
+      "title": "Business and Data Analyst",
+      "company": "Copeland",
+      "url": "https://www.adzuna.in/details/6006005675?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:46:53Z"
+    },
+    "6011399951": {
+      "title": "Senior Data Analyst_Analytics_Data Insights",
+      "company": "Lowe's Home Centers",
+      "url": "https://www.adzuna.in/details/6011399951?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:13:07Z"
+    },
+    "6009948656": {
+      "title": "Lead Analyst, BI, Reporting and Data Visualization 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6009948656?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:14:39Z"
+    },
+    "6022780501": {
+      "title": "Data virtualization engineer",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "url": "https://www.adzuna.in/details/6022780501?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T18:56:46Z"
+    },
+    "6018607825": {
+      "title": "Lead Data Migration Engineer",
+      "company": "Q2 Software",
+      "url": "https://www.adzuna.in/details/6018607825?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:17Z"
+    },
+    "6019247274": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247274?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:55Z"
+    },
+    "6008248495": {
+      "title": "Manager, Business Intelligence, FTV - Experience",
+      "company": "ADCI - BLR 14 SEZ",
+      "url": "https://www.adzuna.in/details/6008248495?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:15:19Z"
+    },
+    "6019247275": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247275?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:55Z"
+    },
+    "6009956807": {
+      "title": "ETL/Talend Developer - Hyderabad",
+      "company": "Ibexlabs",
+      "url": "https://www.adzuna.in/details/6009956807?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:18:51Z"
+    },
+    "6018755587": {
+      "title": "Databricks Platform Administrator",
+      "company": "Guidehouse",
+      "url": "https://www.adzuna.in/details/6018755587?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T02:03:04Z"
+    },
+    "6020366039": {
+      "title": "Logistics Operations & Analytics Senior Analyst - Extended Monitoring",
+      "company": "Johnson and Johnson",
+      "url": "https://www.adzuna.in/details/6020366039?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:58:37Z"
+    },
+    "6024788162": {
+      "title": "Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8 years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6024788162?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:14Z"
+    },
+    "6020028974": {
+      "title": "Senior Associate - BI Report Developer Enterprise IT",
+      "company": "Davies",
+      "url": "https://www.adzuna.in/details/6020028974?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:05Z"
+    },
+    "6008611073": {
+      "title": "Sr. Data Engineer - Data Engineering 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6008611073?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:33:31Z"
+    },
+    "6006936328": {
+      "title": "Sr. Data Analyst 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006936328?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:22:49Z"
+    },
+    "6011417093": {
+      "title": "Sr. Data Engineer - Data Engineering 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011417093?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:29:36Z"
+    },
+    "6009961008": {
+      "title": "Senior Databricks Engineer",
+      "company": "Stefanini Group",
+      "url": "https://www.adzuna.in/details/6009961008?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:21:18Z"
+    },
+    "6017978521": {
+      "title": "Data Analyst",
+      "company": "Whitefield Careers",
+      "url": "https://www.adzuna.in/details/6017978521?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:37:34Z"
+    },
+    "6023806090": {
+      "title": "Workday Integrations - Sr. Analyst (23-25 LPA)",
+      "company": "Colleve",
+      "url": "https://www.adzuna.in/details/6023806090?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T02:32:43Z"
+    },
+    "6007651743": {
+      "title": "Data Analyst",
+      "company": "Sova Health",
+      "url": "https://www.adzuna.in/details/6007651743?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T09:49:37Z"
+    },
+    "6020366028": {
+      "title": "Logistics Operations & Analytics Lead Analyst - Extended Monitoring",
+      "company": "Johnson and Johnson",
+      "url": "https://www.adzuna.in/details/6020366028?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:58:36Z"
+    },
+    "6011423044": {
+      "title": "Analyst, Intelligent Data Management 5A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011423044?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:35:30Z"
+    },
+    "6021976556": {
+      "title": "Senior Data Engineer",
+      "company": "BP",
+      "url": "https://www.adzuna.in/details/6021976556?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:30:53Z"
+    },
+    "6019867653": {
+      "title": "Business Intelligence Engineer II, Worldwide Operations Security (WWOS), APAC S&LP",
+      "company": "ASSPL - Karnataka",
+      "url": "https://www.adzuna.in/details/6019867653?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:17:07Z"
+    },
+    "6011415238": {
+      "title": "Sr. Data Engineer 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011415238?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:27:37Z"
+    },
+    "6020025958": {
+      "title": "Sr. Analyst, Intelligent Data Management 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020025958?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:31:22Z"
+    },
+    "6020368105": {
+      "title": "AWS/ Python Data Engineer",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6020368105?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:24Z"
+    },
+    "6010764632": {
+      "title": "Senior Data Engineer: Open-Source Data Platforms",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6010764632?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:49:55Z"
+    },
+    "6006940791": {
+      "title": "Sr. Analyst, BI, Reporting and Data Visualization 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006940791?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:25:11Z"
+    },
+    "6017339370": {
+      "title": "Senior Data Engineer Analyst",
+      "company": "PubMatic",
+      "url": "https://www.adzuna.in/details/6017339370?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:50:57Z"
+    },
+    "6004070455": {
+      "title": "Data Analyst / Analytics Developer",
+      "company": "CRUX",
+      "url": "https://www.adzuna.in/details/6004070455?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T01:21:20Z"
+    },
+    "6011401768": {
+      "title": "Analyst, Domain Analytics, S&M 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011401768?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:15:43Z"
+    },
+    "6019247280": {
+      "title": "Mid-level Data Engineer ID97634",
+      "company": "AgileEngine",
+      "url": "https://www.adzuna.in/details/6019247280?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:03:56Z"
+    },
+    "6024473655": {
+      "title": "Lead Data Engineer",
+      "company": "HiLabs",
+      "url": "https://www.adzuna.in/details/6024473655?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6020191922": {
+      "title": "Analyst -FP&A",
+      "company": "Bravient Advisors Private Limited",
+      "url": "https://www.adzuna.in/details/6020191922?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T03:04:56Z"
+    },
+    "6020540886": {
+      "title": "Staff Data Analyst, Retail Operations",
+      "company": "Kroger Capability Center",
+      "url": "https://www.adzuna.in/details/6020540886?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:47:54Z"
+    },
+    "6005305078": {
+      "title": "Senior Data Engineer – Snowflake & DBT",
+      "company": "Evnek Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6005305078?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T23:00:22Z"
+    },
+    "6007871580": {
+      "title": "Technical Analyst - India",
+      "company": "RED Global",
+      "url": "https://www.adzuna.in/details/6007871580?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:34:14Z"
+    },
+    "6006480546": {
+      "title": "Data Analyst",
+      "company": "JobsBuddy",
+      "url": "https://www.adzuna.in/details/6006480546?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T19:02:33Z"
+    },
+    "6018598770": {
+      "title": "Logistics Operations & Analytics Lead Analyst - Extended Monitoring",
+      "company": "Johnson & Johnson",
+      "url": "https://www.adzuna.in/details/6018598770?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:34:47Z"
+    },
+    "6020011522": {
+      "title": "Data Analyst (Advanced Excel and Power BI)",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6020011522?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:15:00Z"
+    },
+    "6011402666": {
+      "title": "Senior AI & Customer Data Analyst",
+      "company": "Global Payment Holding Company",
+      "url": "https://www.adzuna.in/details/6011402666?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:16:48Z"
+    },
+    "6020991320": {
+      "title": "Sr. Analyst, Intelligent Data Management 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020991320?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:43:40Z"
+    },
+    "6024473972": {
+      "title": "Data Engineer (FDE heavy)",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6024473972?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:08Z"
+    },
+    "6017323971": {
+      "title": "Security Master Business Analyst, Senior Associate",
+      "company": "State Street",
+      "url": "https://www.adzuna.in/details/6017323971?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:35:50Z"
+    },
+    "6006953141": {
+      "title": "Risk Analyst",
+      "company": "Turno",
+      "url": "https://www.adzuna.in/details/6006953141?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:36:30Z"
+    },
+    "6021618677": {
+      "title": "Analyst-Data Governance & Management",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6021618677?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:31Z"
+    },
+    "6019872807": {
+      "title": "Power BI Developer - Tieto Tech Consulting (m/f/d)",
+      "company": "Tieto",
+      "url": "https://www.adzuna.in/details/6019872807?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:30Z"
+    },
+    "6006950576": {
+      "title": "Lead Analyst, BI, Reporting and Data Visualization 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006950576?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:34:01Z"
+    },
+    "6011409243": {
+      "title": "Sr. Analyst, BI, Reporting and Data Visualization 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011409243?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:23:16Z"
+    },
+    "6021987892": {
+      "title": "Lead Data Analyst",
+      "company": "Target",
+      "url": "https://www.adzuna.in/details/6021987892?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:38:33Z"
+    },
+    "6014999789": {
+      "title": "Senior Data Operational Analyst",
+      "company": "Alterego AI, Inc.",
+      "url": "https://www.adzuna.in/details/6014999789?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T09:29:19Z"
+    },
+    "6018612249": {
+      "title": "Sr. Specialist - BI, Reporting and Data Visualization 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018612249?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:44:38Z"
+    },
+    "6018596488": {
+      "title": "Python, AWS Services, Pyspark Developer",
+      "company": "CGI",
+      "url": "https://www.adzuna.in/details/6018596488?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:33:13Z"
+    },
+    "6008325087": {
+      "title": "Sr. SEO Analyst",
+      "company": "GO MO Group",
+      "url": "https://www.adzuna.in/details/6008325087?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:53:23Z"
+    },
+    "6008603056": {
+      "title": "Sr. Analyst, Domain Analytics, FCRM 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6008603056?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:25:25Z"
+    },
+    "6019696672": {
+      "title": "Risk Analytics Consultant",
+      "company": "PrimeTalentBridge",
+      "url": "https://www.adzuna.in/details/6019696672?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T15:19:48Z"
+    },
+    "6009333871": {
+      "title": "Manager, Business Intelligence, FTV - Experience",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6009333871?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:37Z"
+    },
+    "6021977150": {
+      "title": "Supply Chain Operations Senior Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6021977150?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:31:16Z"
+    },
+    "6016958782": {
+      "title": "Sr Databricks Engineer",
+      "company": "Unison Group",
+      "url": "https://www.adzuna.in/details/6016958782?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T15:57:44Z"
+    },
+    "6018314286": {
+      "title": "Sr Databricks Engineer",
+      "company": "Unison Group",
+      "url": "https://www.adzuna.in/details/6018314286?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:19Z"
+    },
+    "6006344812": {
+      "title": "Data Engineer-Senior II-12",
+      "company": "FedEx GCS",
+      "url": "https://www.adzuna.in/details/6006344812?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T18:25:01Z"
+    },
+    "6018755535": {
+      "title": "Senior Data Analyst",
+      "company": "Coupang",
+      "url": "https://www.adzuna.in/details/6018755535?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T02:03:04Z"
+    },
+    "6017999524": {
+      "title": "SR. ANALYST DATA GOVERNANCE - MANUFACTURING / FACTORY MASTER DATA ANALYST",
+      "company": "TE Connectivity",
+      "url": "https://www.adzuna.in/details/6017999524?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:53Z"
+    },
+    "6019554923": {
+      "title": "Senior Data Engineering Analyst - Python, Databricks, Azure",
+      "company": "UnitedHealth Group",
+      "url": "https://www.adzuna.in/details/6019554923?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:53:16Z"
+    },
+    "6005010608": {
+      "title": "Sales Analyst - MIS , Excel, SQL",
+      "company": "Apna",
+      "url": "https://www.adzuna.in/details/6005010608?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T18:23:50Z"
+    },
+    "6020747497": {
+      "title": "Senior Data Engineer",
+      "company": "bp",
+      "url": "https://www.adzuna.in/details/6020747497?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6021984979": {
+      "title": "Data Eng, Mgmt & Governance Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6021984979?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:36:06Z"
+    },
+    "6011404694": {
+      "title": "Senior Data & Analytics Analyst (PowerBI)",
+      "company": "Perceptive",
+      "url": "https://www.adzuna.in/details/6011404694?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:18:59Z"
+    },
+    "6006955107": {
+      "title": "Sr. Analyst, Intelligent Data Management 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6006955107?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:38:41Z"
+    },
+    "6018593012": {
+      "title": "Sr. Data Analyst 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018593012?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:29:55Z"
+    },
+    "6021836214": {
+      "title": "BI and ETL Tester",
+      "company": "R Systems",
+      "url": "https://www.adzuna.in/details/6021836214?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T18:27:09Z"
+    },
+    "6009980494": {
+      "title": "Analyst, Domain Analytics, Supply Chain, Procurement 5A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6009980494?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:38:40Z"
+    },
+    "6020984730": {
+      "title": "Technical Advisor - Surveillance & Data Analyst – Polio",
+      "company": "Family Health International",
+      "url": "https://www.adzuna.in/details/6020984730?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:39:21Z"
+    },
+    "6018597342": {
+      "title": "Principal Analyst (AI Silicon Capacity, Market Sizing, Forecasting, Market share analysis",
+      "company": "Gartner",
+      "url": "https://www.adzuna.in/details/6018597342?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:34:02Z"
+    },
+    "6017282882": {
+      "title": "Business Analyst - RCM",
+      "company": "Neolytix",
+      "url": "https://www.adzuna.in/details/6017282882?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:20:02Z"
+    },
+    "6020543946": {
+      "title": "Data Analyst- Power BI Developer",
+      "company": "CAI",
+      "url": "https://www.adzuna.in/details/6020543946?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:17Z"
+    },
+    "6020983980": {
+      "title": "Lead Technical Systems Analyst 4D",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020983980?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:38:41Z"
+    },
+    "6007901946": {
+      "title": "Principal Data Analyst",
+      "company": "Autodesk",
+      "url": "https://www.adzuna.in/details/6007901946?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:08Z"
+    },
+    "6024474097": {
+      "title": "MIS EXECUTIVE L2",
+      "company": "Wipro",
+      "url": "https://www.adzuna.in/details/6024474097?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:09Z"
+    },
+    "6018593307": {
+      "title": "Delivery Operations Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018593307?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:30:19Z"
+    },
+    "6023582043": {
+      "title": "Data Analyst",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6023582043?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:34:14Z"
+    },
+    "6005808221": {
+      "title": "SAP Extended EIM – Data Analyst (Syniti)",
+      "company": "Artech Infosystems Private Limited",
+      "url": "https://www.adzuna.in/details/6005808221?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T09:48:42Z"
+    },
+    "6009336815": {
+      "title": "Data Analyst",
+      "company": "Veralto",
+      "url": "https://www.adzuna.in/details/6009336815?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:50:56Z"
+    },
+    "6023700677": {
+      "title": "Data Engineer (FDE heavy)",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6023700677?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T22:44:01Z"
+    },
+    "6011401063": {
+      "title": "Sr. Data Analyst 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6011401063?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:14:35Z"
+    },
+    "6008609434": {
+      "title": "Lead Data Engineer 2",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6008609434?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:31:39Z"
+    },
+    "6008613128": {
+      "title": "Sr. Data Analyst 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6008613128?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:35:48Z"
+    },
+    "6025233083": {
+      "title": "Procurement COE- Data Analyst",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6025233083?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:54:22Z"
+    },
+    "6018603672": {
+      "title": "Data Analyst 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018603672?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:37:11Z"
+    },
+    "6020032528": {
+      "title": "Business Analyst - RCM",
+      "company": "Neolytix",
+      "url": "https://www.adzuna.in/details/6020032528?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:34:41Z"
+    },
+    "6024175798": {
+      "title": "Data Analyst Intern",
+      "company": "MTAB Technology Center P Ltd",
+      "url": "https://www.adzuna.in/details/6024175798?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T10:37:29Z"
+    },
+    "6012634925": {
+      "title": "Lead Data Engineer 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6012634925?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:39:04Z"
+    },
+    "6024473780": {
+      "title": "ETL Informatica Developer",
+      "company": "CGI",
+      "url": "https://www.adzuna.in/details/6024473780?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6018435378": {
+      "title": "Senior Data Analyst (Hyderabad)",
+      "company": "Sia",
+      "url": "https://www.adzuna.in/details/6018435378?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T19:31:55Z"
+    },
+    "6021977606": {
+      "title": "Analyst, Intelligent Data Management 5A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6021977606?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:31:33Z"
+    },
+    "6024449469": {
+      "title": "DEX Data & Insights Analyst",
+      "company": "Vrinda International",
+      "url": "https://www.adzuna.in/details/6024449469?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T17:07:37Z"
+    },
+    "6009325427": {
+      "title": "Senior Engineer - Data",
+      "company": "Officeworks",
+      "url": "https://www.adzuna.in/details/6009325427?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:45:52Z"
+    },
+    "6019327875": {
+      "title": "Databricks Data Engineer",
+      "company": "Zorba Consulting India",
+      "url": "https://www.adzuna.in/details/6019327875?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:29:15Z"
+    },
+    "6009975706": {
+      "title": "Sr. Analyst, Domain Analytics, FCRM 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6009975706?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:34:17Z"
+    },
+    "6024548653": {
+      "title": "Web Scraping Specialist",
+      "company": "Hypersonix",
+      "url": "https://www.adzuna.in/details/6024548653?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T19:59:24Z"
+    },
+    "6019554819": {
+      "title": "Logistics Operations & Analytics Senior Analyst - Extended Monitoring",
+      "company": "J&J Family of Companies",
+      "url": "https://www.adzuna.in/details/6019554819?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:52:52Z"
+    },
+    "6021976978": {
+      "title": "Sr. Analyst, Intelligent Data Management 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6021976978?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:31:10Z"
+    },
+    "6017999437": {
+      "title": "Financial Systems Analyst I",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6017999437?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:46Z"
+    },
+    "6024476759": {
+      "title": "Procurement Data Analyst",
+      "company": "Columbia Sportswear Company",
+      "url": "https://www.adzuna.in/details/6024476759?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:50Z"
+    },
+    "6020185115": {
+      "title": "Senior GCP Data Engineer",
+      "company": "InfoVision Inc.",
+      "url": "https://www.adzuna.in/details/6020185115?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T02:28:21Z"
+    },
+    "6023578394": {
+      "title": "Senior Data Analyst",
+      "company": "EXL",
+      "url": "https://www.adzuna.in/details/6023578394?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:46Z"
+    },
+    "6018314294": {
+      "title": "Sr Databricks Engineer",
+      "company": "Unison Group",
+      "url": "https://www.adzuna.in/details/6018314294?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:19Z"
+    },
+    "6010616729": {
+      "title": "Senior Analyst, Footwear Materials Cost Execution, India",
+      "company": "Nike Inc.",
+      "url": "https://www.adzuna.in/details/6010616729?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T10:35:03Z"
+    },
+    "6025233992": {
+      "title": "Sr Analyst (Data & Analytics)",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6025233992?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:56:31Z"
+    },
+    "6020544975": {
+      "title": "Sr Data Management Analyst",
+      "company": "Honeywell Technologies",
+      "url": "https://www.adzuna.in/details/6020544975?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:51:15Z"
+    },
+    "6004571274": {
+      "title": "Reporting Analyst Talent Acquisition",
+      "company": "atkinsrealis",
+      "url": "https://www.adzuna.in/details/6004571274?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T09:49:43Z"
+    },
+    "6024471566": {
+      "title": "Business Intelligence Engineer, WWGS GRIT",
+      "company": "ADCI - Karnataka",
+      "url": "https://www.adzuna.in/details/6024471566?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:18:06Z"
+    },
+    "6008615273": {
+      "title": "Associate - F&A - MDM 5A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6008615273?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:38:08Z"
+    },
+    "6020747844": {
+      "title": "Business Analyst - CVM",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6020747844?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6020016079": {
+      "title": "Sr. Analyst, Domain Analytics, Supply Chain, Procurement 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6020016079?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:21:12Z"
+    },
+    "6011401107": {
+      "title": "Data Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011401107?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:14:39Z"
+    },
+    "6021618675": {
+      "title": "Analyst-Data Governance & Management",
+      "company": "American Express",
+      "url": "https://www.adzuna.in/details/6021618675?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:31Z"
+    },
+    "6012046877": {
+      "title": "Principal Financial Analyst",
+      "company": "NTT America, Inc.",
+      "url": "https://www.adzuna.in/details/6012046877?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:51:11Z"
+    },
+    "6020986681": {
+      "title": "Procurement Practice Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020986681?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:40:24Z"
+    },
+    "6020173268": {
+      "title": "Staff Engineer (Data Analyst)",
+      "company": "Nagarro",
+      "url": "https://www.adzuna.in/details/6020173268?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T01:34:50Z"
+    },
+    "6011422182": {
+      "title": "IND-Associate Analyst Supply Chain",
+      "company": "Lowe's Home Centers",
+      "url": "https://www.adzuna.in/details/6011422182?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:34:24Z"
+    },
+    "6016555166": {
+      "title": "Senior Data Engineer: Open-Source Data Platforms",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6016555166?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:04:30Z"
+    },
+    "6009336596": {
+      "title": "Principal Databricks Developer",
+      "company": "Astellas Pharma",
+      "url": "https://www.adzuna.in/details/6009336596?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:50:32Z"
+    },
+    "6009952494": {
+      "title": "Analyst, Domain Analytics, FCRM 5B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6009952494?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:16:28Z"
+    },
+    "6018314167": {
+      "title": "Senior Consultant (Databricks)",
+      "company": "Unison Group",
+      "url": "https://www.adzuna.in/details/6018314167?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:18Z"
+    },
+    "6007700340": {
+      "title": "Snowflake Architect & Developer",
+      "company": "DATAECONOMY",
+      "url": "https://www.adzuna.in/details/6007700340?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:29:26Z"
+    },
+    "6020368110": {
+      "title": "Data/ETL Engineer",
+      "company": "ascendion",
+      "url": "https://www.adzuna.in/details/6020368110?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:24Z"
+    },
+    "6007903175": {
+      "title": "People Analyst, Scaled Analytics",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6007903175?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:48:11Z"
+    },
+    "6024595740": {
+      "title": "Asset & Wealth Management - PWM Data Aggregation - Senior Analyst - Hyderabad",
+      "company": "Goldman Sachs",
+      "url": "https://www.adzuna.in/details/6024595740?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:36:10Z"
+    },
+    "6018314073": {
+      "title": "Python, AWS Services, Pyspark Developer",
+      "company": "CGI",
+      "url": "https://www.adzuna.in/details/6018314073?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:17Z"
+    },
+    "6018578044": {
+      "title": "Delivery Operations Senior Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018578044?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:18:44Z"
+    },
+    "6018579850": {
+      "title": "Data Analyst- Power BI Developer",
+      "company": "CAI",
+      "url": "https://www.adzuna.in/details/6018579850?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:20:49Z"
+    },
+    "6022977584": {
+      "title": "Data Scientist",
+      "company": "Merck Life Science",
+      "url": "https://www.adzuna.in/details/6022977584?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T02:31:22Z"
+    },
+    "6021618724": {
+      "title": "Lead Data Analyst",
+      "company": "Target",
+      "url": "https://www.adzuna.in/details/6021618724?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:39Z"
+    },
+    "6017409870": {
+      "title": "Data Engineer - Quality Assessment Analyst / QA Specialist",
+      "company": "Acesoft Labs India Pvt",
+      "url": "https://www.adzuna.in/details/6017409870?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:55:04Z"
+    },
+    "6004792864": {
+      "title": "Data Analyst",
+      "company": "Smiths Group",
+      "url": "https://www.adzuna.in/details/6004792864?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T13:22:25Z"
+    },
+    "6008253153": {
+      "title": "National-P&P- Data Engineer- Consultant-Re Engage",
+      "company": "Deloitte",
+      "url": "https://www.adzuna.in/details/6008253153?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:34Z"
+    },
+    "6016170733": {
+      "title": "Senior Business Analyst - Finance (R2R, SAP Analytics)",
+      "company": "Digital Links Inc",
+      "url": "https://www.adzuna.in/details/6016170733?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T00:35:27Z"
+    },
+    "6018601061": {
+      "title": "Analyst, Domain Analytics, Actuarial 4A",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018601061?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:35:31Z"
+    },
+    "6008253465": {
+      "title": "Senior Product Insights Analyst - Credit Card",
+      "company": "GoTymeX",
+      "url": "https://www.adzuna.in/details/6008253465?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:35Z"
+    },
+    "6007901949": {
+      "title": "Principal Data Analyst",
+      "company": "Autodesk",
+      "url": "https://www.adzuna.in/details/6007901949?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:08Z"
+    },
+    "6006004704": {
+      "title": "Senior Manager, Advanced Analytics",
+      "company": "Autodesk",
+      "url": "https://www.adzuna.in/details/6006004704?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:46:12Z"
+    },
+    "6009167715": {
+      "title": "BI Modelling Engineer",
+      "company": "Yoti",
+      "url": "https://www.adzuna.in/details/6009167715?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T10:32:08Z"
+    }
+  },
+  "attribution": "Job data: The Adzuna API (https://www.adzuna.com)"
+}
