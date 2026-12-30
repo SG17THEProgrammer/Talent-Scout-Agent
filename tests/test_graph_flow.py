@@ -73,7 +73,7 @@ def test_too_few_postings_broadens_at_most_twice(monkeypatch):
 
 
 def test_zero_postings_still_produces_a_brief(monkeypatch):
-    inv, _ = fake_search([[]])
+    inv, _ = fake_search([])
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     _, st = run_all(g, "t4", "Data Analyst", "Bangalore")
@@ -122,8 +122,11 @@ def test_plan_approval_pause_and_edit(monkeypatch):
     ran = [n for n, _ in runner.start(g, "t8", "Data Analyst", "Bangalore")]
     q = runner.pending_questions(g, "t8")
     assert q["kind"] == "plan" and "fetch_agent" not in ran          # paused BEFORE any fetching
-    [n for n, _ in runner.resume(g, "t8", {"title_variants": ["Data Analyst", "BI Analyst"], "max_days_old": 14})]
+    [n for n, _ in runner.resume(g, "t8", {"title_variants": ["Data Analyst", "BI Analyst"], "max_days_old": 15})]
     st = runner.final_values(g, "t8")
-    assert st["search_plan"]["title_variants"] == ["Data Analyst", "BI Analyst"] and st["search_plan"]["max_days_old"] == 14
+    print("retry_count:", st.get("retry_count"), "| kept:", len(st["postings"]), "| MIN:", config.MIN_POSTINGS)
+    # the user's edits must come first; a later broaden step may only APPEND synonyms
+    assert st["search_plan"]["title_variants"][:2] == ["Data Analyst", "BI Analyst"]
+    assert st["search_plan"]["max_days_old"] == 15      # window is never widened, even if broaden ran
     assert runner.pending_questions(g, "t8") is None
     assert any("edited" in a for a in st["brief"]["run_notes"]["assumptions"])

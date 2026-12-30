@@ -26,7 +26,7 @@ class SearchPlan(BaseModel):
     location_query: str = Field(description="Location string to pass to the jobs API.")
     location_alternates: list[str] = Field(default_factory=list, description="0-3 alternate spellings/older names of the location (e.g. 'Gurugram' -> 'Gurgaon').")
     region_query: str = Field(default="", description="The state/region that contains the location (e.g. 'Karnataka' for Bangalore). Empty if the location is already a state, region or country.")
-    max_days_old: int = Field(default=14, description="Ignored: Python fixes the window.")
+    max_days_old: int = Field(default=15, description="Ignored: Python fixes the window.")
     target_postings: int = Field(default=0, description="Ignored.")
     notes: str = ""
 
@@ -151,7 +151,7 @@ class Headline(BaseModel):
     postings: int
     employers: int
     recent_7d_share: float = 0.0
-    window_days: int = 14
+    window_days: int = 15
     pay_n: int = 0
     pay_disclosure_rate: float = 0.0
     pay_median: Optional[float] = None

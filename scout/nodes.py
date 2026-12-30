@@ -209,7 +209,7 @@ def plan_search(state):
                            {"Planned by": source, "Title variants": variants, "Location sent to API": plan_d["location_query"],
                             "Region (used if the search must be widened)": plan_d["region_query"] or "-",
                             "Country": req["country_name"], "Only postings newer than": f"{plan_d['max_days_old']} days"},
-                           why="Window is fixed at 14 days (you can raise it to 20). Python then fetches EVERY page Adzuna reports for each title.")]}
+                           why="Window is fixed at 15 days (you can raise it to 20). Python then fetches EVERY page Adzuna reports for each title.")]}
 
 
 # =========================================================== 3b. approve the plan (human-in-the-loop pause 2)

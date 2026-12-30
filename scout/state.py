@@ -23,7 +23,7 @@ class ScoutState(TypedDict, total=False):
     request: dict
 
     # ---- 3. planning + fetching
-    search_plan: dict         # titles, location, location_alternates, region_query, max_days_old (14, max 20)
+    search_plan: dict         # titles, location, location_alternates, region_query, max_days_old (15, max 20)
     messages: Annotated[list, add_messages]   # conversation with the fetch agent (tool calling)
     raw_postings: Annotated[list[dict], operator.add]   # everything Adzuna returned (each keeps its untouched "raw" record)
     raw_postings_stored: int  # how many raw records were written to the DB

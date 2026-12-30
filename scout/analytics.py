@@ -135,8 +135,8 @@ def group_employers(names: list[str]) -> dict[str, str]:
 
 
 # ------------------------------------------------------------------ demand
-def demand_stats(postings: list[dict], now: datetime, window_days: int = 14, emap: dict | None = None) -> dict:
-    """Freshness is measured inside the search window (14 days by default): recent = last 7 days;
+def demand_stats(postings: list[dict], now: datetime, window_days: int = 15, emap: dict | None = None) -> dict:
+    """Freshness is measured inside the search window (15 days by default): recent = last 7 days;
     stale = older than 70% of the window."""
     emap = emap or {}
     comp = lambda p: emap.get(p["company"], p["company"])  # noqa: E731

@@ -52,7 +52,7 @@ class FakeStructured:
                                                             seniority="senior" if "Senior" in text else "mid", work_mode="hybrid") for i in ids])
         if s is OutlookAssessment:
             return OutlookAssessment(label="Competitive", reason="Many employers post recently while pay varies widely.",
-                                     drivers=["distinct_employers", "recent_14d_share", "not_a_real_signal"], caveats=["Demand only"])
+                                     drivers=["distinct_employers", "recent_15d_share", "not_a_real_signal"], caveats=["Demand only"])
         if s is NarrativeDraft:
             return NarrativeDraft(summary="Steady demand for this role.", suggested_title="Data Analyst", lead_skills=["sql", "Python", "Made Up Skill"])
         raise AssertionError(f"unexpected schema {s}")

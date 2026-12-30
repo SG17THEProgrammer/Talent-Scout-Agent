@@ -27,7 +27,7 @@ class SearchJobsInput(BaseModel):
     what: str = Field(description="Job title keywords, e.g. 'data analyst'. One title variant per call.")
     where: str = Field(default="", description="City or region, e.g. 'Bangalore'. Empty string = whole country.")
     country: str = Field(default="us", description="Adzuna country code, e.g. 'us', 'in', 'gb'.")
-    max_days_old: int = Field(default=14, description="Only postings newer than this many days.")
+    max_days_old: int = Field(default=15, description="Only postings newer than this many days.")
     page: int = Field(default=1, description="Result page, starting at 1.")
     results_per_page: int = Field(default=50, description="Max 50.")
     sort_by: str = Field(default="date", description="'date' (newest first), 'relevance' or 'salary'.")
@@ -107,7 +107,7 @@ def _quota_add():
 
 
 @tool(args_schema=SearchJobsInput)
-def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 14, page: int = 1,
+def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 15, page: int = 1,
                 results_per_page: int = 50, sort_by: str = "date", title_only: str = "", what_and: str = "") -> dict:
     """Search real job postings on Adzuna. Returns {'postings': [...], 'total_available': int}
     or {'error': str}. total_available is Adzuna's own match count, so the caller can page until it is covered."""
