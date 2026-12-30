@@ -36,10 +36,14 @@ esc = html.escape
 
 st.markdown("""<style>
 /* ---- tighter page: less empty space at the top ---- */
-.block-container{padding-top:2.4rem !important;padding-bottom:2rem !important}
+.block-container{padding-top:2.1rem !important;padding-bottom:2rem !important}
 header[data-testid="stHeader"]{background:transparent}
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:.5rem}
-[data-testid="stSidebarHeader"]{padding-bottom:0;height:2.2rem}
+[data-testid="stSidebarHeader"]{padding-bottom:0;height:0rem}
+[data-testid="stSidebarHeader"] button{
+  margin-top: 40px !important;
+  opacity: .85;
+}
 /* ---- titles ---- */
 .app-title{font-size:1.75rem;font-weight:700;line-height:1.2;margin:0 0 .2rem}
 .run-title{font-size:1.5rem;font-weight:700;line-height:1.25;margin:.5rem 0 .6rem}
@@ -48,22 +52,58 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-to
 .kpi{position:relative;overflow:hidden;flex:1 1 200px;border-radius:14px;padding:14px 16px;color:#fff;
      box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease, box-shadow .15s ease}
 .kpi:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.45)}
-.kpi .i{position:absolute;right:12px;top:8px;font-size:1.7rem;opacity:.9}
+.kpi .i{position:absolute;right:12px;top:8px;font-size:1rem;opacity:.9}
 .kpi .l{font-size:.72rem;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
 .kpi .v{font-size:1.5rem;font-weight:700;margin-top:2px}
 .k1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
 .k2{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
 .k3{background:linear-gradient(135deg,#f59e0b,#f97316)}
 .k4{background:linear-gradient(135deg,#10b981,#14b8a6)}
-/* ---- run history cards ---- */
-.rc-title{font-size:1.05rem;font-weight:600}
-.rc-sub{font-size:.8rem;opacity:.65;margin-top:2px}
-.rc-time{font-size:.95rem;font-weight:600}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;margin:0 4px 4px 0;border:1px solid transparent}
-.b-ok{background:rgba(34,197,94,.15);color:#4ade80;border-color:rgba(34,197,94,.4)}
-.b-warn{background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.4)}
-.b-err{background:rgba(239,68,68,.15);color:#f87171;border-color:rgba(239,68,68,.4)}
-.b-info{background:rgba(59,130,246,.15);color:#60a5fa;border-color:rgba(59,130,246,.4)}
+/* ---- run history header & cards ---- */
+.history-bar{display:flex;align-items:center;gap:10px;margin:0}
+.history-title{font-size:1.4rem;font-weight:700;margin:0;line-height:1.2;letter-spacing:-0.01em}
+.history-pill{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;
+              background:rgba(99,102,241,.16);color:#a5b4fc;border:1px solid rgba(99,102,241,.32)}
+/* Give bordered containers generous, non-clipping internal padding */
+div[data-testid="stVerticalBlockBorderWrapper"]{
+    border-radius:12px !important;
+    border:1px solid rgba(255,255,255,.10) !important;
+    border-left:3px solid rgba(99,102,241,.65) !important;
+    background:rgba(255,255,255,.025) !important;
+    margin-bottom:10px !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] > div{
+    padding:14px 18px !important;
+    overflow:visible !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover{
+    border-color:rgba(129,140,248,.38) !important;
+    border-left-color:#818cf8 !important;
+    background:rgba(255,255,255,.04) !important;
+}
+.rc-main{display:flex;flex-direction:column;gap:5px;padding:2px 0;line-height:1.35;margin-bottom:20px}
+.rc-title{font-size:1.05rem;font-weight:650;line-height:1.3;margin:0}
+.rc-meta{font-size:.82rem;color:rgba(255,255,255,.68);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3}
+.rc-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.rc-time-box{text-align:left;line-height:1.4;padding:2px 0 2px 14px;border-left:1px solid rgba(255,255,255,.10)}
+.rc-time{font-size:.88rem;font-weight:600;color:rgba(255,255,255,.92)}
+.rc-sub{font-size:.76rem;color:rgba(255,255,255,.55)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:600;border:1px solid transparent;line-height:1.25}
+.b-ok{background:rgba(34,197,94,.12);color:#4ade80;border-color:rgba(34,197,94,.28)}
+.b-warn{background:rgba(245,158,11,.12);color:#fbbf24;border-color:rgba(245,158,11,.28)}
+.b-err{background:rgba(244,63,94,.12);color:#fda4af;border-color:rgba(244,63,94,.28)}
+.b-info{background:rgba(59,130,246,.12);color:#93c5fd;border-color:rgba(59,130,246,.28)}
+.b-muted{background:rgba(148,163,184,.12);color:#cbd5e1;border-color:rgba(148,163,184,.24)}
+/* ---- clean indigo Open button inside history cards ---- */
+div[data-testid="stVerticalBlockBorderWrapper"] button[kind="primary"]{
+    background:#4f46e5 !important;
+    border-color:#6366f1 !important;
+    color:#fff !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] button[kind="primary"]:hover{
+    background:#4338ca !important;
+    border-color:#818cf8 !important;
+}
 </style>""", unsafe_allow_html=True)
 
 
@@ -225,33 +265,88 @@ if go:
 
 # ----------------------------------------------------------------------------- home: run history
 if ss.view is None:
-    st.subheader("Run history")
     runs = history.list_runs()
+
+    hdr_l, hdr_r = st.columns([2.2, 1.3], vertical_alignment="center")
+    with hdr_l:
+        count_txt = f"{len(runs)} run{'s' if len(runs) != 1 else ''}"
+        st.markdown(
+            f'<div class="history-bar">'
+            f'  <span class="history-title">Run history</span>'
+            f'  <span class="history-pill">{count_txt}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+    search_q = ""
+    with hdr_r:
+        if runs:
+            search_q = st.text_input(
+                "Filter runs",
+                placeholder="Search role, location, status...",
+                label_visibility="collapsed",
+            ).strip().lower()
+
     if not runs:
         st.info("No runs yet. Enter a role and location in the sidebar and click **Run agent**.")
-    for r in runs:
-        ist, utc = when(r["created"])
-        badges = f'<span class="badge {STATUS_CLS.get(r["status"], "b-info")}">{STATUS_ICON.get(r["status"], "")} {esc(r["status"])}</span>'
-        if r["outlook"]:
-            badges += (f'<span class="badge {OUTLOOK_CLS.get(r["outlook"], "b-info")}">{OUTLOOK_ICON.get(r["outlook"], "")} '
-                       f'{esc(r["outlook"])} · {CONF_ICON.get(r["confidence"], "")} {esc(r["confidence"])}</span>')
-        sub = esc(r["country"] or "country pending") + (f' · {r["postings"]:,} postings read' if r["postings"] is not None else "")
-        with st.container(border=True):
-            c1, c2, c3, c4, c5 = st.columns([4, 3.4, 2.6, 0.9, 0.7], vertical_alignment="center")
-            c1.markdown(f'<div class="rc-title">{esc(r["role"])} · {esc(r["location"])}</div><div class="rc-sub">{sub}</div>',
-                        unsafe_allow_html=True)
-            c2.markdown(badges, unsafe_allow_html=True)
-            c3.markdown(f'<div class="rc-time">{ist}</div><div class="rc-sub">{utc}</div>', unsafe_allow_html=True)
-            if c4.button("Open", key=f"open_{r['id']}"):
-                ss.view = r["id"]
-                st.rerun()
-            with c5.popover("🗑"):
-                st.caption("Delete this run permanently?")
-                if st.button("Yes, delete", key=f"del_{r['id']}"):
-                    history.delete_run(r["id"])
-                    if ss.tid == r["id"]:
-                        ss.tid = None
-                    st.rerun()
+    else:
+        filtered = [
+            r for r in runs
+            if not search_q
+            or search_q in (r.get("role") or "").lower()
+            or search_q in (r.get("location") or "").lower()
+            or search_q in (r.get("country") or "").lower()
+            or search_q in (r.get("status") or "").lower()
+        ]
+        if not filtered:
+            st.caption(f"No runs match **{search_q}**.")
+        for r in filtered:
+            ist, utc = when(r["created"])
+            badges = (
+                f'<span class="badge {STATUS_CLS.get(r["status"], "b-info")}">'
+                f'{STATUS_ICON.get(r["status"], "")} {esc(r["status"])}</span>'
+            )
+            if r["outlook"]:
+                badges += (
+                    f'<span class="badge {OUTLOOK_CLS.get(r["outlook"], "b-info")}">'
+                    f'{OUTLOOK_ICON.get(r["outlook"], "")} {esc(r["outlook"])}</span>'
+                    f'<span class="badge b-muted">'
+                    f'{CONF_ICON.get(r["confidence"], "")} {esc(r["confidence"])} confidence</span>'
+                )
+            postings_meta = (
+                f'<span>·</span><span>{r["postings"]:,} postings read</span>'
+                if r["postings"] is not None else ""
+            )
+            with st.container(border=True):
+                c1, c2, c3 = st.columns([2.1, 1.35, 1.15], vertical_alignment="center", gap="medium")
+                with c1:
+                    st.markdown(
+                        f'<div class="rc-main">'
+                        f'  <div class="rc-title">{esc(r["role"])} <span style="opacity:.45">·</span> {esc(r["location"])}</div>'
+                        f'  <div class="rc-meta"><span>{esc(r["country"] or "country pending")}</span>{postings_meta}</div>'
+                        f'  <div class="rc-badges">{badges}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+                with c2:
+                    st.markdown(
+                        f'<div class="rc-time-box">'
+                        f'  <div class="rc-time">{ist}</div>'
+                        f'  <div class="rc-sub">{utc}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+                with c3:
+                    a_open, a_del = st.columns([1.0, 1.0], gap="small")
+                    if a_open.button("Open", key=f"open_{r['id']}", type="primary", use_container_width=True):
+                        ss.view = r["id"]
+                        st.rerun()
+                    with a_del.popover("Delete", use_container_width=True):
+                        st.caption("Delete this run permanently?")
+                        if st.button("Yes, delete", key=f"del_{r['id']}", type="primary", use_container_width=True):
+                            history.delete_run(r["id"])
+                            if ss.tid == r["id"]:
+                                ss.tid = None
+                            st.rerun()
     st.stop()
 
 # ----------------------------------------------------------------------------- one run
@@ -351,11 +446,18 @@ if h:
     with c1:
         st.subheader("Skills employers ask for")
         if brief.get("skills"):
-            bar([{"skill": s["skill"], "postings": s["postings"]} for s in brief["skills"]], "skill", "postings")
+            bar(
+                [{"skill": s, "postings": p} for s, p in {
+                    (s["skill"].lower().capitalize(), s["postings"])
+                    for s in brief["skills"]
+                }],
+                "skill",
+                "postings"
+            )
         else:
             st.caption("No skills named in the available text.")
     with c2:
-        st.subheader("Experience asked")
+        st.subheader("Experience required")
         if any(e["postings"] for e in brief.get("experience", [])):
             bar([{"band": e["band"], "postings": e["postings"]} for e in brief["experience"]], "band", "postings",
                 ordered=True, horizontal=False)
