@@ -35,7 +35,7 @@ def main():
         if paused.get("kind") == "plan":
             p = paused["plan"]
             print("\nProposed search plan:")
-            print(f"  titles: {p['title_variants']}\n  location: {p['location_query']!r}\n  days: {p['max_days_old']}  target: {p['target_postings']}")
+            print(f"  titles: {p['title_variants']}\n  location: {p['location_query']!r}\n  days: {p['max_days_old']} ")
             raw = input("Press Enter to approve, or type new title variants separated by commas > ").strip()
             stream = runner.resume(graph, tid, {"title_variants": [t.strip() for t in raw.split(",")]} if raw else {})
             continue

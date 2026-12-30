@@ -4,8 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from langchain_core.messages import AIMessage
 
-from scout.schemas import (BatchExtraction, NarrativeDraft, OutlookAssessment, PostingExtraction,
-                           RequestAssessment, SearchPlan)
+from scout.schemas import (BatchExtraction, BroadenPlan, EmployerMerge, NarrativeDraft, OutlookAssessment, PostingExtraction, RequestAssessment, SearchPlan, TitleRelevance, TitleVerdict)
 
 SKILLS = ["SQL", "Python", "Power BI", "Excel", "Tableau", "Postgres", "PostgreSQL"]
 
@@ -37,11 +36,19 @@ class FakeStructured:
                 return RequestAssessment(is_clear=True, role="Software Engineer", location="Austin", country_code="us")
             return RequestAssessment(is_clear=True, role="Data Analyst", location="Bangalore", country_code="in", assumptions=["Assumed on-site or hybrid"])
         if s is SearchPlan:
-            return SearchPlan(title_variants=["Data Analyst", "Business Analyst"], location_query="Bangalore", max_days_old=30, target_postings=80)
+            return SearchPlan(title_variants=["Data Analyst", "Business Analyst"], location_query="Bangalore", region_query="Karnataka")
+        if s is TitleRelevance:
+            import re
+            items = re.findall(r'"i": (\d+), "title": "([^"]+)"', text)
+            return TitleRelevance(items=[TitleVerdict(i=int(i), verdict="unrelated" if "Janitor" in t else "same") for i, t in items])
+        if s is EmployerMerge:
+            return EmployerMerge(groups=[])
+        if s is BroadenPlan:
+            return BroadenPlan(extra_titles=["Data Analytics Specialist"])
         if s is BatchExtraction:
-            import json, re
+            import re
             ids = re.findall(r'"id": "([^"]+)"', text)
-            return BatchExtraction(items=[PostingExtraction(id=i, relevant=True, skills=random.Random(i).sample(SKILLS, 3),
+            return BatchExtraction(items=[PostingExtraction(id=i, skills=random.Random(i).sample(SKILLS, 3), years_min=3, years_max=5,
                                                             seniority="senior" if "Senior" in text else "mid", work_mode="hybrid") for i in ids])
         if s is OutlookAssessment:
             return OutlookAssessment(label="Competitive", reason="Many employers post recently while pay varies widely.",
@@ -60,7 +67,7 @@ class FakeToolModel:
         if any(type(m).__name__ == "ToolMessage" for m in messages[-4:]):
             return AIMessage(content="done")
         return AIMessage(content="", tool_calls=[{"name": "search_jobs", "id": f"c{i}", "type": "tool_call",
-                                                  "args": {"what": v, "where": "Bangalore", "country": "us", "max_days_old": 30}}
+                                                  "args": {"what": v, "where": "Bangalore", "country": "us", "max_days_old": 15}}
                                                  for i, v in enumerate(self.variants)])
 
 

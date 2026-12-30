@@ -24,22 +24,41 @@ class RequestAssessment(BaseModel):
 class SearchPlan(BaseModel):
     title_variants: list[str] = Field(description="2-4 job-title variants to search, most important first.")
     location_query: str = Field(description="Location string to pass to the jobs API.")
-    location_alternates: list[str] = Field(default_factory=list, description="0-3 alternate spellings/older names of the location that job sites may use (e.g. 'Gurugram' -> 'Gurgaon').")
-    max_days_old: int = Field(description="Only postings newer than this many days (e.g. 30).")
-    target_postings: int = Field(description="Desired number of relevant postings (e.g. 60-120).")
+    location_alternates: list[str] = Field(default_factory=list, description="0-3 alternate spellings/older names of the location (e.g. 'Gurugram' -> 'Gurgaon').")
+    region_query: str = Field(default="", description="The state/region that contains the location (e.g. 'Karnataka' for Bangalore). Empty if the location is already a state, region or country.")
+    max_days_old: int = Field(default=14, description="Ignored: Python fixes the window.")
+    target_postings: int = Field(default=0, description="Ignored.")
     notes: str = ""
 
 
 class PostingExtraction(BaseModel):
     id: str
-    relevant: bool = Field(description="Is this really the requested role (not a different job)?")
-    skills: list[str] = Field(description="Concrete skills/tools/technologies named in the text. Max 12.")
+    skills: list[str] = Field(default_factory=list, description="Concrete skills/tools/technologies named in the text. Max 12.")
+    years_min: Optional[int] = Field(default=None, description="Minimum years of experience the text asks for; null if not stated.")
+    years_max: Optional[int] = Field(default=None, description="Maximum years of experience stated; null if not stated.")
     seniority: Literal["intern", "junior", "mid", "senior", "lead", "unspecified"] = "unspecified"
     work_mode: Literal["remote", "hybrid", "onsite", "unspecified"] = "unspecified"
 
 
 class BatchExtraction(BaseModel):
     items: list[PostingExtraction]
+
+class TitleVerdict(BaseModel):
+    i: int = Field(description="The number of the title, copied from the input.")
+    verdict: Literal["same", "adjacent", "unrelated"]
+
+
+class TitleRelevance(BaseModel):
+    items: list[TitleVerdict]
+
+
+class EmployerMerge(BaseModel):
+    groups: list[list[int]] = Field(default_factory=list,
+                                    description="Groups of numbers whose names are clearly the SAME employer. Omit names that stand alone.")
+
+
+class BroadenPlan(BaseModel):
+    extra_titles: list[str] = Field(default_factory=list, description="2-4 more spellings, word orders or abbreviations of the SAME job title.")
 
 
 class OutlookAssessment(BaseModel):
@@ -80,6 +99,7 @@ class Recommendations(BaseModel):
     suggested_title: str
     salary_band: Optional[SalaryBand] = None
     salary_note: str = ""
+    experience_ask: str = ""
     top_skills: list[str]
 
 
@@ -116,6 +136,8 @@ class RunNotes(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
     models_used: list[str] = Field(default_factory=list)
+    partial: bool = False
+    coverage: float = 0.0
 
 
 class SourcePosting(BaseModel):
@@ -125,11 +147,52 @@ class SourcePosting(BaseModel):
     created: str = ""
 
 
+class Headline(BaseModel):
+    postings: int
+    employers: int
+    recent_7d_share: float = 0.0
+    window_days: int = 14
+    pay_n: int = 0
+    pay_disclosure_rate: float = 0.0
+    pay_median: Optional[float] = None
+    pay_p25: Optional[float] = None
+    pay_p75: Optional[float] = None
+    pay_min: Optional[float] = None
+    pay_max: Optional[float] = None
+    currency: str = ""
+    market_total: int = 0
+    fetched: int = 0
+    fetch_coverage: float = 0.0
+
+
+class SkillStat(BaseModel):
+    skill: str
+    postings: int
+    share: float
+
+
+class ExperienceBand(BaseModel):
+    band: str
+    postings: int
+    share: float
+
+
+class DroppedTitle(BaseModel):
+    title: str
+    count: int
+    verdict: str
+
+
 class MarketBrief(BaseModel):
     role: str
     location: str
     country: str
     summary: str
+    headline: Optional[Headline] = None
+    skills: list[SkillStat] = Field(default_factory=list)
+    experience: list[ExperienceBand] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
+    dropped_titles: list[DroppedTitle] = Field(default_factory=list)
     insights: list[Insight]
     recommendations: Recommendations
     hiring_outlook: HiringOutlook

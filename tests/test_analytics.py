@@ -19,9 +19,15 @@ def test_salary_normalisation_and_predicted_excluded():
     assert s["disclosed_n"] == 3 and s["predicted_n"] == 1 and s["inferred_period_n"] == 2
 
 
-def test_confidence_thresholds():
-    assert A.conf_estimate(30) == "High" and A.conf_estimate(10) == "Medium" and A.conf_estimate(9) == "Low"
-    assert A.conf_share(20, 50) == "High" and A.conf_share(4, 50) == "Low" and A.conf_share(10, 20) == "Medium"
+def test_confidence_margin_of_error():
+    assert A.conf_estimate(120) == "High" and A.conf_estimate(35) == "Medium" and A.conf_estimate(10) == "Low"
+    assert A.conf_estimate(120, coverage=0.3) == "Medium"
+    assert A.conf_share(30, 100) == "High" and A.conf_share(2, 100) == "Low"
+    assert A.conf_census(0.95) == "High" and A.conf_census(0.2) == "Low"
+
+def test_employer_names_merge():
+    m = A.group_employers(["JPMorgan Chase", "JPMorganChase", "J.P. Morgan Chase", "Elastic"])
+    assert m["JPMorgan Chase"] == m["JPMorganChase"] and m["Elastic"] == "Elastic"
 
 
 def test_demand_stats():

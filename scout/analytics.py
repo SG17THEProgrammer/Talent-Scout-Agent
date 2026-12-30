@@ -1,13 +1,14 @@
 """Pure-Python analytics. NO LLM here: every number in the brief is computed in this file
 from real postings, so each one can be traced back to posting IDs.
 """
+import difflib
+import math
 import re
 import statistics
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 # ------------------------------------------------------------------ skills
-# Spelling variants merged to one canonical name (lowercase key -> display name).
 SKILL_ALIASES = {
     "postgres": "PostgreSQL", "postgresql": "PostgreSQL", "postgre sql": "PostgreSQL",
     "mysql": "MySQL", "ms sql": "SQL Server", "sql server": "SQL Server", "mssql": "SQL Server",
@@ -24,8 +25,6 @@ SKILL_ALIASES = {
     "google data studio": "Looker Studio", "gen ai": "Generative AI", "genai": "Generative AI", "generative ai": "Generative AI",
 }
 
-
-# Umbrella phrases that describe the job, not a skill an employer screens for.
 GENERIC_SKILLS = {"data analysis", "analysis", "analytics", "data analytics", "reporting", "data science", "data",
                   "business intelligence", "bi", "problem solving", "communication", "analytical skills", "data management"}
 
@@ -36,7 +35,7 @@ def canon_skill(raw: str) -> str:
         return ""
     if s in SKILL_ALIASES:
         return SKILL_ALIASES[s]
-    return raw.strip().strip(".,;:()[]")[:40]  # keep original casing for unknown skills
+    return raw.strip().strip(".,;:()[]")[:40]
 
 
 # ------------------------------------------------------------------ helpers
@@ -60,40 +59,97 @@ def _share(a, b):
     return round(a / b, 3) if b else 0.0
 
 
-# ------------------------------------------------------------------ confidence
-def conf_estimate(k: int) -> str:
-    """Confidence for an ESTIMATE (median, mix) resting on k postings.
-    High >= 30, Medium 10-29, Low < 10."""
-    return "High" if k >= 30 else "Medium" if k >= 10 else "Low"
+# ------------------------------------------------------------------ confidence (margin-of-error based)
+# Cutoffs (stated in the README): 95% margin of error <= 10 points -> High, <= 20 -> Medium, else Low.
+# For a 50/50 share that is about 97+ postings for High and 25+ for Medium.
+# Coverage below 50% (we saw less than half of what exists / was readable) lowers the level by one.
+def _margin(n: int, p: float = 0.5) -> float:
+    return 1.96 * math.sqrt(p * (1 - p) / n) if n > 0 else 1.0
 
 
-def conf_share(count: int, base: int) -> str:
-    """Confidence for 'X appears in count of base postings'.
-    High: base >= 40 and count >= 15; Low: base < 15 or count < 5; else Medium."""
-    if base < 15 or count < 5:
-        return "Low"
-    return "High" if base >= 40 and count >= 15 else "Medium"
+def _level(margin: float) -> str:
+    return "High" if margin <= 0.10 else "Medium" if margin <= 0.20 else "Low"
 
 
 def downgrade(level: str) -> str:
     return {"High": "Medium", "Medium": "Low", "Low": "Low"}[level]
 
 
+def conf_estimate(k: int, coverage: float = 1.0) -> str:
+    """Confidence for an estimate (median, mix) resting on k postings."""
+    lvl = _level(_margin(k))
+    return downgrade(lvl) if coverage < 0.5 else lvl
+
+
+def conf_share(count: int, base: int, coverage: float = 1.0) -> str:
+    """Confidence for 'count of base postings do X'."""
+    if base < 10 or count < 3:
+        return "Low"
+    lvl = _level(_margin(base, min(max(count / base, 0.05), 0.95)))
+    return downgrade(lvl) if coverage < 0.5 else lvl
+
+
+def conf_census(coverage: float) -> str:
+    """Confidence for a COUNT (volume): it is only as good as the share of Adzuna's matches we fetched."""
+    return "High" if coverage >= 0.9 else "Medium" if coverage >= 0.5 else "Low"
+
+
+# ------------------------------------------------------------------ employers (no hardcoded alias lists)
+def _compact(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower()) or name.lower()
+
+
+def group_employers(names: list[str]) -> dict[str, str]:
+    """raw name -> canonical name. Layer 1: normalise (case, punctuation, spacing). Layer 2: fuzzy match
+    (difflib ratio >= 0.9 on the compact form). The caller adds a layer 3: an LLM merge check on the top names."""
+    freq = Counter(names)
+    by_key = defaultdict(list)
+    for n in freq:
+        by_key[_compact(n)].append(n)
+    keys = list(by_key)
+    parent = {k: k for k in keys}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    buckets = defaultdict(list)
+    for k in keys:
+        buckets[k[:3]].append(k)
+    for ks in buckets.values():
+        for i, a in enumerate(ks):
+            for b in ks[i + 1:]:
+                if abs(len(a) - len(b)) <= 3 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.9:
+                    parent[find(a)] = find(b)
+    groups = defaultdict(list)
+    for k in keys:
+        groups[find(k)].extend(by_key[k])
+    emap = {}
+    for members in groups.values():
+        canon = max(members, key=lambda n: freq[n])
+        for m in members:
+            emap[m] = canon
+    return emap
+
+
 # ------------------------------------------------------------------ demand
-def demand_stats(postings: list[dict], now: datetime, window_days: int = 30) -> dict:
-    """Staleness is relative to the search window: a posting older than 70% of the window is 'stale'.
-    (A fixed 30-day rule can never fire when the search itself only returns the last 30 days.)"""
+def demand_stats(postings: list[dict], now: datetime, window_days: int = 14, emap: dict | None = None) -> dict:
+    """Freshness is measured inside the search window (14 days by default): recent = last 7 days;
+    stale = older than 70% of the window."""
+    emap = emap or {}
+    comp = lambda p: emap.get(p["company"], p["company"])  # noqa: E731
     n = len(postings)
-    stale_after = round(0.7 * window_days)
+    stale_after = max(1, round(0.7 * window_days))
     ages = [a for a in (_age_days(p, now) for p in postings) if a is not None]
-    companies = Counter(p["company"] for p in postings if p["company"] != "Unknown")
-    tc = Counter((p["title"].lower(), p["company"].lower()) for p in postings)
-    reposted = sum(1 for p in postings if tc[(p["title"].lower(), p["company"].lower())] >= 2)
+    companies = Counter(comp(p) for p in postings if p["company"] != "Unknown")
+    tc = Counter((p["title"].lower(), comp(p).lower()) for p in postings)
+    reposted = sum(1 for p in postings if tc[(p["title"].lower(), comp(p).lower())] >= 2)
     top5 = companies.most_common(5)
     return {
-        "n": n,
-        "dated_n": len(ages),
-        "recent_14d_share": _share(sum(a <= 14 for a in ages), len(ages)),
+        "n": n, "window_days": window_days, "dated_n": len(ages),
+        "recent_7d_share": _share(sum(a <= 7 for a in ages), len(ages)),
         "stale_after_days": stale_after,
         "stale_share": _share(sum(a > stale_after for a in ages), len(ages)),
         "median_age_days": round(statistics.median(ages), 1) if ages else None,
@@ -101,19 +157,18 @@ def demand_stats(postings: list[dict], now: datetime, window_days: int = 30) -> 
         "top_employers": [{"employer": c, "postings": k} for c, k in top5],
         "top5_share": _share(sum(k for _, k in top5), n),
         "repost_share": _share(reposted, n),
-        "top_employer_ids": {c: [p["id"] for p in postings if p["company"] == c] for c, _ in top5},
+        "top_employer_ids": {c: [p["id"] for p in postings if comp(p) == c] for c, _ in top5},
     }
 
 
 # ------------------------------------------------------------------ salary
 ANNUAL_FLOOR = {"INR": 100_000, "USD": 12_000, "GBP": 10_000, "EUR": 10_000, "AUD": 15_000, "CAD": 15_000,
                 "SGD": 10_000, "BRL": 12_000, "MXN": 40_000, "ZAR": 50_000, "NZD": 15_000, "PLN": 20_000, "CHF": 15_000}
-HOURLY_CEIL = {"INR": 3_000}  # default for other currencies is 300
+HOURLY_CEIL = {"INR": 3_000}
 HOURS_PER_YEAR = 2080
 
 
 def to_annual(value: float, currency: str):
-    """Heuristic period normalisation -> (annual_value, was_inferred)."""
     hourly_ceil = HOURLY_CEIL.get(currency, 300)
     floor = ANNUAL_FLOOR.get(currency, 10_000)
     if value < hourly_ceil:
@@ -140,14 +195,14 @@ def salary_stats(postings: list[dict], currency: str) -> dict:
         if not nums:
             continue
         if p.get("salary_predicted"):
-            predicted += 1  # Adzuna's estimate, not an employer-stated figure -> excluded
+            predicted += 1
             continue
         v, inf = to_annual(sum(nums) / len(nums), currency)
         inferred += inf
         vals.append(v)
         ids.append(p["id"])
     dropped = 0
-    if len(vals) >= 8:  # IQR fences remove obvious data errors
+    if len(vals) >= 8:
         q1, _, q3 = _quartiles(vals)
         lo_f, hi_f = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
         keep = [(v, i) for v, i in zip(vals, ids) if lo_f <= v <= hi_f]
@@ -164,26 +219,75 @@ def salary_stats(postings: list[dict], currency: str) -> dict:
     return out
 
 
-# ------------------------------------------------------------------ skills
+# ------------------------------------------------------------------ skills (LLM vocabulary + Python keyword counting)
+def _skill_pattern(skill: str):
+    terms = {skill.lower()} | {k for k, v in SKILL_ALIASES.items() if v == skill}
+    terms = sorted((t for t in terms if len(t) >= 3), key=len, reverse=True)   # short aliases ('js', 'ts') are too risky
+    if not terms:
+        return None
+    return re.compile(r"(?<![a-z0-9+#])(?:" + "|".join(re.escape(t) for t in terms) + r")(?![a-z0-9+#])")
+
+
 def skill_stats(postings: list[dict], extractions: dict[str, dict], top_k: int = 15) -> dict:
-    counts, ids = Counter(), defaultdict(list)
-    base, per_posting = 0, []  # base = analysed postings; per_posting = skill counts of those naming >= 1 skill
+    """1) the LLM names skills per posting; 2) skills named by >= 2 postings form the vocabulary;
+    3) Python scans every analysed posting's text for each vocabulary skill (adds what the LLM missed).
+    Each skill counts once per posting."""
+    found_by = {}
     for p in postings:
         ex = extractions.get(p["id"])
-        if not ex:
+        if ex is None:
             continue
-        base += 1
-        found = {canon_skill(s) for s in ex.get("skills", [])}
-        found.discard("")
+        s = {canon_skill(x) for x in ex.get("skills", [])}
+        s.discard("")
+        found_by[p["id"]] = s
+    vocab_counts = Counter(s for f in found_by.values() for s in f)
+    vocab = [s for s, c in vocab_counts.most_common(60) if c >= 2 and len(s) >= 3]
+    patterns = {s: pat for s in vocab if (pat := _skill_pattern(s))}
+    added = 0
+    for p in postings:
+        if p["id"] not in found_by:
+            continue
+        text = f"{p['title']} {p.get('description', '')}".lower()
+        for s, pat in patterns.items():
+            if s not in found_by[p["id"]] and pat.search(text):
+                found_by[p["id"]].add(s)
+                added += 1
+    counts, ids, per_posting = Counter(), defaultdict(list), []
+    for pid, found in found_by.items():
         if found:
             per_posting.append(len(found))
-        for s in found:  # a set -> each skill counted ONCE per posting
+        for s in found:
             counts[s] += 1
-            ids[s].append(p["id"])
-    with_skills = len(per_posting)  # snippets are truncated, so many postings name no skill at all
+            ids[s].append(pid)
+    with_skills = len(per_posting)
     top = [{"skill": s, "postings": c, "share": _share(c, with_skills), "evidence_ids": ids[s]} for s, c in counts.most_common(top_k)]
-    return {"base_n": base, "with_skills_n": with_skills, "top": top, "avg_skills_per_posting": round(statistics.mean(per_posting), 2) if per_posting else 0,
+    return {"base_n": len(found_by), "with_skills_n": with_skills, "top": top, "keyword_added": added,
+            "avg_skills_per_posting": round(statistics.mean(per_posting), 2) if per_posting else 0,
             "heavy_stack_share": _share(sum(x >= 6 for x in per_posting), len(per_posting))}
+
+
+# ------------------------------------------------------------------ experience
+BANDS = ("0-2 years", "3-5 years", "6+ years")
+
+
+def experience_stats(postings: list[dict], extractions: dict[str, dict]) -> dict:
+    c, ids, base = Counter(), defaultdict(list), 0
+    for p in postings:
+        ex = extractions.get(p["id"])
+        if ex is None:
+            continue
+        base += 1
+        y = ex.get("years_min")
+        y = ex.get("years_max") if y is None else y
+        if y is None or y < 0 or y > 40:
+            continue
+        band = BANDS[0] if y <= 2 else BANDS[1] if y <= 5 else BANDS[2]
+        c[band] += 1
+        ids[band].append(p["id"])
+    known = sum(c.values())
+    return {"base_n": base, "known_n": known, "not_stated_n": base - known, "stated_share": _share(known, base),
+            "bands": [{"band": b, "postings": c[b], "share": _share(c[b], known), "evidence_ids": ids[b]} for b in BANDS],
+            "six_plus_share": _share(c[BANDS[2]], known)}
 
 
 # ------------------------------------------------------------------ mix (seniority / work mode / contract)
@@ -212,21 +316,34 @@ def mix_stats(postings: list[dict], extractions: dict[str, dict]) -> dict:
     }
 
 
+# ------------------------------------------------------------------ coverage + data usability
+def coverage_stats(totals: list[dict], postings: list[dict], n_read: int) -> dict:
+    """fetch_coverage = fetched / what Adzuna says matches (summed over every title searched, overlaps cancel).
+    read_share = postings the LLM could read / postings kept. text_share = postings with usable text.
+    overall = fetch_coverage x read_share."""
+    tot = sum(t.get("total", 0) for t in totals)
+    got = sum(t.get("fetched", 0) for t in totals)
+    n = len(postings)
+    fetch_cov = min(got / tot, 1.0) if tot else (1.0 if n else 0.0)
+    read = n_read / n if n else 0.0
+    text = sum(1 for p in postings if len(p.get("description", "")) >= 40) / n if n else 0.0
+    return {"market_total": max((t.get("total", 0) for t in totals), default=0), "adzuna_total_all_titles": tot, "fetched": got,
+            "fetch_coverage": round(fetch_cov, 3), "read_share": round(read, 3), "text_share": round(text, 3),
+            "overall": round(fetch_cov * read, 3)}
+
+
 # ------------------------------------------------------------------ signal panel + baseline outlook
-MIN_BASE = 10  # a share computed on fewer postings than this is reported as None (insufficient data)
+MIN_BASE = 10
 
 
 def _ok(value, base, minimum=MIN_BASE):
     return value if base >= minimum else None
 
 
-def build_signals(demand: dict, salary: dict, skills: dict, mix: dict) -> dict:
-    """Flat panel of numeric signals the outlook is judged on. Keys here are the ONLY keys
-    the LLM may cite as 'drivers'. Shares resting on a tiny base are None, and the *_known_n keys
-    expose each base so nothing is judged on thin evidence."""
+def build_signals(demand: dict, salary: dict, skills: dict, mix: dict, exp: dict, cov: dict) -> dict:
     return {
         "posting_count": demand["n"],
-        "recent_14d_share": demand["recent_14d_share"],
+        "recent_7d_share": demand["recent_7d_share"],
         "stale_share": demand["stale_share"],
         "distinct_employers": demand["distinct_employers"],
         "top5_employer_share": demand["top5_share"],
@@ -239,6 +356,8 @@ def build_signals(demand: dict, salary: dict, skills: dict, mix: dict) -> dict:
         "skills_known_n": skills["with_skills_n"],
         "avg_skills_per_posting": _ok(skills["avg_skills_per_posting"], skills["with_skills_n"]),
         "heavy_stack_share": _ok(skills["heavy_stack_share"], skills["with_skills_n"]),
+        "exp_known_n": exp["known_n"],
+        "exp_6plus_share": _ok(exp["six_plus_share"], exp["known_n"]),
         "seniority_known_n": mix["seniority_n"],
         "senior_share": _ok(mix["senior_share"], mix["seniority_n"]),
         "work_mode_known_n": mix["work_mode_n"],
@@ -247,40 +366,40 @@ def build_signals(demand: dict, salary: dict, skills: dict, mix: dict) -> dict:
         "onsite_share": _ok(mix["onsite_share"], mix["work_mode_n"]),
         "contract_known_n": mix["contract_n"],
         "permanent_share": _ok(mix["permanent_share"], mix["contract_n"]),
+        "fetch_coverage": cov["fetch_coverage"],
+        "text_share": cov["text_share"],
     }
 
 
 def baseline_outlook(sig: dict) -> tuple[str, dict]:
-    """Transparent rule-based cross-check for the LLM's judgement.
-    competition = many employers chasing the same profile; scarcity = signs roles are hard to close."""
-    comp = sum([sig["posting_count"] >= 100, sig["distinct_employers"] >= 40, sig["recent_14d_share"] >= 0.6])
-    z = lambda k: sig[k] or 0  # None (insufficient data) counts as "no signal"
+    """Transparent rule-based check. It only FLAGS contradictions with the LLM; it never decides the label."""
+    comp = sum([sig["posting_count"] >= 100, sig["distinct_employers"] >= 40, sig["recent_7d_share"] >= 0.5])
+    z = lambda k: sig[k] or 0  # noqa: E731
     scar = sum([z("stale_share") >= 0.4, z("repost_share") >= 0.3, z("heavy_stack_share") >= 0.3,
-                z("senior_share") >= 0.4, z("pay_spread_ratio") >= 0.6])
+                z("senior_share") >= 0.4 or z("exp_6plus_share") >= 0.4, z("pay_spread_ratio") >= 0.6])
     label = "Hard to fill" if scar >= 3 else "Competitive" if (comp >= 2 or scar >= 2) else "Favourable"
     return label, {"competition_points": comp, "scarcity_points": scar}
 
 
-def outlook_confidence(sig: dict, agrees_with_baseline: bool, coverage: float, widened: bool) -> tuple[str, list[str]]:
-    """Confidence in the DEMAND-side evidence behind the label (candidate supply is not measured).
-    Returns (level, reasons why it is not higher).
-    Low: fewer than 30 postings, or the LLM disagrees with the rule-based check.
-    High: also >= 100 postings, >= 60% of matches analysed, >= 30 employers, location not widened."""
+def outlook_confidence(sig: dict, agrees_with_baseline: bool, cov: dict, widened: bool) -> tuple[str, list[str]]:
+    """Confidence in the DEMAND-side evidence (candidate supply is never measured).
+    Start from the margin of error for n postings, then lower one level for each weakness."""
     n = sig["posting_count"]
-    low = []
-    if n < 30:
-        low.append(f"only {n} postings (need 30)")
-    if not agrees_with_baseline:
-        low.append("LLM and rule-based check disagree")
-    if low:
-        return "Low", low
-    gaps = []
-    if n < 100:
-        gaps.append(f"{n} postings (High needs 100)")
-    if coverage < 0.6:
-        gaps.append(f"about {coverage:.0%} of matching postings analysed (High needs 60%)")
-    if sig["distinct_employers"] < 30:
-        gaps.append(f"{sig['distinct_employers']} employers (High needs 30)")
+    lvl, reasons = (_level(_margin(n)) if n else "Low"), []
+    if n < 25:
+        reasons.append(f"only {n} postings (margin of error above 20 points)")
+    elif lvl != "High":
+        reasons.append(f"{n} postings (margin of error about {_margin(n):.0%}; High needs about 100)")
+    if cov["overall"] < 0.5:
+        lvl = downgrade(lvl)
+        reasons.append(f"only about {cov['overall']:.0%} of matching postings were fetched and read")
+    if cov["text_share"] < 0.5:
+        lvl = downgrade(lvl)
+        reasons.append("most postings have little usable text")
     if widened:
-        gaps.append("search was widened to the whole country")
-    return ("Medium" if gaps else "High"), gaps
+        lvl = downgrade(lvl)
+        reasons.append("the search was widened to the whole country")
+    if not agrees_with_baseline:
+        lvl = downgrade(lvl)
+        reasons.append("the LLM label and the rule-based check disagree")
+    return lvl, reasons

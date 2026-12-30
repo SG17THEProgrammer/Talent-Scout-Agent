@@ -18,14 +18,12 @@ def fast(monkeypatch):
     llm.set_test_providers(None)
 
 
-def fake_search(pages):
-    """pages: list of posting lists returned on successive tool calls."""
+def fake_search(posts):
     calls = {"n": 0}
-
     def _invoke(args):
-        i = min(calls["n"], len(pages) - 1)
         calls["n"] += 1
-        return {"postings": pages[i], "total_available": len(pages[i]), "from_cache": False}
+        p = args.get("page", 1)
+        return {"postings": posts[(p - 1) * 50: p * 50], "total_available": len(posts), "from_cache": False}
     return _invoke, calls
 
 
@@ -38,7 +36,7 @@ def run_all(graph, tid, role, loc, answers=None):
 
 
 def test_clear_request_skips_pause(monkeypatch):
-    inv, _ = fake_search([make_postings(60)])
+    inv, _ = fake_search(make_postings(60))
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     ran, st = run_all(g, "t1", "Data Analyst", "Bangalore")
@@ -54,7 +52,7 @@ def test_clear_request_skips_pause(monkeypatch):
 
 
 def test_ambiguous_request_pauses_and_resumes_on_same_thread(monkeypatch):
-    inv, _ = fake_search([make_postings(60, role="Software Engineer")])
+    inv, _ = fake_search(make_postings(60, role="Software Engineer"))
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     ran, _ = run_all(g, "t2", "Engineer", "Texas")
@@ -66,7 +64,7 @@ def test_ambiguous_request_pauses_and_resumes_on_same_thread(monkeypatch):
 
 
 def test_too_few_postings_broadens_at_most_twice(monkeypatch):
-    inv, calls = fake_search([make_postings(5)])  # always returns the same 5
+    inv, calls = fake_search(make_postings(5))  # always returns the same 5
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     ran, st = run_all(g, "t3", "Data Analyst", "Bangalore")
@@ -82,20 +80,25 @@ def test_zero_postings_still_produces_a_brief(monkeypatch):
     assert st["brief"]["hiring_outlook"]["confidence"] == "Low" and st["brief"]["run_notes"]["postings_analysed"] == 0
 
 
-def test_cap_and_batching_flagged(monkeypatch):
-    monkeypatch.setattr(config, "MAX_POSTINGS_ANALYSED", 40)
-    monkeypatch.setattr(config, "BATCH_SIZE", 15)
-    inv, _ = fake_search([make_postings(50), make_postings(50, start=50), make_postings(50, start=100)])
-    monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
+def test_quota_hit_marks_partial(monkeypatch):
+    monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=lambda a: {"quota_reached": True, "error": "quota", "postings": []}))
     g = build_graph(MemorySaver())
     _, st = run_all(g, "t5", "Data Analyst", "Bangalore")
-    assert st["brief"]["run_notes"]["postings_analysed"] <= 40
-    assert any("free-tier" in w for w in st["brief"]["run_notes"]["warnings"])
+    assert st["partial"] and st["brief"]["run_notes"]["partial"]
+    assert any("daily limit" in c for c in st["brief"]["caveats"])
+
+def test_all_postings_read_no_sampling(monkeypatch):
+    monkeypatch.setattr(config, "BATCH_SIZE", 15)
+    inv, _ = fake_search(make_postings(120))
+    monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
+    g = build_graph(MemorySaver())
+    _, st = run_all(g, "t9", "Data Analyst", "Bangalore")
+    assert st["brief"]["run_notes"]["postings_analysed"] == st["brief"]["run_notes"]["postings_relevant"] == 120
 
 
 def test_all_llms_down_degrades_gracefully(monkeypatch):
     llm.set_test_providers([("dead", FailingProvider())])
-    inv, _ = fake_search([make_postings(40)])
+    inv, _ = fake_search(make_postings(40))
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     _, st = run_all(g, "t6", "Data Analyst", "Bangalore")
@@ -113,7 +116,7 @@ def test_jobs_api_error_does_not_crash(monkeypatch):
 
 def test_plan_approval_pause_and_edit(monkeypatch):
     monkeypatch.setattr(config, "REQUIRE_PLAN_APPROVAL", True)
-    inv, _ = fake_search([make_postings(60)])
+    inv, _ = fake_search(make_postings(60))
     monkeypatch.setattr(nodes, "search_jobs", SimpleNamespace(invoke=inv))
     g = build_graph(MemorySaver())
     ran = [n for n, _ in runner.start(g, "t8", "Data Analyst", "Bangalore")]

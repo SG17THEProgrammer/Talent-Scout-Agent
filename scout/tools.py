@@ -2,23 +2,23 @@
 
 Design notes
 - The tool NEVER raises for API problems; it returns {"error": ...} so the agent can adapt.
-- Responses are cached on disk so development/testing doesn't burn the free quota.
-- Postings are normalised to one flat shape here, so the rest of the code never sees raw Adzuna JSON.
+- Order of checks: disk cache -> daily quota (SQLite) -> per-minute throttle -> network.
+- Every normalised posting keeps the untouched Adzuna record under "raw".
 """
 import hashlib
 import json
 import os
 import re
-import time
 import threading
+import time
+from collections import deque
 from pathlib import Path
 
 import requests
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
-from collections import deque
 
-from . import config
+from . import config, history
 
 BASE = "https://api.adzuna.com/v1/api/jobs"
 
@@ -27,11 +27,33 @@ class SearchJobsInput(BaseModel):
     what: str = Field(description="Job title keywords, e.g. 'data analyst'. One title variant per call.")
     where: str = Field(default="", description="City or region, e.g. 'Bangalore'. Empty string = whole country.")
     country: str = Field(default="us", description="Adzuna country code, e.g. 'us', 'in', 'gb'.")
-    max_days_old: int = Field(default=30, description="Only postings newer than this many days.")
+    max_days_old: int = Field(default=14, description="Only postings newer than this many days.")
     page: int = Field(default=1, description="Result page, starting at 1.")
     results_per_page: int = Field(default=50, description="Max 50.")
+    sort_by: str = Field(default="date", description="'date' (newest first), 'relevance' or 'salary'.")
+    title_only: str = Field(default="", description="Optional words that must appear in the job title.")
+    what_and: str = Field(default="", description="Optional words that must ALL appear in the ad.")
 
 
+# ---------------------------------------------------------------- per-minute throttle
+_calls: deque = deque()
+_lock = threading.Lock()
+
+
+def _throttle():
+    while True:
+        with _lock:
+            now = time.monotonic()
+            while _calls and now - _calls[0] >= 60:
+                _calls.popleft()
+            if len(_calls) < config.ADZUNA_PER_MINUTE:
+                _calls.append(now)
+                return
+            wait = 60 - (now - _calls[0])
+        time.sleep(max(wait, 0.2))
+
+
+# ---------------------------------------------------------------- disk cache
 def _cache_path(params: dict) -> Path:
     key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:8]
     slug = re.sub(r"[^a-z0-9]+", "-", f"{params.get('country')}-{params.get('what')}-{params.get('where') or 'all'}".lower()).strip("-")[:60]
@@ -52,9 +74,9 @@ def _cache_set(params: dict, data: dict):
     try:
         p = _cache_path(params)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except (OSError, ValueError):
-        pass  # cache is best-effort (read-only filesystems etc.)
+        pass
 
 
 def _normalise(r: dict, query: str) -> dict:
@@ -63,41 +85,32 @@ def _normalise(r: dict, query: str) -> dict:
         "title": (r.get("title") or "").strip(),
         "company": ((r.get("company") or {}).get("display_name") or "Unknown").strip(),
         "location": ((r.get("location") or {}).get("display_name") or "").strip(),
-        "description": (r.get("description") or "").strip(),   # Adzuna returns a truncated snippet
+        "description": (r.get("description") or "").strip(),
         "url": r.get("redirect_url") or "",
         "created": r.get("created") or "",
         "salary_min": r.get("salary_min"),
         "salary_max": r.get("salary_max"),
         "salary_predicted": str(r.get("salary_is_predicted", "0")) == "1",
-        "contract_type": r.get("contract_type") or "",   # permanent / contract
-        "contract_time": r.get("contract_time") or "",   # full_time / part_time
+        "contract_type": r.get("contract_type") or "",
+        "contract_time": r.get("contract_time") or "",
         "category": ((r.get("category") or {}).get("label") or ""),
         "query": query,
+        "raw": r,                                   # every Adzuna field, untouched
     }
 
 
-_calls, _calls_lock = deque(), threading.Lock()
-
-
-def _throttle():
-    """At most ADZUNA_RPM real requests in any 60 seconds."""
-    while True:
-        with _calls_lock:
-            now = time.monotonic()
-            while _calls and now - _calls[0] >= 60:
-                _calls.popleft()
-            if len(_calls) < config.ADZUNA_RPM:
-                _calls.append(now)
-                return
-            delay = 60 - (now - _calls[0])
-        time.sleep(max(delay, 0.1))
+def _quota_add():
+    try:
+        history.quota_add()
+    except Exception:  # noqa: BLE001 - tracking must never break a search
+        pass
 
 
 @tool(args_schema=SearchJobsInput)
-def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 30,
-                page: int = 1, results_per_page: int = 50) -> dict:
+def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 14, page: int = 1,
+                results_per_page: int = 50, sort_by: str = "date", title_only: str = "", what_and: str = "") -> dict:
     """Search real job postings on Adzuna. Returns {'postings': [...], 'total_available': int}
-    or {'error': str}. Call once per title variant; use page 2+ only if more results are needed."""
+    or {'error': str}. total_available is Adzuna's own match count, so the caller can page until it is covered."""
     app_id, app_key = os.getenv("ADZUNA_APP_ID"), os.getenv("ADZUNA_APP_KEY")
     if not app_id or not app_key:
         return {"error": "ADZUNA_APP_ID / ADZUNA_APP_KEY not set", "fatal": True, "postings": []}
@@ -105,6 +118,7 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
     params = {
         "what": what, "where": where, "max_days_old": max(1, int(max_days_old)),
         "results_per_page": min(max(1, int(results_per_page)), 50),
+        "sort_by": sort_by, "title_only": title_only, "what_and": what_and,
         "content-type": "application/json",
     }
     params = {k: v for k, v in params.items() if v != ""}
@@ -118,12 +132,21 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
     if cached is not None:
         return {**cached, "from_cache": True}
 
+    try:
+        q = history.quota_status()
+        if q["reached"]:
+            return {"quota_reached": True, "postings": [],
+                    "error": f"Adzuna daily quota reached ({q['used']}/{q['limit']} calls today). Free tier: try again tomorrow."}
+    except Exception:  # noqa: BLE001
+        pass
+
     url = f"{BASE}/{country}/search/{max(1, int(page))}"
     last_err = ""
     for attempt in range(3):
         try:
             _throttle()
             resp = requests.get(url, params={**params, "app_id": app_id, "app_key": app_key}, timeout=20)
+            _quota_add()
             if resp.status_code in (401, 403):
                 return {"error": f"Adzuna auth error ({resp.status_code}) - check keys", "fatal": True, "postings": []}
             if resp.status_code == 429 or resp.status_code >= 500:
@@ -146,4 +169,7 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
         except (requests.RequestException, ValueError) as exc:
             last_err = f"{type(exc).__name__}: {str(exc)[:100]}"
             time.sleep(2 ** attempt)
+    if last_err == "HTTP 429":
+        return {"quota_reached": True, "postings": [],
+                "error": "Adzuna keeps answering 429 (rate or quota limit reached). Free tier: try again later."}
     return {"error": f"Adzuna failed after retries ({last_err})", "postings": []}

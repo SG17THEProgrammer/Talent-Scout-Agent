@@ -16,6 +16,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from . import config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -31,6 +32,14 @@ CREATE TABLE IF NOT EXISTS postings (
   run_id TEXT, posting_id TEXT, data_json TEXT, PRIMARY KEY (run_id, posting_id));
 CREATE TABLE IF NOT EXISTS extractions (
   run_id TEXT, posting_id TEXT, data_json TEXT, PRIMARY KEY (run_id, posting_id));
+CREATE TABLE IF NOT EXISTS raw_postings (
+  run_id TEXT, posting_id TEXT, data_json TEXT, PRIMARY KEY (run_id, posting_id));
+CREATE TABLE IF NOT EXISTS quota_usage (day TEXT PRIMARY KEY, calls INTEGER);
+CREATE TABLE IF NOT EXISTS employer_map (
+  run_id TEXT, raw_name TEXT, canonical TEXT, PRIMARY KEY (run_id, raw_name));
+CREATE TABLE IF NOT EXISTS dropped_titles (
+  run_id TEXT, title TEXT, n INTEGER, verdict TEXT, PRIMARY KEY (run_id, title));
+CREATE TABLE IF NOT EXISTS extraction_cache (posting_id TEXT PRIMARY KEY, data_json TEXT);
 """
 _ready: set[str] = set()
 
@@ -129,15 +138,61 @@ def mark_running(rec: dict):
     save(rec)
 
 
-def _save_evidence(rid: str, vals: dict):
-    """The raw material behind the brief: clarification Q&A, kept postings, per-posting LLM extractions."""
+def _today() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def quota_status() -> dict:
     with _db() as c:
-        for t in ("clarifications", "postings", "extractions"):
+        r = c.execute("SELECT calls FROM quota_usage WHERE day=?", (_today(),)).fetchone()
+    used = r["calls"] if r else 0
+    return {"used": used, "limit": config.ADZUNA_DAILY_QUOTA, "reached": used >= config.ADZUNA_DAILY_QUOTA}
+
+
+def quota_add(n: int = 1):
+    with _db() as c:
+        c.execute("INSERT INTO quota_usage (day, calls) VALUES (?, ?) "
+                  "ON CONFLICT(day) DO UPDATE SET calls = calls + excluded.calls", (_today(), n))
+
+
+def save_raw(run_id: str, postings: list[dict]):
+    """Untouched copy of every Adzuna field, per run."""
+    with _db() as c:
+        c.executemany("INSERT OR REPLACE INTO raw_postings VALUES (?,?,?)",
+                      [(run_id, p["id"], _j(p.get("raw") or p)) for p in postings if p.get("id")])
+
+
+def cache_get(ids: list[str]) -> dict:
+    if not ids:
+        return {}
+    with _db() as c:
+        out = {}
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            rows = c.execute(f"SELECT posting_id, data_json FROM extraction_cache WHERE posting_id IN ({','.join('?' * len(chunk))})",
+                             chunk).fetchall()
+            out.update({r["posting_id"]: json.loads(r["data_json"]) for r in rows})
+    return out
+
+
+def cache_put(items: list[dict]):
+    with _db() as c:
+        c.executemany("INSERT OR REPLACE INTO extraction_cache VALUES (?,?)", [(e["id"], _j(e)) for e in items])
+
+def _save_evidence(rid: str, vals: dict):
+    """The raw material behind the brief: Q&A, kept postings, LLM extractions, employer map, dropped titles."""
+    with _db() as c:
+        for t in ("clarifications", "postings", "extractions", "employer_map", "dropped_titles"):
             c.execute(f"DELETE FROM {t} WHERE run_id=?", (rid,))
         c.executemany("INSERT INTO clarifications VALUES (?,?,?,?,?)",
                       [(rid, i, q.get("round", 0), q["question"], q["answer"]) for i, q in enumerate(vals.get("clarifications") or [])])
-        c.executemany("INSERT OR REPLACE INTO postings VALUES (?,?,?)", [(rid, p["id"], _j(p)) for p in vals.get("postings") or []])
+        c.executemany("INSERT OR REPLACE INTO postings VALUES (?,?,?)",
+                      [(rid, p["id"], _j({k: v for k, v in p.items() if k != "raw"})) for p in vals.get("postings") or []])
         c.executemany("INSERT OR REPLACE INTO extractions VALUES (?,?,?)", [(rid, e["id"], _j(e)) for e in vals.get("extractions") or []])
+        c.executemany("INSERT OR REPLACE INTO employer_map VALUES (?,?,?)",
+                      [(rid, k, v) for k, v in (vals.get("employer_map") or {}).items()])
+        c.executemany("INSERT OR REPLACE INTO dropped_titles VALUES (?,?,?,?)",
+                      [(rid, d["title"], d["count"], d["verdict"]) for d in vals.get("dropped_titles") or []])
 
 
 def finish(rec: dict, vals: dict, pending: dict | None):

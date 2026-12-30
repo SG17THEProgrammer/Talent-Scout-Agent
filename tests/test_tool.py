@@ -42,3 +42,11 @@ def test_auth_error_is_fatal_not_exception(monkeypatch, tmp_path):
     monkeypatch.setattr(tools.requests, "get", lambda *a, **k: Resp(401))
     out = tools.search_jobs.invoke({"what": "x", "country": "in"})
     assert out["fatal"] and out["postings"] == []
+
+
+def test_quota_reached_stops_before_network(monkeypatch, tmp_path):
+    from scout import history
+    monkeypatch.setattr(config, "CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(history, "quota_status", lambda: {"used": 500, "limit": 500, "reached": True})
+    monkeypatch.setattr(tools.requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no network")))
+    assert tools.search_jobs.invoke({"what": "x", "country": "in"})["quota_reached"] is True
