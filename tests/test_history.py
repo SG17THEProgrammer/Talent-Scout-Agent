@@ -18,4 +18,5 @@ def test_roundtrip_and_no_duplicate_events(monkeypatch, tmp_path):
     assert got["status"] == "finished" and len(got["events"]) == 1 and got["signals"] == {"posting_count": 1}
     assert history.list_runs()[0]["outlook"] == "Competitive"
     with history._db() as c:
-        assert c.execute("SELECT COUNT(*) FROM postings").fetchone()[0] == 1
+        assert c.execute("SELECT COUNT(*) FROM job_postings").fetchone()[0] == 1
+        assert c.execute("SELECT COUNT(*) FROM run_postings WHERE kept=1").fetchone()[0] == 1

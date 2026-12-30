@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from langchain_core.messages import AIMessage
 
-from scout.schemas import (BatchExtraction, BroadenPlan, EmployerMerge, NarrativeDraft, OutlookAssessment, PostingExtraction, RequestAssessment, SearchPlan, TitleRelevance, TitleVerdict)
+from scout.schemas import (BatchExtraction, BroadenPlan, EmployerMerge, NarrativeDraft, OutlookAssessment, PostingExtraction, RequestAssessment, SearchPlan, TitleRelevance, TitleVerdict,JobAdDraft)
 
 SKILLS = ["SQL", "Python", "Power BI", "Excel", "Tableau", "Postgres", "PostgreSQL"]
 
@@ -55,6 +55,9 @@ class FakeStructured:
                                      drivers=["distinct_employers", "recent_15d_share", "not_a_real_signal"], caveats=["Demand only"])
         if s is NarrativeDraft:
             return NarrativeDraft(summary="Steady demand for this role.", suggested_title="Data Analyst", lead_skills=["sql", "Python", "Made Up Skill"])
+        if s is JobAdDraft:
+            return JobAdDraft(about_role="Join the analytics team.", responsibilities=["Build dashboards", "Clean data"],
+                              nice_to_have=["Storytelling"])
         raise AssertionError(f"unexpected schema {s}")
 
 

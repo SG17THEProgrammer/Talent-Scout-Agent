@@ -22,7 +22,7 @@ from . import config, history
 from .llm import LLMUnavailable, invoke_structured, invoke_with_tools
 from .schemas import (BatchExtraction, BroadenPlan, DriverValue, DroppedTitle, EmployerMerge, ExperienceBand, Headline,
                       HiringOutlook, Insight, MarketBrief, NarrativeDraft, OutlookAssessment, QA, Recommendations,
-                      RequestAssessment, RunNotes, SalaryBand, SearchPlan, SkillStat, SourcePosting, TitleRelevance)
+                      RequestAssessment, RunNotes, SalaryBand, SearchPlan, SkillStat, SourcePosting, TitleRelevance, JobAdDraft, EmployerStat)
 from .tools import search_jobs
 
 COUNTRY_LIST = ", ".join(f"{k}={v[0]}" for k, v in config.COUNTRIES.items())
@@ -865,6 +865,38 @@ def _final_questions(clarifications):
     last = max((c.get("round", 0) for c in clarifications), default=0)
     return [QA(question=c["question"], answer=c["answer"]) for c in clarifications if c["answer"] or c.get("round", 0) == last]
 
+JD_SYSTEM = """You draft a short, realistic SAMPLE job description for the given job title, as a reference for a hiring manager.
+about_role: 2-3 sentences. responsibilities: 5-6 bullets of typical day-to-day work, each starting with a verb.
+nice_to_have: 2-3 optional extras.
+Rules: no company name, no salary, no years of experience, no numbers at all (the system adds pay and experience from market data).
+Stay within the given title, location and skills. Never say anything about candidates or candidate supply."""
+
+
+def build_sample_jd(title, location, skills, band, exp_ask, draft) -> str:
+    """Words come from the LLM; every number (pay, experience) is added here from the computed market data."""
+    L = [f"### {title}", f"**Location:** {location}", ""]
+    if draft and draft.about_role.strip():
+        L += ["**About the role**", draft.about_role.strip(), ""]
+    resp = [x.strip() for x in (draft.responsibilities if draft else []) if x.strip()][:6]
+    if resp:
+        L += ["**What you will do**"] + [f"- {x}" for x in resp] + [""]
+    L.append("**What we are looking for**")
+    if exp_ask:
+        L.append(f"- Experience: {exp_ask.split(' (')[0]}")
+    if skills:
+        L.append(f"- Skills: {', '.join(skills)}")
+    L.append("")
+    nice = [x.strip() for x in (draft.nice_to_have if draft else []) if x.strip()][:3]
+    if nice:
+        L += ["**Nice to have**"] + [f"- {x}" for x in nice] + [""]
+    if band:
+        L += ["**Compensation**", f"- {band.currency} {band.low:,.0f} - {band.high:,.0f} per {band.period} "
+                                  f"(market range from {band.based_on_postings} postings that state pay)", ""]
+    if not draft:
+        L.append("_Role description not generated (LLM unavailable); skills, experience and pay come from the market data._")
+    L.append("_Sample only: review and adapt before publishing._")
+    return "\n".join(L)
+
 
 def write_brief(state):
     req, m, out = state["request"], state["metrics"], state["outlook"]
@@ -918,6 +950,17 @@ def write_brief(state):
         best = max(exp["bands"], key=lambda b: b["postings"])
         exp_ask = f"{best['band']} (asked in {best['share']:.0%} of the {exp['known_n']} postings that state it)"
 
+    draft = None
+    if d["n"] > 0:
+        try:
+            draft, mdl_jd = invoke_structured(JobAdDraft, [SystemMessage(JD_SYSTEM), HumanMessage(json.dumps(
+                {"job_title": title, "location": loc_label, "skills": lead, "other_titles_seen": common_titles[:5]}))])
+            models.append(mdl_jd)
+        except LLMUnavailable as exc:
+            warnings.append(f"Sample job description LLM unavailable ({str(exc)[:80]}); skills, experience and pay only.")
+
+    sample_jd = build_sample_jd(title, loc_label, lead, band, exp_ask, draft)
+
     headline = Headline(postings=d["n"], employers=d["distinct_employers"], recent_7d_share=d["recent_7d_share"], window_days=d["window_days"],
                         pay_n=s["disclosed_n"], pay_disclosure_rate=s["disclosure_rate"], pay_median=s.get("median"), pay_p25=s.get("p25"),
                         pay_p75=s.get("p75"), pay_min=s.get("min"), pay_max=s.get("max"), currency=s["currency"],
@@ -951,11 +994,11 @@ def write_brief(state):
     sources = {i: SourcePosting(title=by_id[i]["title"], company=by_id[i]["company"], url=by_id[i]["url"], created=by_id[i]["created"])
                for i in cited if i in by_id}
     brief = MarketBrief(
-        role=req["role"], location=loc_label, country=req["country_name"], summary=summary, headline=headline,
+        role=req["role"], location=loc_label, country=req["country_name"], summary=summary, headline=headline, top_employers=[EmployerStat(**e) for e in d["top_employers_10"]],
         skills=[SkillStat(skill=t["skill"], postings=t["postings"], share=t["share"]) for t in sk["top"][:10]],
         experience=[ExperienceBand(band=b["band"], postings=b["postings"], share=b["share"]) for b in exp["bands"]],
         caveats=caveats, dropped_titles=[DroppedTitle(**x) for x in (state.get("dropped_titles") or [])[:15]],
-        insights=insights, recommendations=Recommendations(suggested_title=title, salary_band=band, salary_note=note, experience_ask=exp_ask, top_skills=lead),
+        insights=insights, recommendations=Recommendations(suggested_title=title, salary_band=band, salary_note=note, experience_ask=exp_ask, top_skills=lead,sample_jd=sample_jd),
         hiring_outlook=HiringOutlook(**out), run_notes=notes, sources=sources)
     from .render import to_markdown
     facts = {"Insights": f"{len(insights)} findings built in Python, each with a confidence tag and posting IDs",

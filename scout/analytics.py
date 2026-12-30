@@ -147,6 +147,7 @@ def demand_stats(postings: list[dict], now: datetime, window_days: int = 15, ema
     tc = Counter((p["title"].lower(), comp(p).lower()) for p in postings)
     reposted = sum(1 for p in postings if tc[(p["title"].lower(), comp(p).lower())] >= 2)
     top5 = companies.most_common(5)
+    top10 = companies.most_common(10)
     return {
         "n": n, "window_days": window_days, "dated_n": len(ages),
         "recent_7d_share": _share(sum(a <= 7 for a in ages), len(ages)),
@@ -158,6 +159,7 @@ def demand_stats(postings: list[dict], now: datetime, window_days: int = 15, ema
         "top5_share": _share(sum(k for _, k in top5), n),
         "repost_share": _share(reposted, n),
         "top_employer_ids": {c: [p["id"] for p in postings if comp(p) == c] for c, _ in top5},
+        "top_employers_10": [{"employer": c, "postings": k, "share": _share(k, n)} for c, k in top10],
     }
 
 

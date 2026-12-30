@@ -40,8 +40,9 @@ DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")
 REQUIRE_PLAN_APPROVAL = os.getenv("REQUIRE_PLAN_APPROVAL", "1").strip().lower() not in ("0", "false", "no")
 
 # --- Adzuna cache ---------------------------------------------------------------
-CACHE_DIR = os.getenv("CACHE_DIR", ".cache/adzuna")
+# CACHE_DIR = os.getenv("CACHE_DIR", ".cache/adzuna")
 CACHE_TTL_HOURS = _int("CACHE_TTL_HOURS", 24)
+RETENTION_DAYS = _int("RETENTION_DAYS", 30)   # runs older than this are deleted at startup (0 = keep forever)
 
 COUNTRIES = {
     "us": ("United States", "USD"), "gb": ("United Kingdom", "GBP"),

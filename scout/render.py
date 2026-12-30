@@ -25,6 +25,10 @@ def to_markdown(b: MarketBrief) -> str:
         L += ["## Skills employers ask for (partial ad text)", "| Skill | Postings | Share of ads naming skills |", "|---|---|---|"]
         L += [f"| {s.skill} | {s.postings} | {s.share:.0%} |" for s in b.skills]
         L.append("")
+    if b.top_employers:
+        L += ["## Top hiring employers", "| Employer | Postings | Share |", "|---|---|---|"]
+        L += [f"| {e.employer} | {e.postings} | {e.share:.0%} |" for e in b.top_employers]
+        L.append("")
     if any(e.postings for e in b.experience):
         L += ["## Experience asked", "| Band | Postings | Share of ads stating it |", "|---|---|---|"]
         L += [f"| {e.band} | {e.postings} | {e.share:.0%} |" for e in b.experience]
@@ -38,6 +42,8 @@ def to_markdown(b: MarketBrief) -> str:
     if r.experience_ask:
         L.append(f"- **Experience to ask for:** {r.experience_ask}")
     L += [f"- **Lead the job description with:** {', '.join(r.top_skills) or 'n/a'}", ""]
+    if r.sample_jd:
+        L += ["## Sample job description (for reference)", r.sample_jd, ""]
     if b.caveats:
         L += ["## Caveats"] + [f"- {c}" for c in b.caveats] + [""]
     L += ["## Insights", "| Finding | Confidence | Postings |", "|---|---|---|"]

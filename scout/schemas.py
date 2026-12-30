@@ -60,6 +60,10 @@ class EmployerMerge(BaseModel):
 class BroadenPlan(BaseModel):
     extra_titles: list[str] = Field(default_factory=list, description="2-4 more spellings, word orders or abbreviations of the SAME job title.")
 
+class JobAdDraft(BaseModel):
+    about_role: str = Field(description="2-3 sentences describing the role. No company name, no numbers.")
+    responsibilities: list[str] = Field(default_factory=list, description="5-6 short bullets of typical day-to-day work, each starting with a verb.")
+    nice_to_have: list[str] = Field(default_factory=list, description="2-3 optional extras. No numbers.")
 
 class OutlookAssessment(BaseModel):
     label: Literal["Favourable", "Competitive", "Hard to fill"]
@@ -100,6 +104,7 @@ class Recommendations(BaseModel):
     salary_band: Optional[SalaryBand] = None
     salary_note: str = ""
     experience_ask: str = ""
+    sample_jd: str = ""
     top_skills: list[str]
 
 
@@ -182,6 +187,10 @@ class DroppedTitle(BaseModel):
     count: int
     verdict: str
 
+class EmployerStat(BaseModel):
+    employer: str
+    postings: int
+    share: float
 
 class MarketBrief(BaseModel):
     role: str
@@ -191,6 +200,7 @@ class MarketBrief(BaseModel):
     headline: Optional[Headline] = None
     skills: list[SkillStat] = Field(default_factory=list)
     experience: list[ExperienceBand] = Field(default_factory=list)
+    top_employers: list[EmployerStat] = Field(default_factory=list)
     caveats: list[str] = Field(default_factory=list)
     dropped_titles: list[DroppedTitle] = Field(default_factory=list)
     insights: list[Insight]

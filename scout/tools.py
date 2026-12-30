@@ -2,17 +2,15 @@
 
 Design notes
 - The tool NEVER raises for API problems; it returns {"error": ...} so the agent can adapt.
-- Order of checks: disk cache -> daily quota (SQLite) -> per-minute throttle -> network.
+- Order of checks: cache (SQLite api_cache) -> daily quota (SQLite) -> per-minute throttle -> network.
 - Every normalised posting keeps the untouched Adzuna record under "raw".
 """
 import hashlib
 import json
 import os
-import re
 import threading
 import time
 from collections import deque
-from pathlib import Path
 
 import requests
 from langchain_core.tools import tool
@@ -27,7 +25,7 @@ class SearchJobsInput(BaseModel):
     what: str = Field(description="Job title keywords, e.g. 'data analyst'. One title variant per call.")
     where: str = Field(default="", description="City or region, e.g. 'Bangalore'. Empty string = whole country.")
     country: str = Field(default="us", description="Adzuna country code, e.g. 'us', 'in', 'gb'.")
-    max_days_old: int = Field(default=15, description="Only postings newer than this many days.")
+    max_days_old: int = Field(default=14, description="Only postings newer than this many days.")
     page: int = Field(default=1, description="Result page, starting at 1.")
     results_per_page: int = Field(default=50, description="Max 50.")
     sort_by: str = Field(default="date", description="'date' (newest first), 'relevance' or 'salary'.")
@@ -53,29 +51,22 @@ def _throttle():
         time.sleep(max(wait, 0.2))
 
 
-# ---------------------------------------------------------------- disk cache
-def _cache_path(params: dict) -> Path:
-    key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:8]
-    slug = re.sub(r"[^a-z0-9]+", "-", f"{params.get('country')}-{params.get('what')}-{params.get('where') or 'all'}".lower()).strip("-")[:60]
-    return Path(config.CACHE_DIR) / f"{slug}-{params.get('max_days_old')}d-p{params.get('page', 1)}-{key}.json"
+# ---------------------------------------------------------------- cache (lives in the SQLite database)
+def _cache_key(params: dict) -> str:
+    return hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()
 
 
-def _cache_get(params: dict):
-    p = _cache_path(params)
-    if p.exists() and (time.time() - p.stat().st_mtime) < config.CACHE_TTL_HOURS * 3600:
-        try:
-            return json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            return None
-    return None
-
-
-def _cache_set(params: dict, data: dict):
+def _cache_get(key: str):
     try:
-        p = _cache_path(params)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    except (OSError, ValueError):
+        return history.api_cache_get(key)
+    except Exception:  # noqa: BLE001 - the cache is best-effort
+        return None
+
+
+def _cache_set(key: str, data: dict):
+    try:
+        history.api_cache_put(key, data)
+    except Exception:  # noqa: BLE001
         pass
 
 
@@ -107,7 +98,7 @@ def _quota_add():
 
 
 @tool(args_schema=SearchJobsInput)
-def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 15, page: int = 1,
+def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: int = 14, page: int = 1,
                 results_per_page: int = 50, sort_by: str = "date", title_only: str = "", what_and: str = "") -> dict:
     """Search real job postings on Adzuna. Returns {'postings': [...], 'total_available': int}
     or {'error': str}. total_available is Adzuna's own match count, so the caller can page until it is covered."""
@@ -123,14 +114,16 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
     }
     params = {k: v for k, v in params.items() if v != ""}
     country = (country or "us").lower()
-    cache_key = {**params, "country": country, "page": page}
-    cache_key["what"] = cache_key["what"].strip().lower()
-    if "where" in cache_key:
-        cache_key["where"] = cache_key["where"].strip().lower()
+    cache_params = {**params, "country": country, "page": page}
+    cache_params["what"] = cache_params["what"].strip().lower()
+    if "where" in cache_params:
+        cache_params["where"] = cache_params["where"].strip().lower()
+    ckey = _cache_key(cache_params)
 
-    cached = _cache_get(cache_key)
+    cached = _cache_get(ckey)
     if cached is not None:
-        return {**cached, "from_cache": True}
+        return {"postings": [_normalise(r, what) for r in cached["results"]],
+                "total_available": cached["count"], "from_cache": True}
 
     try:
         q = history.quota_status()
@@ -156,12 +149,10 @@ def search_jobs(what: str, where: str = "", country: str = "us", max_days_old: i
             if resp.status_code != 200:
                 return {"error": f"HTTP {resp.status_code}: {resp.text[:120]}", "postings": []}
             data = resp.json()
-            out = {
-                "postings": [_normalise(r, what) for r in data.get("results", [])],
-                "total_available": int(data.get("count", 0)),
-            }
-            if out["postings"]:
-                _cache_set(cache_key, out)
+            results = data.get("results", [])
+            out = {"postings": [_normalise(r, what) for r in results], "total_available": int(data.get("count", 0))}
+            if results:
+                _cache_set(ckey, {"results": results, "count": out["total_available"]})   # raw results only
             return {**out, "from_cache": False}
         except requests.Timeout:
             last_err = "timeout"

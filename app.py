@@ -1,6 +1,8 @@
-"""Streamlit UI (v2): answer-first brief; the agent trace and evidence sit collapsed underneath."""
+"""Streamlit UI (v2.1): compact answer-first brief; the agent trace and evidence sit collapsed underneath."""
+import html
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -25,14 +27,70 @@ STEP_ICON = {"intake": "1️⃣", "clarify": "🙋", "plan_search": "🗺️", "
              "merge_employers": "🏢", "compute_metrics": "🧮", "assess_outlook": "⚖️", "write_brief": "📝"}
 CONF_ICON = {"High": "🟢", "Medium": "🟡", "Low": "🔴"}
 OUTLOOK_ICON = {"Favourable": "✅", "Competitive": "⚔️", "Hard to fill": "🧗"}
+OUTLOOK_CLS = {"Favourable": "b-ok", "Competitive": "b-warn", "Hard to fill": "b-err"}
 STATUS_ICON = {"finished": "✅", "paused": "⏸️", "running": "⏳", "error": "❌"}
+STATUS_CLS = {"finished": "b-ok", "paused": "b-warn", "running": "b-info", "error": "b-err"}
+
+IST = timezone(timedelta(hours=5, minutes=30))
+esc = html.escape
 
 st.markdown("""<style>
-.kpi-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
-.kpi{flex:1 1 170px;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:10px 14px}
-.kpi .l{font-size:.75rem;opacity:.7}
-.kpi .v{font-size:1.1rem;font-weight:600}
+/* ---- tighter page: less empty space at the top ---- */
+.block-container{padding-top:2.4rem !important;padding-bottom:2rem !important}
+header[data-testid="stHeader"]{background:transparent}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:.5rem}
+[data-testid="stSidebarHeader"]{padding-bottom:0;height:2.2rem}
+/* ---- titles ---- */
+.app-title{font-size:1.75rem;font-weight:700;line-height:1.2;margin:0 0 .2rem}
+.run-title{font-size:1.5rem;font-weight:700;line-height:1.25;margin:.5rem 0 .6rem}
+/* ---- KPI cards ---- */
+.kpi-row{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+.kpi{position:relative;overflow:hidden;flex:1 1 200px;border-radius:14px;padding:14px 16px;color:#fff;
+     box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease, box-shadow .15s ease}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.kpi .i{position:absolute;right:12px;top:8px;font-size:1.7rem;opacity:.9}
+.kpi .l{font-size:.72rem;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:1.5rem;font-weight:700;margin-top:2px}
+.k1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.k2{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
+.k3{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.k4{background:linear-gradient(135deg,#10b981,#14b8a6)}
+/* ---- run history cards ---- */
+.rc-title{font-size:1.05rem;font-weight:600}
+.rc-sub{font-size:.8rem;opacity:.65;margin-top:2px}
+.rc-time{font-size:.95rem;font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;margin:0 4px 4px 0;border:1px solid transparent}
+.b-ok{background:rgba(34,197,94,.15);color:#4ade80;border-color:rgba(34,197,94,.4)}
+.b-warn{background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.4)}
+.b-err{background:rgba(239,68,68,.15);color:#f87171;border-color:rgba(239,68,68,.4)}
+.b-info{background:rgba(59,130,246,.15);color:#60a5fa;border-color:rgba(59,130,246,.4)}
 </style>""", unsafe_allow_html=True)
+
+
+@st.cache_resource
+def _startup_cleanup():
+    """Once per server start: expire old cache entries and delete runs older than RETENTION_DAYS."""
+    try:
+        history.purge()
+    except Exception:  # noqa: BLE001 - housekeeping must never stop the app
+        pass
+    return True
+
+
+_startup_cleanup()
+
+
+def when(iso: str):
+    """'2026-12-30T10:35:39+00:00' -> ('30 Dec 2026, 4:05 PM IST', '10:35 AM UTC')."""
+    try:
+        dt = datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return iso or "", ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    i, u = dt.astimezone(IST), dt.astimezone(timezone.utc)
+    t = lambda x: x.strftime("%I:%M %p").lstrip("0")  # noqa: E731
+    return f"{i:%d %b %Y}, {t(i)} IST", f"{t(u)} UTC"
 
 
 def _code_version() -> str:
@@ -45,8 +103,15 @@ def get_graph(code_version: str):
 
 
 def kpis(items):
-    cells = "".join(f'<div class="kpi"><div class="l">{label}</div><div class="v">{value}</div></div>' for label, value in items)
+    """items: (icon, label, value, css class)"""
+    cells = "".join(f'<div class="kpi {cls}"><div class="i">{icon}</div><div class="l">{label}</div><div class="v">{value}</div></div>'
+                    for icon, label, value, cls in items)
     st.markdown(f'<div class="kpi-row">{cells}</div>', unsafe_allow_html=True)
+
+
+def bar(rows, x, y, ordered=False, horizontal=True):
+    """Bar chart that keeps the biggest bar first (or the given order when ordered=True)."""
+    st.bar_chart(pd.DataFrame(rows), x=x, y=y, sort=False if ordered else f"-{y}", horizontal=horizontal)
 
 
 def _show_value(v):
@@ -131,8 +196,23 @@ with st.sidebar:
     if st.button("🏠 Home / run history", width="stretch"):
         ss.view = None
         st.rerun()
+    with st.expander("🗄️ Storage"):
+        s = history.stats()
+        st.caption(f"{s['size_mb']} MB · {s['runs']} runs · {s['job_postings']:,} postings · {s['api_cache']} cached Adzuna pages")
+        st.caption(f"Runs older than {config.RETENTION_DAYS or '∞'} days are removed automatically at startup.")
+        if st.button("Clear Adzuna cache", width="stretch"):
+            st.toast(f"Cleared {history.clear_api_cache()} cached pages")
+            st.rerun()
+        days = st.number_input("Delete runs older than (days)", min_value=1, max_value=365, value=config.RETENTION_DAYS or 30)
+        if st.button("Delete old runs", width="stretch"):
+            st.toast(f"Deleted {history.purge(int(days))} runs")
+            st.rerun()
+        if st.button("Compact database", width="stretch"):
+            history.vacuum()
+            st.toast("Database compacted")
+            st.rerun()
 
-st.title("🧭 Talent Market Scout")
+st.markdown('<div class="app-title">🧭 Talent Market Scout</div>', unsafe_allow_html=True)
 st.caption("Live job-market intelligence from Adzuna postings for the hiring side: how competitive a role is, what to pay, what to ask for. "
            "Job ads only - candidate supply is not measured.")
 
@@ -149,17 +229,29 @@ if ss.view is None:
     runs = history.list_runs()
     if not runs:
         st.info("No runs yet. Enter a role and location in the sidebar and click **Run agent**.")
-    st.caption("Every run is saved to a local database, including runs that were paused or failed.")
     for r in runs:
+        ist, utc = when(r["created"])
+        badges = f'<span class="badge {STATUS_CLS.get(r["status"], "b-info")}">{STATUS_ICON.get(r["status"], "")} {esc(r["status"])}</span>'
+        if r["outlook"]:
+            badges += (f'<span class="badge {OUTLOOK_CLS.get(r["outlook"], "b-info")}">{OUTLOOK_ICON.get(r["outlook"], "")} '
+                       f'{esc(r["outlook"])} · {CONF_ICON.get(r["confidence"], "")} {esc(r["confidence"])}</span>')
+        sub = esc(r["country"] or "country pending") + (f' · {r["postings"]:,} postings read' if r["postings"] is not None else "")
         with st.container(border=True):
-            c1, c2 = st.columns([8, 1])
-            outlook = f" · {OUTLOOK_ICON.get(r['outlook'], '')} {r['outlook']} ({r['confidence']} confidence)" if r["outlook"] else ""
-            c1.markdown(f"**{r['role']} - {r['location']}** · {STATUS_ICON.get(r['status'], '')} {r['status']}{outlook}")
-            c1.caption(f"{r['created'].replace('T', ' ')} UTC · {r['country'] or 'country pending'}"
-                       + (f" · {r['postings']} postings read" if r["postings"] is not None else ""))
-            if c2.button("Open", key=f"open_{r['id']}"):
+            c1, c2, c3, c4, c5 = st.columns([4, 3.4, 2.6, 0.9, 0.7], vertical_alignment="center")
+            c1.markdown(f'<div class="rc-title">{esc(r["role"])} · {esc(r["location"])}</div><div class="rc-sub">{sub}</div>',
+                        unsafe_allow_html=True)
+            c2.markdown(badges, unsafe_allow_html=True)
+            c3.markdown(f'<div class="rc-time">{ist}</div><div class="rc-sub">{utc}</div>', unsafe_allow_html=True)
+            if c4.button("Open", key=f"open_{r['id']}"):
                 ss.view = r["id"]
                 st.rerun()
+            with c5.popover("🗑"):
+                st.caption("Delete this run permanently?")
+                if st.button("Yes, delete", key=f"del_{r['id']}"):
+                    history.delete_run(r["id"])
+                    if ss.tid == r["id"]:
+                        ss.tid = None
+                    st.rerun()
     st.stop()
 
 # ----------------------------------------------------------------------------- one run
@@ -168,9 +260,10 @@ if rec is None:
     st.error("This run could not be found.")
     st.stop()
 
-top1, top2 = st.columns([6, 1])
-top1.caption(f"Run {rec['id']} · started {rec['created'].replace('T', ' ')} UTC · "
-             f"{STATUS_ICON.get(rec['status'], '')} {rec['status']} · input: {rec['input']['role']} / {rec['input']['location']}")
+top1, top2 = st.columns([8, 1], vertical_alignment="center")
+ist, utc = when(rec["created"])
+top1.caption(f"🕒 {ist} ({utc}) · {STATUS_ICON.get(rec['status'], '')} {rec['status']} · "
+             f"input: {rec['input']['role']} / {rec['input']['location']}")
 if top2.button("← History"):
     ss.view = None
     st.rerun()
@@ -236,7 +329,7 @@ if not brief:
 # ----------------------------------------------------------------------------- ANSWER FIRST
 o, r, notes = brief["hiring_outlook"], brief["recommendations"], brief["run_notes"]
 h, sb = brief.get("headline"), r.get("salary_band")
-st.header(f"{brief['role']} - {brief['location']}, {brief['country']}")
+st.markdown(f'<div class="run-title">{esc(brief["role"])} · {esc(brief["location"])}, {esc(brief["country"])}</div>', unsafe_allow_html=True)
 
 if notes.get("partial"):
     st.warning(next((c for c in brief.get("caveats", []) if c.startswith("PARTIAL")), "Partial results."))
@@ -247,9 +340,10 @@ st.markdown(brief["summary"])
 
 if h:
     pay_txt = (f"{h['currency']} {h['pay_p25']:,.0f} - {h['pay_p75']:,.0f}" if h.get("pay_median") else "not enough ads state pay")
-    kpis([("Relevant postings", f"{h['postings']:,}"), ("Employers hiring", f"{h['employers']:,}"),
-          (f"Posted in last 7 of {h['window_days']} days", f"{h['recent_7d_share']:.0%}"),
-          ("Typical pay / year (middle 50%)", pay_txt)])
+    kpis([("📌", "Relevant postings", f"{h['postings']:,}", "k1"),
+          ("🏢", "Employers hiring", f"{h['employers']:,}", "k2"),
+          ("⚡", f"Posted in last 7 of {h['window_days']} days", f"{h['recent_7d_share']:.0%}", "k3"),
+          ("💰", "Typical pay / year (middle 50%)", pay_txt, "k4")])
     if h.get("pay_median"):
         st.markdown(f"**Pay:** median {h['currency']} {h['pay_median']:,.0f}; full spread {h['currency']} {h['pay_min']:,.0f} - {h['pay_max']:,.0f}; "
                     f"{h['pay_disclosure_rate']:.0%} of ads state pay ({h['pay_n']} postings; site-estimated pay excluded).")
@@ -257,15 +351,29 @@ if h:
     with c1:
         st.subheader("Skills employers ask for")
         if brief.get("skills"):
-            st.bar_chart(pd.DataFrame({"postings": [s["postings"] for s in brief["skills"]]}, index=[s["skill"] for s in brief["skills"]]))
+            bar([{"skill": s["skill"], "postings": s["postings"]} for s in brief["skills"]], "skill", "postings")
         else:
             st.caption("No skills named in the available text.")
     with c2:
         st.subheader("Experience asked")
         if any(e["postings"] for e in brief.get("experience", [])):
-            st.bar_chart(pd.DataFrame({"postings": [e["postings"] for e in brief["experience"]]}, index=[e["band"] for e in brief["experience"]]))
+            bar([{"band": e["band"], "postings": e["postings"]} for e in brief["experience"]], "band", "postings",
+                ordered=True, horizontal=False)
         else:
             st.caption("Too few ads state years of experience.")
+    st.subheader("Top hiring employers")
+    emps = brief.get("top_employers") or []
+    if emps:
+        e1, e2 = st.columns(2)
+        with e1:
+            bar([{"employer": e["employer"], "postings": e["postings"]} for e in emps], "employer", "postings")
+        with e2:
+            st.dataframe([{"Employer": e["employer"], "Postings": e["postings"], "Share": round(e["share"] * 100, 1)} for e in emps],
+                         hide_index=True, width="stretch",
+                         column_config={"Share": st.column_config.ProgressColumn("Share of postings", format="%.1f%%",
+                                                                                 min_value=0, max_value=100)})
+    else:
+        st.caption("Employer breakdown not available for this run (made with an earlier version).")
 else:
     st.info("This run was made with the previous version of the app, so the new answer-first sections are not available.")
 
@@ -278,6 +386,11 @@ if r.get("salary_note"):
 if r.get("experience_ask"):
     st.markdown(f"- **Experience to ask for:** {r['experience_ask']}")
 st.markdown("- **Lead the description with:** " + (", ".join(r["top_skills"]) or "n/a"))
+if r.get("sample_jd"):
+    with st.expander("📄 Sample job description (for reference)", expanded=True):
+        t_view, t_copy = st.tabs(["Preview", "Copy text"])
+        t_view.markdown(r["sample_jd"])
+        t_copy.code(r["sample_jd"], language="markdown")
 
 if brief.get("caveats"):
     st.subheader("Read this before sharing")
@@ -344,7 +457,7 @@ with st.expander("Run notes & downloads"):
     st.download_button("Download brief.md", rec["markdown"], "brief.md", "text/markdown")
     if st.button("Save as sample in samples/ folder"):
         slug = re.sub(r"[^a-z0-9]+", "-", f"{rec['input']['role']}-{rec['input']['location']}".lower()).strip("-")
-        k = 1                                         # was `n`, which overwrote the run notes and broke n["questions_asked"]
+        k = 1
         while (Path("samples") / f"{slug}-{k}").exists():
             k += 1
         out_dir = Path("samples") / f"{slug}-{k}"
