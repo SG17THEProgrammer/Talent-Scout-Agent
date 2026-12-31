@@ -82,7 +82,7 @@ sequenceDiagram
 | Run-to-run variation | Gemini is not deterministic | Approved plan fixes place and window; pages and readings are cached |
 | Big runs take minutes | Free-tier LLM request limits | Shared limiter, live progress shown |
 | Paused run lost on restart | `MemorySaver` is in memory | Documented; swap for a SQLite or Postgres checkpointer |
-| Deployed history is shared and not permanent | No login; ephemeral disk | Admin tools hidden by `ADMIN_MODE`; documented |
+| Deployed history is shared and not permanent | No login; ephemeral disk | Documented |
 
 ---
 
