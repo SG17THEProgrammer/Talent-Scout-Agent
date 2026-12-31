@@ -449,11 +449,11 @@ flowchart LR
 
 ### Admin-only controls
 
-Storage tools, run delete buttons and "Save as sample" are for the developer only. They are shown **only when `ADMIN_MODE=1`**, which you set in your **local** `.env` and never on the deployed app.
+Storage tools, run delete buttons and "Save as sample" are for the developer only. 
 
 ```mermaid
 flowchart LR
-    E["ADMIN_MODE"] -- "1 (local .env)" --> A["Storage panel, delete runs, save sample"]
+    E["ADMIN CONTROLS"] -- "set in (local .env)" --> A["Storage panel, delete runs, save sample"]
     E -- "unset (deployed)" --> V["Visitor view: run, history, open, download"]
 ```
 
@@ -525,7 +525,6 @@ The CLI prints each step, asks the clarifying questions and the plan approval in
 
 | Symptom | Cause and fix |
 |---|---|
-| Admin controls show even though `.env` says off | A stale `ADMIN_MODE` in your terminal or Windows environment overrides `.env` (`load_dotenv` never overrides existing variables). Clear it, open a **new** terminal, run again |
 | "Adzuna daily limit reached" | Free-tier quota. The brief is labelled partial. Try again tomorrow, or raise `ADZUNA_DAILY_QUOTA` if your plan allows |
 | Run paused, then the app restarted | The checkpointer is in memory, so the paused run cannot be resumed. Start it again |
 | Big runs take minutes | Free-tier LLM request limits pace the parallel batches. Progress is shown live |
@@ -556,7 +555,6 @@ All settings live in `scout/config.py` and can be overridden with environment va
 | `DEFAULT_COUNTRY` | `in` | Country used when none is stated |
 | `CACHE_TTL_HOURS` | 24 | How long Adzuna pages are cached |
 | `RETENTION_DAYS` | 30 | Runs older than this are deleted at startup (0 = keep) |
-| `ADMIN_MODE` | 0 | `1` shows storage, delete and save-sample controls. **Local `.env` only** |
 | `DB_PATH` | `.data/scout.db` | The SQLite file |
 
 Fixed by the assessment: at most **2** broaden retries (`MAX_BROADEN_RETRIES`).
@@ -635,7 +633,6 @@ Streamlit Community Cloud:
    GROQ_API_KEY = "..."
    ```
 
-   Do **not** add `ADMIN_MODE`. It defaults to off, so visitors never see admin controls.
 4. Deploy. Secrets are exposed as environment variables.
 
 Cloud notes: the disk is reset when the container is replaced, so history and cache are not permanent there. All visitors share one run history.
