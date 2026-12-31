@@ -39,6 +39,8 @@ MAX_CLARIFY_ROUNDS = 2
 DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")
 REQUIRE_PLAN_APPROVAL = os.getenv("REQUIRE_PLAN_APPROVAL", "1").strip().lower() not in ("0", "false", "no")
 
+ADMIN_MODE = os.getenv("ADMIN_MODE", "0").strip().lower() in ("1", "true", "yes")   # local-only controls (storage, delete, save sample)
+
 # --- Adzuna cache ---------------------------------------------------------------
 # CACHE_DIR = os.getenv("CACHE_DIR", ".cache/adzuna")
 CACHE_TTL_HOURS = _int("CACHE_TTL_HOURS", 24)

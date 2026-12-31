@@ -236,21 +236,22 @@ with st.sidebar:
     if st.button("🏠 Home / run history", width="stretch"):
         ss.view = None
         st.rerun()
-    with st.expander("🗄️ Storage"):
-        s = history.stats()
-        st.caption(f"{s['size_mb']} MB · {s['runs']} runs · {s['job_postings']:,} postings · {s['api_cache']} cached Adzuna pages")
-        st.caption(f"Runs older than {config.RETENTION_DAYS or '∞'} days are removed automatically at startup.")
-        if st.button("Clear Adzuna cache", width="stretch"):
-            st.toast(f"Cleared {history.clear_api_cache()} cached pages")
-            st.rerun()
-        days = st.number_input("Delete runs older than (days)", min_value=1, max_value=365, value=config.RETENTION_DAYS or 30)
-        if st.button("Delete old runs", width="stretch"):
-            st.toast(f"Deleted {history.purge(int(days))} runs")
-            st.rerun()
-        if st.button("Compact database", width="stretch"):
-            history.vacuum()
-            st.toast("Database compacted")
-            st.rerun()
+    if config.ADMIN_MODE:
+        with st.expander("🗄️ Storage"):
+            s = history.stats()
+            st.caption(f"{s['size_mb']} MB · {s['runs']} runs · {s['job_postings']:,} postings · {s['api_cache']} cached Adzuna pages")
+            st.caption(f"Runs older than {config.RETENTION_DAYS or '∞'} days are removed automatically at startup.")
+            if st.button("Clear Adzuna cache", width="stretch"):
+                st.toast(f"Cleared {history.clear_api_cache()} cached pages")
+                st.rerun()
+            days = st.number_input("Delete runs older than (days)", min_value=1, max_value=365, value=config.RETENTION_DAYS or 30)
+            if st.button("Delete old runs", width="stretch"):
+                st.toast(f"Deleted {history.purge(int(days))} runs")
+                st.rerun()
+            if st.button("Compact database", width="stretch"):
+                history.vacuum()
+                st.toast("Database compacted")
+                st.rerun()
 
 st.markdown('<div class="app-title">🧭 Talent Market Scout</div>', unsafe_allow_html=True)
 st.caption("Live job-market intelligence from Adzuna postings for the hiring side: how competitive a role is, what to pay, what to ask for. "
@@ -557,7 +558,7 @@ with st.expander("Run notes & downloads"):
     js = json.dumps(brief, indent=2, ensure_ascii=False)
     st.download_button("Download brief.json", js, "brief.json", "application/json")
     st.download_button("Download brief.md", rec["markdown"], "brief.md", "text/markdown")
-    if st.button("Save as sample in samples/ folder"):
+    if config.ADMIN_MODE and st.button("Save as sample in samples/ folder"):
         slug = re.sub(r"[^a-z0-9]+", "-", f"{rec['input']['role']}-{rec['input']['location']}".lower()).strip("-")
         k = 1
         while (Path("samples") / f"{slug}-{k}").exists():

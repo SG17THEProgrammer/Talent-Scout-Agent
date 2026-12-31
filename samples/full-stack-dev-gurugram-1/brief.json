@@ -1,0 +1,2312 @@
+{
+  "role": "Full Stack Developer",
+  "location": "Gurugram (widened to all of India)",
+  "country": "India",
+  "summary": "Over the last 15 days, 657 job postings were analysed for this role across India. These postings represent 43% of the market activity observed in the last 7 days, with a median annual salary of 1,425,000 INR.",
+  "headline": {
+    "postings": 657,
+    "employers": 333,
+    "recent_7d_share": 0.438,
+    "window_days": 15,
+    "pay_n": 78,
+    "pay_disclosure_rate": 0.119,
+    "pay_median": 1425000.0,
+    "pay_p25": 800000.0,
+    "pay_p75": 2072500.0,
+    "pay_min": 24960.0,
+    "pay_max": 3750000.0,
+    "currency": "INR",
+    "market_total": 591,
+    "fetched": 1789,
+    "fetch_coverage": 1.0
+  },
+  "skills": [
+    {
+      "skill": "Java",
+      "postings": 151,
+      "share": 0.357
+    },
+    {
+      "skill": "cloud",
+      "postings": 130,
+      "share": 0.307
+    },
+    {
+      "skill": "Cloud",
+      "postings": 130,
+      "share": 0.307
+    },
+    {
+      "skill": "React",
+      "postings": 120,
+      "share": 0.284
+    },
+    {
+      "skill": "Net",
+      "postings": 69,
+      "share": 0.163
+    },
+    {
+      "skill": "NET",
+      "postings": 69,
+      "share": 0.163
+    },
+    {
+      "skill": "Spring Boot",
+      "postings": 60,
+      "share": 0.142
+    },
+    {
+      "skill": "Angular",
+      "postings": 59,
+      "share": 0.139
+    },
+    {
+      "skill": "AWS",
+      "postings": 49,
+      "share": 0.116
+    },
+    {
+      "skill": "Python",
+      "postings": 48,
+      "share": 0.113
+    }
+  ],
+  "experience": [
+    {
+      "band": "0-2 years",
+      "postings": 15,
+      "share": 0.091
+    },
+    {
+      "band": "3-5 years",
+      "postings": 73,
+      "share": 0.445
+    },
+    {
+      "band": "6+ years",
+      "postings": 76,
+      "share": 0.463
+    }
+  ],
+  "top_employers": [
+    {
+      "employer": "Accenture",
+      "postings": 47,
+      "share": 0.072
+    },
+    {
+      "employer": "IBM",
+      "postings": 20,
+      "share": 0.03
+    },
+    {
+      "employer": "Infosys Limited",
+      "postings": 20,
+      "share": 0.03
+    },
+    {
+      "employer": "Nike Inc.",
+      "postings": 17,
+      "share": 0.026
+    },
+    {
+      "employer": "Cisco",
+      "postings": 11,
+      "share": 0.017
+    },
+    {
+      "employer": "Citigroup",
+      "postings": 11,
+      "share": 0.017
+    },
+    {
+      "employer": "Genpact",
+      "postings": 10,
+      "share": 0.015
+    },
+    {
+      "employer": "VY SYSTEMS PRIVATE LIMITED",
+      "postings": 9,
+      "share": 0.014
+    },
+    {
+      "employer": "Weekday AI",
+      "postings": 8,
+      "share": 0.012
+    },
+    {
+      "employer": "JPMorganChase",
+      "postings": 8,
+      "share": 0.012
+    }
+  ],
+  "caveats": [
+    "Based on job ads only: candidate supply is not measured, so 'competition for talent' reflects employer demand, not how many candidates exist.",
+    "Adzuna provides only part of each ad's text, so skills and experience are minimums; many ads name none.",
+    "Only 12% of ads state pay; pay figures describe those ads only (site-estimated pay is excluded).",
+    "The search was broadened (see run notes); results may include nearby places or synonym titles.",
+    "287 postings have adjacent (closely related) titles and are included."
+  ],
+  "dropped_titles": [
+    {
+      "title": "Manager, Software Engineering, ITC",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Director - Head Application Development",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Core Infrastructure Engineer 2",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Full Stack Developer - Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Business Development Executive",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Course Counselor - EdTech Sales",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior AE Software Engineering",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Engineering Senior Manager - Payments Technology",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Engineering Senior Manager - Payments Architecture -MTS",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "IT Engineering Manager - Modern Engineering & Legacy Modernization",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior AI Engineer",
+      "count": 1,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Technical Lead (Voice AI)",
+      "count": 1,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Manager - TAX - National - TAX - GCR - Global Compliance & Reporting - Pune",
+      "count": 1,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Consultant - TAX - National - TAX - GCR - Global Compliance & Reporting - Pune",
+      "count": 1,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Technical Manager",
+      "count": 1,
+      "verdict": "unrelated"
+    }
+  ],
+  "insights": [
+    {
+      "finding": "657 unique relevant postings from the last 15 days (44% in the last 7 days) from 333 employers; 100% of Adzuna's matches were fetched.",
+      "confidence": "High",
+      "n_postings": 657,
+      "metric": "demand",
+      "evidence_ids": [
+        "6023683053",
+        "6020546275",
+        "6020546277",
+        "6020545325",
+        "6010078916",
+        "6020173275",
+        "6019872267",
+        "6010755951",
+        "6008605699",
+        "6019553506",
+        "6025234172",
+        "6025058743",
+        "6025056590",
+        "6025056663",
+        "6025056547",
+        "6025055789",
+        "6025055593",
+        "6024788235",
+        "6024788226",
+        "6024788224",
+        "6024788208",
+        "6024788132",
+        "6024726180",
+        "6024597083",
+        "6024590823",
+        "6024548460",
+        "6024548427",
+        "6024487384",
+        "6024479908",
+        "6024479903",
+        "6024476878",
+        "6024476862",
+        "6024476855",
+        "6024476858",
+        "6024476795",
+        "6024476812",
+        "6024476774",
+        "6024474564",
+        "6024474101",
+        "6024473705"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Accenture (47), IBM (20), Infosys Limited (20), Nike Inc. (17), Cisco (11) - together 18% of postings.",
+      "confidence": "High",
+      "n_postings": 115,
+      "metric": "top_employers",
+      "evidence_ids": [
+        "6022865521",
+        "6022859446",
+        "6021963722",
+        "6020993258",
+        "6020988282",
+        "6020984139",
+        "6020032908",
+        "6020031117",
+        "6020030956",
+        "6020030368",
+        "6020025433",
+        "6020021418",
+        "6018613297",
+        "6018594857",
+        "6018589262",
+        "6017338885",
+        "6017338564",
+        "6017338364",
+        "6016081883",
+        "6016081619",
+        "6016080992",
+        "6012646489",
+        "6012618334",
+        "6012617550",
+        "6011426772",
+        "6011424253",
+        "6011422504",
+        "6011416449",
+        "6011400108",
+        "6009946251",
+        "6008611057",
+        "6008596672",
+        "6008594374",
+        "6006954981",
+        "6006953151",
+        "6006952847",
+        "6006947345",
+        "6005263376",
+        "6005253686",
+        "6005252030"
+      ]
+    },
+    {
+      "finding": "12% of postings state pay (78 of 657).",
+      "confidence": "High",
+      "n_postings": 657,
+      "metric": "pay_disclosure",
+      "evidence_ids": [
+        "6010078916",
+        "6025055789",
+        "6025055593",
+        "6024726180",
+        "6024487384",
+        "6024479908",
+        "6024479903",
+        "6024417200",
+        "6024139456",
+        "6023683058",
+        "6023134907",
+        "6022780527",
+        "6022755184",
+        "6020812295",
+        "6020363634",
+        "6020363613",
+        "6019909762",
+        "6019909738",
+        "6019909733",
+        "6018706692",
+        "6018706652",
+        "6018706641",
+        "6018597809",
+        "6018358672",
+        "6017790473",
+        "6017409864",
+        "6017408851",
+        "6017170430",
+        "6017157075",
+        "6016975017",
+        "6016739333",
+        "6016553038",
+        "6016552894",
+        "6016552854",
+        "6016170814",
+        "6016170754",
+        "6012385930",
+        "6011849096",
+        "6011849174",
+        "6011216174"
+      ]
+    },
+    {
+      "finding": "Typical pay (middle 50%) is INR 800,000 - INR 2,072,500 per year, median INR 1,425,000; full spread INR 24,960 - INR 3,750,000; based on 78 postings that state pay (6 needed hourly/monthly conversion).",
+      "confidence": "Medium",
+      "n_postings": 78,
+      "metric": "pay",
+      "evidence_ids": [
+        "6010078916",
+        "6025055789",
+        "6025055593",
+        "6024726180",
+        "6024487384",
+        "6024479908",
+        "6024479903",
+        "6024417200",
+        "6024139456",
+        "6023683058",
+        "6023134907",
+        "6022780527",
+        "6022755184",
+        "6020812295",
+        "6020363634",
+        "6020363613",
+        "6019909762",
+        "6019909738",
+        "6019909733",
+        "6018706692",
+        "6018706652",
+        "6018706641",
+        "6018597809",
+        "6018358672",
+        "6017790473",
+        "6017409864",
+        "6017408851",
+        "6017170430",
+        "6017157075",
+        "6016975017",
+        "6016739333",
+        "6016553038",
+        "6016552894",
+        "6016552854",
+        "6016170814",
+        "6016170754",
+        "6012385930",
+        "6011849096",
+        "6011849174",
+        "6011216174"
+      ]
+    },
+    {
+      "finding": "Java is named in 151 of the 423 postings whose partial text names a skill (36%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 151,
+      "metric": "skill:Java",
+      "evidence_ids": [
+        "6020546277",
+        "6010078916",
+        "6024788132",
+        "6024487384",
+        "6024476862",
+        "6024476858",
+        "6024417200",
+        "6024139456",
+        "6023578153",
+        "6022865521",
+        "6022755184",
+        "6021986433",
+        "6021618331",
+        "6021616950",
+        "6021616958",
+        "6020984139",
+        "6020748101",
+        "6020747550",
+        "6020747814",
+        "6020747827",
+        "6020747555",
+        "6020747818",
+        "6020747453",
+        "6020546276",
+        "6020545398",
+        "6020545396",
+        "6020544124",
+        "6020543816",
+        "6020368119",
+        "6020185229",
+        "6020035086",
+        "6020032908",
+        "6020030956",
+        "6020028278",
+        "6020025433",
+        "6020023720",
+        "6020022446",
+        "6020021418",
+        "6020017035",
+        "6020015587"
+      ]
+    },
+    {
+      "finding": "cloud is named in 130 of the 423 postings whose partial text names a skill (31%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 130,
+      "metric": "skill:cloud",
+      "evidence_ids": [
+        "6020545325",
+        "6019553506",
+        "6025056590",
+        "6025056663",
+        "6025056547",
+        "6024788224",
+        "6024788208",
+        "6024597083",
+        "6024479903",
+        "6024417200",
+        "6023687254",
+        "6023578218",
+        "6022755184",
+        "6022242978",
+        "6022093188",
+        "6021963722",
+        "6021618049",
+        "6021618031",
+        "6020747814",
+        "6020545318",
+        "6020368119",
+        "6020368069",
+        "6020031234",
+        "6020030956",
+        "6020017035",
+        "6019872611",
+        "6019872675",
+        "6019872546",
+        "6019552278",
+        "6019330236",
+        "6019330238",
+        "6018755469",
+        "6018607052",
+        "6018595275",
+        "6018589262",
+        "6017995126",
+        "6017994642",
+        "6017994448",
+        "6017849088",
+        "6017849090"
+      ]
+    },
+    {
+      "finding": "Cloud is named in 130 of the 423 postings whose partial text names a skill (31%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 130,
+      "metric": "skill:Cloud",
+      "evidence_ids": [
+        "6020545325",
+        "6019553506",
+        "6025056590",
+        "6025056663",
+        "6025056547",
+        "6024788224",
+        "6024788208",
+        "6024597083",
+        "6024479903",
+        "6024417200",
+        "6023687254",
+        "6023578218",
+        "6022755184",
+        "6022242978",
+        "6022093188",
+        "6021963722",
+        "6021618049",
+        "6021618031",
+        "6020747814",
+        "6020545318",
+        "6020368119",
+        "6020368069",
+        "6020031234",
+        "6020030956",
+        "6020017035",
+        "6019872611",
+        "6019872675",
+        "6019872546",
+        "6019552278",
+        "6019330236",
+        "6019330238",
+        "6018755469",
+        "6018607052",
+        "6018595275",
+        "6018589262",
+        "6017995126",
+        "6017994642",
+        "6017994448",
+        "6017849088",
+        "6017849090"
+      ]
+    },
+    {
+      "finding": "React is named in 120 of the 423 postings whose partial text names a skill (28%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 120,
+      "metric": "skill:React",
+      "evidence_ids": [
+        "6025055593",
+        "6024597083",
+        "6024548427",
+        "6024487384",
+        "6023683058",
+        "6022755184",
+        "6021616958",
+        "6020984139",
+        "6020747814",
+        "6020747827",
+        "6020747555",
+        "6020747818",
+        "6020368119",
+        "6020368069",
+        "6020363613",
+        "6020032908",
+        "6020030368",
+        "6020025382",
+        "6020015587",
+        "6020011808",
+        "6019872318",
+        "6019553851",
+        "6019552278",
+        "6019551500",
+        "6019327986",
+        "6018706692",
+        "6018706652",
+        "6018607052",
+        "6018589262",
+        "6018314450",
+        "6017792108",
+        "6017792111",
+        "6017786004",
+        "6017416110",
+        "6017416141",
+        "6017408791",
+        "6016975017",
+        "6016739333",
+        "6016378596",
+        "6016378549"
+      ]
+    },
+    {
+      "finding": "Net is named in 69 of the 423 postings whose partial text names a skill (16%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 69,
+      "metric": "skill:Net",
+      "evidence_ids": [
+        "6020546275",
+        "6025058743",
+        "6025055593",
+        "6023683058",
+        "6022859446",
+        "6022853614",
+        "6021450437",
+        "6021128918",
+        "6020993258",
+        "6020988282",
+        "6020368069",
+        "6020032346",
+        "6020031117",
+        "6020030368",
+        "6020025382",
+        "6019909738",
+        "6019909733",
+        "6019872675",
+        "6019553851",
+        "6018706641",
+        "6018609172",
+        "6018594857",
+        "6018314450",
+        "6018300144",
+        "6017416138",
+        "6016975017",
+        "6016739333",
+        "6016621959",
+        "6016553038",
+        "6016552854",
+        "6016546644",
+        "6016081883",
+        "6012046360",
+        "6012046382",
+        "6012045528",
+        "6012045521",
+        "6011853930",
+        "6011421260",
+        "6011420368",
+        "6011409280"
+      ]
+    },
+    {
+      "finding": "Of 164 postings that state years of experience (25% of those read): 0-2 years 9%, 3-5 years 44%, 6+ years 46%.",
+      "confidence": "High",
+      "n_postings": 164,
+      "metric": "experience",
+      "evidence_ids": [
+        "6023683053",
+        "6024449461",
+        "6024175173",
+        "6023134907",
+        "6020993258",
+        "6020031117",
+        "6018358672",
+        "6017137734",
+        "6011849096",
+        "6008253427",
+        "6007701488",
+        "6007701489",
+        "6005808074",
+        "6009947896",
+        "6009134314",
+        "6025056547",
+        "6025055593",
+        "6024788132",
+        "6024548460",
+        "6024548427",
+        "6024487384",
+        "6024479908",
+        "6024139456",
+        "6023683058",
+        "6023578143",
+        "6022242978",
+        "6021986433",
+        "6021963722",
+        "6020984139",
+        "6020747814",
+        "6020543816",
+        "6020035086",
+        "6020032908",
+        "6020030956",
+        "6020011808",
+        "6019909733",
+        "6019872546",
+        "6018706652",
+        "6018541583",
+        "6018314572"
+      ]
+    },
+    {
+      "finding": "Among 68 postings that state a work mode: 44% on-site, 29% hybrid, 26% remote.",
+      "confidence": "Medium",
+      "n_postings": 68,
+      "metric": "work_mode",
+      "evidence_ids": [
+        "6008605699",
+        "6024487384",
+        "6021986433",
+        "6021617589",
+        "6021128918",
+        "6020545396",
+        "6020544271",
+        "6020363613",
+        "6018706652",
+        "6018541583",
+        "6016553038",
+        "6011853930",
+        "6011157724",
+        "6010763712",
+        "6007905023",
+        "6007905029",
+        "6007701837",
+        "6006591214",
+        "6004564393",
+        "6024788140",
+        "6021959731",
+        "6021836025",
+        "6020747279",
+        "6009134314",
+        "6007905027",
+        "6007905024",
+        "6006926859",
+        "6004571313",
+        "6025055594",
+        "6011216170",
+        "6024474564",
+        "6024139456",
+        "6023134907",
+        "6022242978",
+        "6021447652",
+        "6019327986",
+        "6018358672",
+        "6017821557",
+        "6011849096",
+        "6007905338"
+      ]
+    },
+    {
+      "finding": "93% of the 284 postings that state a level ask for senior/lead profiles (the other 372 state none, so this over-represents senior roles).",
+      "confidence": "High",
+      "n_postings": 284,
+      "metric": "seniority",
+      "evidence_ids": [
+        "6010755951",
+        "6024788235",
+        "6024474564",
+        "6024474101",
+        "6024417200",
+        "6023578218",
+        "6023578153",
+        "6023578143",
+        "6021986433",
+        "6021955117",
+        "6021617589",
+        "6021616958",
+        "6021129141",
+        "6020747814",
+        "6020747453",
+        "6020544124",
+        "6020032346",
+        "6020022446",
+        "6020015587",
+        "6019872675",
+        "6019872546",
+        "6019872758",
+        "6019872318",
+        "6019872076",
+        "6019553851",
+        "6019552278",
+        "6019551500",
+        "6019545419",
+        "6019327986",
+        "6018755469",
+        "6018609172",
+        "6018608233",
+        "6018607052",
+        "6018597809",
+        "6018593142",
+        "6018590936",
+        "6018588918",
+        "6018585323",
+        "6018541583",
+        "6018300144"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Full Stack Developer",
+    "salary_band": {
+      "low": 800000.0,
+      "high": 2072500.0,
+      "median": 1425000.0,
+      "currency": "INR",
+      "period": "year",
+      "based_on_postings": 78
+    },
+    "salary_note": "",
+    "experience_ask": "6+ years (asked in 46% of the 164 postings that state it)",
+    "sample_jd": "### Full Stack Developer\n**Location:** Gurugram (widened to all of India)\n\n**About the role**\nWe are seeking a versatile Full Stack Developer to build and maintain scalable web applications across the entire technology stack. You will collaborate with cross-functional teams to design high-quality software solutions that meet complex business requirements.\n\n**What you will do**\n- Develop robust server-side logic using Java, Spring Boot, and Python.\n- Create dynamic user interfaces with React and Angular for seamless client-side experiences.\n- Deploy and manage cloud-based infrastructure and services on AWS.\n- Optimize application performance and reliability through continuous testing and debugging.\n- Collaborate with designers and product managers to translate technical requirements into functional features.\n- Maintain clean, well-documented code that adheres to industry standards and best practices.\n\n**What we are looking for**\n- Experience: 6+ years\n- Skills: Java, React, Spring Boot, Angular, AWS, Python\n\n**Nice to have**\n- Experience with containerization tools like Docker and Kubernetes.\n- Familiarity with CI/CD pipelines and automated deployment strategies.\n- Understanding of database management and optimization techniques.\n\n**Compensation**\n- INR 800,000 - 2,072,500 per year (market range from 78 postings that state pay)\n\n_Sample only: review and adapt before publishing._",
+    "top_skills": [
+      "Java",
+      "React",
+      "Spring Boot",
+      "Angular",
+      "AWS",
+      "Python"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "High competition for talent is evidenced by the extremely high senior share and a significant percentage of postings requiring 6+ years of experience, indicating a scarce pool of qualified applicants.",
+    "drivers": [
+      {
+        "signal": "senior_share",
+        "value": 0.933
+      },
+      {
+        "signal": "exp_6plus_share",
+        "value": 0.463
+      },
+      {
+        "signal": "stale_share",
+        "value": 0.405
+      },
+      {
+        "signal": "avg_skills_per_posting",
+        "value": 4.13
+      }
+    ],
+    "caveats": [
+      "pay_disclosure_rate is low, making pay market assessments less reliable"
+    ],
+    "confidence": "Medium",
+    "confidence_reasons": [
+      "the search was widened to the whole country"
+    ],
+    "baseline_label": "Hard to fill",
+    "basis": "Based on job-posting evidence only (demand side). Candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "postings_found": 1789,
+    "postings_after_dedupe": 736,
+    "postings_relevant": 657,
+    "postings_analysed": 656,
+    "broaden_retries_used": 2,
+    "api_calls": 49,
+    "assumptions": [
+      "Assumed 'Full Stack Dev' means 'Full Stack Developer'",
+      "Defaulted to India country code as Gurugram is in India",
+      "Location 'Gurugram' returned 0 postings on Adzuna; used 'Gurgaon' instead.",
+      "Search broadened (retry 1): 3 title synonyms added, location widened to the region 'Haryana'; date window kept at 15 days (only 10 relevant postings).",
+      "Search broadened (retry 2): location widened to the whole country, date window kept at 15 days (only 10 relevant postings) - results may not be location-specific."
+    ],
+    "warnings": [],
+    "limitations": [
+      "Adzuna returns truncated descriptions, so skills and experience reflect the snippet, not the full ad.",
+      "Competition for talent uses demand-side evidence only; candidate supply is not measured.",
+      "Site-estimated (predicted) salaries are excluded from pay statistics.",
+      "Adzuna's free daily quota can truncate fetching; the brief is then labelled partial."
+    ],
+    "models_used": [
+      "gemini"
+    ],
+    "partial": false,
+    "coverage": 0.998
+  },
+  "sources": {
+    "6017994448": {
+      "title": "Cloud & AI Engineer",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6017994448?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:51:11Z"
+    },
+    "6019872758": {
+      "title": "AVP-Fullstack Developer- Risk Tech",
+      "company": "Jefferies",
+      "url": "https://www.adzuna.in/details/6019872758?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:29Z"
+    },
+    "6011416449": {
+      "title": "Packaged/SaaS App Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011416449?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:28:57Z"
+    },
+    "6020363613": {
+      "title": "Telecom NMS Full Stack Engineer – Python (Django/FastAPI), React, NETCONF/YANG",
+      "company": "Neev Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6020363613?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:57:59Z"
+    },
+    "6022242978": {
+      "title": "Full Stack AI Engineer (5 years)",
+      "company": "N Human Resources & Management Systems",
+      "url": "https://www.adzuna.in/details/6022242978?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T05:05:53Z"
+    },
+    "6020546276": {
+      "title": "Developer II (Full Stack Java)",
+      "company": "United Airlines",
+      "url": "https://www.adzuna.in/details/6020546276?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:49Z"
+    },
+    "6021617589": {
+      "title": "Senior Software Engineer, Full Stack",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6021617589?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:58:02Z"
+    },
+    "6025058743": {
+      "title": "Lead Developer (C#,.Net,Angular)",
+      "company": "Siemens Healthineers",
+      "url": "https://www.adzuna.in/details/6025058743?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:58:12Z"
+    },
+    "6018609172": {
+      "title": "Senior Software Engineer - Full Stack (C#, .Net, Azure)",
+      "company": "Q2 Software",
+      "url": "https://www.adzuna.in/details/6018609172?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:41:36Z"
+    },
+    "6018607052": {
+      "title": "Full Stack AI Engineer - eCommerce",
+      "company": "GE HealthCare",
+      "url": "https://www.adzuna.in/details/6018607052?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:39:33Z"
+    },
+    "6023134907": {
+      "title": "Software Developer",
+      "company": "WorkGraph",
+      "url": "https://www.adzuna.in/details/6023134907?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T09:56:29Z"
+    },
+    "6019872675": {
+      "title": "Sr. Software Developer (Full Stack)",
+      "company": "Emerson",
+      "url": "https://www.adzuna.in/details/6019872675?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:29Z"
+    },
+    "6012045528": {
+      "title": "Software Engr II",
+      "company": "Honeywell Technologies",
+      "url": "https://www.adzuna.in/details/6012045528?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:50:41Z"
+    },
+    "6019330236": {
+      "title": "Java GCP Angular",
+      "company": "LTM",
+      "url": "https://www.adzuna.in/details/6019330236?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:30:26Z"
+    },
+    "6019872076": {
+      "title": "Software Engineer - SDK Developer | C++, Networking, QoS (7 yrs)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6019872076?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:27Z"
+    },
+    "6017409864": {
+      "title": "Oracle OBDX Full stack developer",
+      "company": "Acesoft Labs India Pvt",
+      "url": "https://www.adzuna.in/details/6017409864?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:55:04Z"
+    },
+    "6019872611": {
+      "title": "Developer",
+      "company": "Sonata Software",
+      "url": "https://www.adzuna.in/details/6019872611?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:29Z"
+    },
+    "6020993258": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020993258?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:45:48Z"
+    },
+    "6005263376": {
+      "title": "Packaged/SaaS Application Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6005263376?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T22:24:41Z"
+    },
+    "6023578143": {
+      "title": "Senior Software Development Engineer - 5 years",
+      "company": "Techdome",
+      "url": "https://www.adzuna.in/details/6023578143?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:44Z"
+    },
+    "6023683053": {
+      "title": "Full stack developer",
+      "company": "vCommission",
+      "url": "https://www.adzuna.in/details/6023683053?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T21:06:40Z"
+    },
+    "6019872318": {
+      "title": "Senior Full Stack Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6019872318?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:28Z"
+    },
+    "6020545325": {
+      "title": "Application Developer-AWS Cloud Fullstack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6020545325?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:51:51Z"
+    },
+    "6024788208": {
+      "title": "Sr Software Engineer",
+      "company": "Providence India",
+      "url": "https://www.adzuna.in/details/6024788208?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6011409280": {
+      "title": "Software Engineer/ Full Stack(.Net/Angular/Azure)",
+      "company": "Dow Chemical",
+      "url": "https://www.adzuna.in/details/6011409280?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:23:18Z"
+    },
+    "6020363634": {
+      "title": "SAP Full-Stack Developer (ABAP, OData and BTP)",
+      "company": "Umanist Staffing LLC",
+      "url": "https://www.adzuna.in/details/6020363634?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:57:59Z"
+    },
+    "6017792111": {
+      "title": "Specialist - Software Engineering",
+      "company": "LTM",
+      "url": "https://www.adzuna.in/details/6017792111?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T09:52:44Z"
+    },
+    "6007701489": {
+      "title": "Senior Full Stack Engineer – Node.js & React (AE Engineer)",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6007701489?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:31:50Z"
+    },
+    "6011157724": {
+      "title": "Senior Al Engineer",
+      "company": "Cornerstone OnDemand",
+      "url": "https://www.adzuna.in/details/6011157724?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T18:27:50Z"
+    },
+    "6018588918": {
+      "title": "Senior Vice President, Full-Stack Engineer",
+      "company": "BNY",
+      "url": "https://www.adzuna.in/details/6018588918?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:26:00Z"
+    },
+    "6016552894": {
+      "title": "Senior Solution Architect",
+      "company": "Papigen",
+      "url": "https://www.adzuna.in/details/6016552894?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:03:24Z"
+    },
+    "6023687254": {
+      "title": "Senior Software Engineer - Full Stack",
+      "company": "Microsoft",
+      "url": "https://www.adzuna.in/details/6023687254?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T22:18:39Z"
+    },
+    "6008253427": {
+      "title": "Software Engineer-Java Full stack",
+      "company": "Netsmart India",
+      "url": "https://www.adzuna.in/details/6008253427?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:35Z"
+    },
+    "6018358672": {
+      "title": "Java Spring Boot Developer Intern (Unpaid)",
+      "company": "TheCodersHub",
+      "url": "https://www.adzuna.in/details/6018358672?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:53:44Z"
+    },
+    "6018597809": {
+      "title": "Senior Full Stack Engineer - Web & iOS",
+      "company": "AutoRABIT Holding",
+      "url": "https://www.adzuna.in/details/6018597809?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:34:24Z"
+    },
+    "6024597083": {
+      "title": "Full Stack Developer III (C#  Vue.Js/React.Js)",
+      "company": "Vonage",
+      "url": "https://www.adzuna.in/details/6024597083?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:38:02Z"
+    },
+    "6024476858": {
+      "title": "Developer IT - Java Full Stack",
+      "company": "Medline",
+      "url": "https://www.adzuna.in/details/6024476858?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:52Z"
+    },
+    "6022093188": {
+      "title": "Full Stack Developer – Python (AI/ML)",
+      "company": "Emerson",
+      "url": "https://www.adzuna.in/details/6022093188?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T02:29:43Z"
+    },
+    "6020032908": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020032908?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:34:54Z"
+    },
+    "6021986433": {
+      "title": "Senior Software Engineer, Full Stack",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6021986433?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:37:13Z"
+    },
+    "6024479903": {
+      "title": "Full Stack Developer",
+      "company": "Metron Security Private Limited",
+      "url": "https://www.adzuna.in/details/6024479903?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:50:41Z"
+    },
+    "6019909733": {
+      "title": "Dot Net Backend",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "url": "https://www.adzuna.in/details/6019909733?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:56:00Z"
+    },
+    "6017994642": {
+      "title": "Senior Software Engineer - Full Stack",
+      "company": "Microsoft Corporation",
+      "url": "https://www.adzuna.in/details/6017994642?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:51:26Z"
+    },
+    "6022780527": {
+      "title": "Full Stack Developer",
+      "company": "Avas Flowers",
+      "url": "https://www.adzuna.in/details/6022780527?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T18:56:47Z"
+    },
+    "6020011808": {
+      "title": "Python Full Stack Engineer - Professional",
+      "company": "Hexaware",
+      "url": "https://www.adzuna.in/details/6020011808?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:15:27Z"
+    },
+    "6017408791": {
+      "title": "Full Stack Developer (Node.js, React.js, Python, FastAPI)",
+      "company": "VDart Software Services Pvt. Ltd.",
+      "url": "https://www.adzuna.in/details/6017408791?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:51:16Z"
+    },
+    "6011421260": {
+      "title": "React Full Stack Engineer – .NET, AWS & CI/CD",
+      "company": "Synechron",
+      "url": "https://www.adzuna.in/details/6011421260?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:33:46Z"
+    },
+    "6008611057": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6008611057?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:33:30Z"
+    },
+    "6020747453": {
+      "title": "Senior Java Full Stack Developer",
+      "company": "Persistent Systems",
+      "url": "https://www.adzuna.in/details/6020747453?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6017849088": {
+      "title": "GenAI Engineer – Full Stack",
+      "company": "Evnek Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6017849088?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T10:31:18Z"
+    },
+    "6009947896": {
+      "title": "AGBG Full Stack Engineer Senior Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6009947896?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:14:23Z"
+    },
+    "6021959731": {
+      "title": "Senior Software Engineer",
+      "company": "India’s first online school",
+      "url": "https://www.adzuna.in/details/6021959731?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:23:51Z"
+    },
+    "6023683058": {
+      "title": "Full Stack Developer (React.js / ASP.NET) – Coimbatore",
+      "company": "Sisco Jobs",
+      "url": "https://www.adzuna.in/details/6023683058?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T21:06:43Z"
+    },
+    "6018589262": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018589262?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:26:27Z"
+    },
+    "6016621959": {
+      "title": "Senior Full-Stack Engineer (.NET  Vue)",
+      "company": "Vrinda International",
+      "url": "https://www.adzuna.in/details/6016621959?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:41:18Z"
+    },
+    "6022859446": {
+      "title": "Forward Deployed Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6022859446?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T22:36:23Z"
+    },
+    "6024474101": {
+      "title": "Tracxn - Senior Business Applications Engineer",
+      "company": "Tracxn",
+      "url": "https://www.adzuna.in/details/6024474101?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:09Z"
+    },
+    "6011400108": {
+      "title": "AI Native Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011400108?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:13:20Z"
+    },
+    "6004571313": {
+      "title": "Technical Specialist / Technical Lead (AI/ML, Python, Java & Devops)",
+      "company": "Aurumdata Solutions India Private Limited",
+      "url": "https://www.adzuna.in/details/6004571313?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T09:49:43Z"
+    },
+    "6017416110": {
+      "title": "Senior Software Developer",
+      "company": "nCircle Tech Pvt. Ltd.",
+      "url": "https://www.adzuna.in/details/6017416110?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T01:12:34Z"
+    },
+    "6020173275": {
+      "title": "Growth Engineer (Full stack)",
+      "company": "ixigo",
+      "url": "https://www.adzuna.in/details/6020173275?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T01:34:50Z"
+    },
+    "6020017035": {
+      "title": "Java Cloud Native Lead",
+      "company": "Hexaware",
+      "url": "https://www.adzuna.in/details/6020017035?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:22:15Z"
+    },
+    "6025234172": {
+      "title": "AI Product Engineer (AI-enabled full-stack engineer)",
+      "company": "Zones, LLC",
+      "url": "https://www.adzuna.in/details/6025234172?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:57:10Z"
+    },
+    "6018706692": {
+      "title": "Full Stack Development - Java and React - Incentive Management",
+      "company": "Acesoft Labs India Pvt",
+      "url": "https://www.adzuna.in/details/6018706692?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:34Z"
+    },
+    "6004564393": {
+      "title": "Full-Stack Developer",
+      "company": "Deservely Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6004564393?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T09:47:59Z"
+    },
+    "6008594374": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6008594374?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:20:11Z"
+    },
+    "6021450437": {
+      "title": "DX S2R_Full Stack Developer -Intershop/AWS Lambdas/Node.js/TypeScript/.Net/Salsify/PIM_FY27Q4",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6021450437?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T10:00:23Z"
+    },
+    "6021955117": {
+      "title": "Senior Software Engineer",
+      "company": "Thales",
+      "url": "https://www.adzuna.in/details/6021955117?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:19:02Z"
+    },
+    "6006952847": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6006952847?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:36:14Z"
+    },
+    "6020545396": {
+      "title": "Full Stack Developer",
+      "company": "Insight Global",
+      "url": "https://www.adzuna.in/details/6020545396?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:51:54Z"
+    },
+    "6024590823": {
+      "title": "Full stack Tech Lead 4C",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6024590823?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:28:21Z"
+    },
+    "6018314450": {
+      "title": "Full Stack Developer (.Net  React)",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6018314450?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:20Z"
+    },
+    "6011422504": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011422504?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:34:47Z"
+    },
+    "6024788224": {
+      "title": "Software Engineer 3, Enterprise Advanced",
+      "company": "MongoDB",
+      "url": "https://www.adzuna.in/details/6024788224?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6009134314": {
+      "title": "Software Engineer – Full Stack (Python / React)",
+      "company": "SAM Manpower and Career Services LLP",
+      "url": "https://www.adzuna.in/details/6009134314?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T09:51:57Z"
+    },
+    "6019552278": {
+      "title": "Full Stack AI Engineer - eCommerce",
+      "company": "GE HealthCare",
+      "url": "https://www.adzuna.in/details/6019552278?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:50:44Z"
+    },
+    "6020747814": {
+      "title": "Senior Java Full Stack Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6020747814?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6018613297": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018613297?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:46:13Z"
+    },
+    "6012646489": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6012646489?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:47:19Z"
+    },
+    "6017790473": {
+      "title": "Solution Architect / Technical Lead (Level III)",
+      "company": "Valam Solutions",
+      "url": "https://www.adzuna.in/details/6017790473?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T09:51:53Z"
+    },
+    "6018608233": {
+      "title": "Full Stack Senior Software Developer",
+      "company": "OSTTRA",
+      "url": "https://www.adzuna.in/details/6018608233?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:39Z"
+    },
+    "6019545419": {
+      "title": "Senior Developer",
+      "company": "CIBC India",
+      "url": "https://www.adzuna.in/details/6019545419?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:47:29Z"
+    },
+    "6020544124": {
+      "title": "Fullstack Java Developer- Vice President",
+      "company": "Citigroup",
+      "url": "https://www.adzuna.in/details/6020544124?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:31Z"
+    },
+    "6011424253": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011424253?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:37:01Z"
+    },
+    "6024479908": {
+      "title": "Full Stack Developer",
+      "company": "Gemba Concepts",
+      "url": "https://www.adzuna.in/details/6024479908?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:50:42Z"
+    },
+    "6020022446": {
+      "title": "Senior Developer - Java Full Stack Development",
+      "company": "Micron",
+      "url": "https://www.adzuna.in/details/6020022446?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:27:21Z"
+    },
+    "6016378596": {
+      "title": "Senior Full Stack Engineer - Java, React & AWS",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6016378596?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T05:21:30Z"
+    },
+    "6007701488": {
+      "title": "Senior Full Stack Engineer – Node.js & React (AE Engineer)",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6007701488?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:31:50Z"
+    },
+    "6016975017": {
+      "title": "Dot net fullstack developer",
+      "company": "Clann Staffing",
+      "url": "https://www.adzuna.in/details/6016975017?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T16:07:09Z"
+    },
+    "6020545318": {
+      "title": "Application Developer-AWS Cloud FullStack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6020545318?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:51:51Z"
+    },
+    "6017338885": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6017338885?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:50:14Z"
+    },
+    "6020031117": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020031117?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:34:02Z"
+    },
+    "6023578218": {
+      "title": "Technical Lead",
+      "company": "Indigrators",
+      "url": "https://www.adzuna.in/details/6023578218?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:45Z"
+    },
+    "6018541583": {
+      "title": "Fullstack Developer",
+      "company": "Cloudester Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6018541583?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T21:03:58Z"
+    },
+    "6024476862": {
+      "title": "Sr Developer Java Full Stack",
+      "company": "Medline",
+      "url": "https://www.adzuna.in/details/6024476862?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:52Z"
+    },
+    "6022865521": {
+      "title": "AI Native Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6022865521?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T22:41:14Z"
+    },
+    "6010763712": {
+      "title": "Software Engineer/ Full Stack(.Net/Angular/Azure)",
+      "company": "Dow",
+      "url": "https://www.adzuna.in/details/6010763712?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:48:58Z"
+    },
+    "6017416141": {
+      "title": "Enterprise Architect (Node, Nest, React, Next & Flutter)",
+      "company": "Inclusive Hiring By Marching Sheep",
+      "url": "https://www.adzuna.in/details/6017416141?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T01:12:34Z"
+    },
+    "6025055594": {
+      "title": "Senior Full Stack | Onsite",
+      "company": "SimForge",
+      "url": "https://www.adzuna.in/details/6025055594?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:06Z"
+    },
+    "6021963722": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6021963722?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:28:16Z"
+    },
+    "6020747550": {
+      "title": "Java Full Stack Developer",
+      "company": "Persistent Systems",
+      "url": "https://www.adzuna.in/details/6020747550?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6006591214": {
+      "title": "Full Stack Engineer (Enterprise Systems & AI)",
+      "company": "NeoGenCode Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6006591214?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T19:40:48Z"
+    },
+    "6011853930": {
+      "title": "Senior Full Stack .NET Developer (.NET  React)",
+      "company": "rapsys tech solutions",
+      "url": "https://www.adzuna.in/details/6011853930?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T09:52:11Z"
+    },
+    "6019872267": {
+      "title": "Growth Engineer (Full stack)",
+      "company": "ixigo",
+      "url": "https://www.adzuna.in/details/6019872267?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:28Z"
+    },
+    "6008596672": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6008596672?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:21:38Z"
+    },
+    "6019909762": {
+      "title": "Lead-Fullstack Developer(PythonNextjs)",
+      "company": "Appiness Interactive",
+      "url": "https://www.adzuna.in/details/6019909762?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:56:01Z"
+    },
+    "6017995126": {
+      "title": "Software Engineer II,ITC",
+      "company": "Nike",
+      "url": "https://www.adzuna.in/details/6017995126?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:51:32Z"
+    },
+    "6012617550": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6012617550?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:23:25Z"
+    },
+    "6020025382": {
+      "title": "Software Engineer III",
+      "company": "Pearson",
+      "url": "https://www.adzuna.in/details/6020025382?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:30:47Z"
+    },
+    "6005808074": {
+      "title": "AI Product Engineer – Generative AI, LLMs & Full Stack Development",
+      "company": "Mepa2z Llp",
+      "url": "https://www.adzuna.in/details/6005808074?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T09:48:41Z"
+    },
+    "6024548427": {
+      "title": "Fullstack Developer",
+      "company": "Aura Technologies",
+      "url": "https://www.adzuna.in/details/6024548427?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T19:56:04Z"
+    },
+    "6018755469": {
+      "title": "Senior Software Developer",
+      "company": "Ford Motor Company",
+      "url": "https://www.adzuna.in/details/6018755469?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T02:03:03Z"
+    },
+    "6019909738": {
+      "title": "Dot Net Full Stack Developer",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "url": "https://www.adzuna.in/details/6019909738?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:56:00Z"
+    },
+    "6018314572": {
+      "title": "Tech Lead",
+      "company": "Rempact",
+      "url": "https://www.adzuna.in/details/6018314572?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:21Z"
+    },
+    "6019330238": {
+      "title": "Java GCP Angular",
+      "company": "LTM",
+      "url": "https://www.adzuna.in/details/6019330238?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:30:26Z"
+    },
+    "6006926859": {
+      "title": "Senior Staff Software Development Engineer, Fullstack - Cricinfo",
+      "company": "JioStar",
+      "url": "https://www.adzuna.in/details/6006926859?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:17:47Z"
+    },
+    "6010078916": {
+      "title": "Java Full Stack Developer",
+      "company": "Happiest Resume",
+      "url": "https://www.adzuna.in/details/6010078916?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T00:53:43Z"
+    },
+    "6017849090": {
+      "title": "Full Stack Developer (Python)",
+      "company": "Vrinda International",
+      "url": "https://www.adzuna.in/details/6017849090?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T10:31:18Z"
+    },
+    "6019553851": {
+      "title": "Software Engineer III",
+      "company": "Pearson",
+      "url": "https://www.adzuna.in/details/6019553851?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:52:05Z"
+    },
+    "6016081619": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6016081619?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T22:39:26Z"
+    },
+    "6020023720": {
+      "title": "Lead Software Engineer- Java Fullstack Developer",
+      "company": "Wells Fargo Bank",
+      "url": "https://www.adzuna.in/details/6020023720?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:29:10Z"
+    },
+    "6020015587": {
+      "title": "Sr. Java Full Stack Developer",
+      "company": "Synechron",
+      "url": "https://www.adzuna.in/details/6020015587?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:20:36Z"
+    },
+    "6024788235": {
+      "title": "Senior Software Engineer, CX",
+      "company": "EngRadar",
+      "url": "https://www.adzuna.in/details/6024788235?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6018594857": {
+      "title": "Forward Deployed Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6018594857?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:31:49Z"
+    },
+    "6016546644": {
+      "title": "2027INH - Full Stack Web Developer(ASP.NET,C#)",
+      "company": "ExxonMobil",
+      "url": "https://www.adzuna.in/details/6016546644?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:01:43Z"
+    },
+    "6024449461": {
+      "title": "Fullstack Developer",
+      "company": "EdRoy Consigliere",
+      "url": "https://www.adzuna.in/details/6024449461?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T17:07:37Z"
+    },
+    "6020988282": {
+      "title": "AI Native Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020988282?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:41:19Z"
+    },
+    "6018593142": {
+      "title": "Sr. Backend Engineer 4B",
+      "company": "Genpact",
+      "url": "https://www.adzuna.in/details/6018593142?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:30:06Z"
+    },
+    "6024473705": {
+      "title": "The Core Engineering - KYC Model Eng - Associate - Hyderabad",
+      "company": "Goldman Sachs",
+      "url": "https://www.adzuna.in/details/6024473705?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6024476812": {
+      "title": "Senior iOS Engineer, Kivi",
+      "company": "Sarvam",
+      "url": "https://www.adzuna.in/details/6024476812?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:51Z"
+    },
+    "6008605699": {
+      "title": "Full Stack Engineer- Onsite Gurgaon",
+      "company": "Careerflow.ai",
+      "url": "https://www.adzuna.in/details/6008605699?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:27:49Z"
+    },
+    "6017786004": {
+      "title": "Senior Full Stack Engineers",
+      "company": "ValueMentor",
+      "url": "https://www.adzuna.in/details/6017786004?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T09:50:11Z"
+    },
+    "6009946251": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6009946251?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:14:01Z"
+    },
+    "6024726180": {
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6024726180?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T00:34:48Z"
+    },
+    "6018590936": {
+      "title": "Senior Software Engineer",
+      "company": "Q2 Software",
+      "url": "https://www.adzuna.in/details/6018590936?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:27:40Z"
+    },
+    "6021447652": {
+      "title": "Full Stack Lead",
+      "company": "Deservely Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6021447652?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T09:59:30Z"
+    },
+    "6020748101": {
+      "title": "Lead Java Developer",
+      "company": "Decathlon",
+      "url": "https://www.adzuna.in/details/6020748101?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:50Z"
+    },
+    "6024788226": {
+      "title": "Full Stack Developer",
+      "company": "Thales",
+      "url": "https://www.adzuna.in/details/6024788226?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6020545398": {
+      "title": "Full Stack Java Developer - INTL India",
+      "company": "Insight Global",
+      "url": "https://www.adzuna.in/details/6020545398?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:51:54Z"
+    },
+    "6025055593": {
+      "title": "Junior Full Stack Developer",
+      "company": "Eazy",
+      "url": "https://www.adzuna.in/details/6025055593?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:06Z"
+    },
+    "6020747555": {
+      "title": "Senior Developer Full-Stack (Java/React)",
+      "company": "Equisoft",
+      "url": "https://www.adzuna.in/details/6020747555?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6012046360": {
+      "title": "Full Stack Modernization Engineer (.NET, React & Cloud)",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6012046360?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:51:01Z"
+    },
+    "6020544271": {
+      "title": "Software Engineer (SAP ABAP/ SAP Fiori/UI5)",
+      "company": "Dow",
+      "url": "https://www.adzuna.in/details/6020544271?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:46Z"
+    },
+    "6012046382": {
+      "title": "Full Stack Modernization Engineer (.NET, React & Cloud)",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6012046382?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:51:01Z"
+    },
+    "6024487384": {
+      "title": "Java FullStack",
+      "company": "Nasugroupcom",
+      "url": "https://www.adzuna.in/details/6024487384?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:55:49Z"
+    },
+    "6021129141": {
+      "title": "Senior Software Engineer",
+      "company": "Persistent Systems",
+      "url": "https://www.adzuna.in/details/6021129141?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T02:29:09Z"
+    },
+    "6018300144": {
+      "title": "Senior .NET Developer",
+      "company": "WalkingTree Technologies",
+      "url": "https://www.adzuna.in/details/6018300144?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:07:16Z"
+    },
+    "6016552854": {
+      "title": "Senior Full Stack Developer (Angular Micro Frontend  .NET Core)",
+      "company": "Papigen",
+      "url": "https://www.adzuna.in/details/6016552854?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:03:23Z"
+    },
+    "6011849174": {
+      "title": "Senior Full Stack Developer",
+      "company": "Optiminastic Infomedia Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6011849174?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T09:50:54Z"
+    },
+    "6023578153": {
+      "title": "Power Programmer STG - Senior Technologist- Java Full Stack (Q3-FY-26)",
+      "company": "Infosys",
+      "url": "https://www.adzuna.in/details/6023578153?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:44Z"
+    },
+    "6024474564": {
+      "title": "Senior Software Engineer - Remote",
+      "company": "Med-Metrix",
+      "url": "https://www.adzuna.in/details/6024474564?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:59Z"
+    },
+    "6007905023": {
+      "title": "AI Full Stack Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6007905023?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:35Z"
+    },
+    "6016378549": {
+      "title": "Senior Full Stack Engineer - Java, React & AWS",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6016378549?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T05:21:29Z"
+    },
+    "6012045521": {
+      "title": "Cloud Developer II",
+      "company": "Honeywell Technologies",
+      "url": "https://www.adzuna.in/details/6012045521?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:50:41Z"
+    },
+    "6020546275": {
+      "title": "Developer I (Full Stack .Net)",
+      "company": "United Airlines",
+      "url": "https://www.adzuna.in/details/6020546275?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:49Z"
+    },
+    "6016170754": {
+      "title": "Software Engineer (IV) - Premium Engineer III",
+      "company": "Tekwissen India",
+      "url": "https://www.adzuna.in/details/6016170754?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T00:35:29Z"
+    },
+    "6024175173": {
+      "title": "Senior MERN Stack Developer",
+      "company": "HireCorrecto",
+      "url": "https://www.adzuna.in/details/6024175173?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T10:35:14Z"
+    },
+    "6012385930": {
+      "title": "Java Developer",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "url": "https://www.adzuna.in/details/6012385930?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T18:52:33Z"
+    },
+    "6020035086": {
+      "title": "Web Engineer II",
+      "company": "Arrow",
+      "url": "https://www.adzuna.in/details/6020035086?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:37:09Z"
+    },
+    "6016081883": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6016081883?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T22:39:49Z"
+    },
+    "6025056547": {
+      "title": "AI Application Engineer",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6025056547?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:21Z"
+    },
+    "6021836025": {
+      "title": "Full Stack Software Engineer",
+      "company": "Surpluss",
+      "url": "https://www.adzuna.in/details/6021836025?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T18:27:08Z"
+    },
+    "6021618049": {
+      "title": "Quality Engineer-FullStack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6021618049?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:58:53Z"
+    },
+    "6018706652": {
+      "title": "Java Full Stack Development-9-Bengaluru",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6018706652?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:31Z"
+    },
+    "6024476774": {
+      "title": "Full Stack Developer (Fresher)",
+      "company": "MailerMen",
+      "url": "https://www.adzuna.in/details/6024476774?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:50Z"
+    },
+    "6018595275": {
+      "title": "Software Engineer III - Java Fullstack with Cloud, Insurance",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/6018595275?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:32:07Z"
+    },
+    "6017792108": {
+      "title": "Specialist - Software Engineering",
+      "company": "LTM",
+      "url": "https://www.adzuna.in/details/6017792108?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T09:52:44Z"
+    },
+    "6007905024": {
+      "title": "Forward Deployed Full Stack Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6007905024?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:35Z"
+    },
+    "6019327986": {
+      "title": "Senior Full Stack Developer",
+      "company": "YourFriendlyhr",
+      "url": "https://www.adzuna.in/details/6019327986?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:29:16Z"
+    },
+    "6018585323": {
+      "title": "Sr. Lead Software Engineer (12 years) - ROR - 12005",
+      "company": "Coupa Software",
+      "url": "https://www.adzuna.in/details/6018585323?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:23:05Z"
+    },
+    "6016739333": {
+      "title": "Senior .NET Full Stack Developer",
+      "company": "Boolean Staffing Recruitment Solutions Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6016739333?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T12:42:22Z"
+    },
+    "6020984139": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020984139?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:38:44Z"
+    },
+    "6024476795": {
+      "title": "Software Specialist",
+      "company": "PTC",
+      "url": "https://www.adzuna.in/details/6024476795?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:51Z"
+    },
+    "6007701837": {
+      "title": "Senior Full Stack .NET Developer (.NET  React)",
+      "company": "Tap Growth ai",
+      "url": "https://www.adzuna.in/details/6007701837?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:32:00Z"
+    },
+    "6020031234": {
+      "title": "Staff Software Engineer",
+      "company": "Candescent",
+      "url": "https://www.adzuna.in/details/6020031234?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:34:07Z"
+    },
+    "6024476878": {
+      "title": "IRIS - Senior Full Stack Software Engineer",
+      "company": "IRIS Business Services Limited",
+      "url": "https://www.adzuna.in/details/6024476878?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:53Z"
+    },
+    "6006954981": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6006954981?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:38:33Z"
+    },
+    "6020747818": {
+      "title": "Java Tech Lead",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6020747818?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6021618031": {
+      "title": "Quality Engineer-FullStack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6021618031?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:58:53Z"
+    },
+    "6021618331": {
+      "title": "Technology Consultant - Java Full Stack Developer",
+      "company": "NTT America, Inc.",
+      "url": "https://www.adzuna.in/details/6021618331?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:59:22Z"
+    },
+    "6024139456": {
+      "title": "Engineering Lead (Laravel, PHP) & Java)",
+      "company": "Krwizard",
+      "url": "https://www.adzuna.in/details/6024139456?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T09:55:34Z"
+    },
+    "6016553038": {
+      "title": "Sr. ASP.NET Core Developer (Contract-based)",
+      "company": "Alight Consultants Private Limited",
+      "url": "https://www.adzuna.in/details/6016553038?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T10:03:24Z"
+    },
+    "6020368119": {
+      "title": "Java Fullstack Developer",
+      "company": "creospan private limited",
+      "url": "https://www.adzuna.in/details/6020368119?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:24Z"
+    },
+    "6020546277": {
+      "title": "Developer II (Full Stack Java)",
+      "company": "United Airlines",
+      "url": "https://www.adzuna.in/details/6020546277?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:49Z"
+    },
+    "6020030956": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020030956?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:56Z"
+    },
+    "6025056663": {
+      "title": "AI Application Engineer",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6025056663?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:22Z"
+    },
+    "6024476855": {
+      "title": "STAFF, SOFTWARE ENGINEER, Health & Wellness Engineering",
+      "company": "Walmart Global Tech India",
+      "url": "https://www.adzuna.in/details/6024476855?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:52Z"
+    },
+    "6024788140": {
+      "title": "Lead Software Engineer",
+      "company": "LeadSquared",
+      "url": "https://www.adzuna.in/details/6024788140?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:14Z"
+    },
+    "6007905029": {
+      "title": "AI Full Stack Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6007905029?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:35Z"
+    },
+    "6010755951": {
+      "title": "Staff Engineer - Full Stack",
+      "company": "REA",
+      "url": "https://www.adzuna.in/details/6010755951?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:46:13Z"
+    },
+    "6007905027": {
+      "title": "Forward Deployed Full Stack Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6007905027?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:35Z"
+    },
+    "6017170430": {
+      "title": "MERN Stack Developer",
+      "company": "Euphoric Thought Technologies",
+      "url": "https://www.adzuna.in/details/6017170430?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T19:01:40Z"
+    },
+    "6016080992": {
+      "title": "AGBG Full Stack Engineer Senior Analyst",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6016080992?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T22:38:13Z"
+    },
+    "6020812295": {
+      "title": "Founding Engineer (Tech Lead) - Full Stack  AI",
+      "company": "Vps Global",
+      "url": "https://www.adzuna.in/details/6020812295?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:54:12Z"
+    },
+    "6024788132": {
+      "title": "Java Full Stack Developer - AWS",
+      "company": "Infosys",
+      "url": "https://www.adzuna.in/details/6024788132?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:14Z"
+    },
+    "6011216174": {
+      "title": "Senior Full Stack Developer (Java  React/Angular)",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "url": "https://www.adzuna.in/details/6011216174?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T18:51:42Z"
+    },
+    "6020368069": {
+      "title": ".NET Full Stack Lead – .NET Core & Microservices",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6020368069?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:23Z"
+    },
+    "6017157075": {
+      "title": "Senior Engineer (Java)",
+      "company": "BotFriday AI",
+      "url": "https://www.adzuna.in/details/6017157075?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:55:26Z"
+    },
+    "6019872546": {
+      "title": "Senior Full Stack Developer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6019872546?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:29Z"
+    },
+    "6007905338": {
+      "title": "Senior Programmer Analyst (AI Solutions)",
+      "company": "Valmont Industries, Inc.",
+      "url": "https://www.adzuna.in/details/6007905338?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:56Z"
+    },
+    "6018706641": {
+      "title": ".Net Full Stack Development",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6018706641?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:31Z"
+    },
+    "6024417200": {
+      "title": "Java Full Stack Developer",
+      "company": "Clann Staffing",
+      "url": "https://www.adzuna.in/details/6024417200?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T16:17:54Z"
+    },
+    "6020185229": {
+      "title": "Java  Angular Full Stack (learn Camunda)",
+      "company": "Zensar Technologies",
+      "url": "https://www.adzuna.in/details/6020185229?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T02:28:22Z"
+    },
+    "6005252030": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6005252030?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T22:11:57Z"
+    },
+    "6020747279": {
+      "title": "Senior Software Engineer",
+      "company": "21K School",
+      "url": "https://www.adzuna.in/details/6020747279?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6017338364": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6017338364?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:48:59Z"
+    },
+    "6025056590": {
+      "title": "Applied AI Specialist-Cloud FullStack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6025056590?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:22Z"
+    },
+    "6020025433": {
+      "title": "AI Native Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020025433?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:30:51Z"
+    },
+    "6017821557": {
+      "title": "Forward Deployed Engineer – Creative AI (100% Remote)",
+      "company": "Allshore Talent",
+      "url": "https://www.adzuna.in/details/6017821557?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T10:11:09Z"
+    },
+    "6021128918": {
+      "title": ".NET Full Stack Developer [Backend] [Work from Office - Coimbatore] Hot",
+      "company": "AES Technologies India Pvt Limited",
+      "url": "https://www.adzuna.in/details/6021128918?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T02:29:07Z"
+    },
+    "6012618334": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6012618334?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:25:21Z"
+    },
+    "6020030368": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020030368?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:47Z"
+    },
+    "6024548460": {
+      "title": "Founding Engineering Lead",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6024548460?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T19:56:05Z"
+    },
+    "6011426772": {
+      "title": "Custom Software Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6011426772?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:39:09Z"
+    },
+    "6011420368": {
+      "title": "Software Engr II",
+      "company": "Honeywell",
+      "url": "https://www.adzuna.in/details/6011420368?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:32:38Z"
+    },
+    "6019553506": {
+      "title": "Application Developer-Cloud FullStack",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6019553506?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:51:22Z"
+    },
+    "6016170814": {
+      "title": "Full Stack Developer || Pan India || Hybrid",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6016170814?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T00:35:32Z"
+    },
+    "6011849096": {
+      "title": "Full-stack app developer (EdTech, Part-time, Equity Only)",
+      "company": "PD Consulting",
+      "url": "https://www.adzuna.in/details/6011849096?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T09:50:54Z"
+    },
+    "6020543816": {
+      "title": "Web Engineer II",
+      "company": "Arrow Electronics",
+      "url": "https://www.adzuna.in/details/6020543816?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:07Z"
+    },
+    "6020747827": {
+      "title": "Java Tech Lead",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6020747827?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:49Z"
+    },
+    "6005253686": {
+      "title": "Forward Deployed Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6005253686?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-15T22:13:46Z"
+    },
+    "6021616958": {
+      "title": "Senior Java React HTML Full Stack Developer - Assistant Vice President",
+      "company": "Citigroup",
+      "url": "https://www.adzuna.in/details/6021616958?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:29Z"
+    },
+    "6011216170": {
+      "title": "Fullstack AI Engineer",
+      "company": "Codemind Staffing Solutions",
+      "url": "https://www.adzuna.in/details/6011216170?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T18:51:42Z"
+    },
+    "6025055789": {
+      "title": "Full Stack Laravel Developer – SaaS Product Development",
+      "company": "BrainyBuzz Digital",
+      "url": "https://www.adzuna.in/details/6025055789?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T09:57:08Z"
+    },
+    "6017416138": {
+      "title": "Trainee - Full Stack .Net Developer",
+      "company": "Sectona",
+      "url": "https://www.adzuna.in/details/6017416138?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T01:12:34Z"
+    },
+    "6017408851": {
+      "title": "Full Stack Developer with Python and Alteryx",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6017408851?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:51:22Z"
+    },
+    "6020021418": {
+      "title": "Forward Deployed Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6020021418?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:26:27Z"
+    },
+    "6022853614": {
+      "title": ".NET Developer",
+      "company": "Applied Information Sciences",
+      "url": "https://www.adzuna.in/details/6022853614?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T22:29:42Z"
+    },
+    "6021616950": {
+      "title": "Java Full stack Developer",
+      "company": "Citigroup",
+      "url": "https://www.adzuna.in/details/6021616950?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:29Z"
+    },
+    "6020032346": {
+      "title": "Senior Full Stack .NET developer",
+      "company": "Applied Information Sciences",
+      "url": "https://www.adzuna.in/details/6020032346?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:34:39Z"
+    },
+    "6006953151": {
+      "title": "LLM Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6006953151?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:36:31Z"
+    },
+    "6020028278": {
+      "title": "Lead Software Engineer - Java Full stack Developer",
+      "company": "Wells Fargo Bank",
+      "url": "https://www.adzuna.in/details/6020028278?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:32:54Z"
+    },
+    "6017137734": {
+      "title": "Laravel  Vue Developer",
+      "company": "Skysphere Infosoft LLP",
+      "url": "https://www.adzuna.in/details/6017137734?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:34:48Z"
+    },
+    "6019551500": {
+      "title": "Java React Senior Developer - Vice President",
+      "company": "Citigroup",
+      "url": "https://www.adzuna.in/details/6019551500?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:50:22Z"
+    },
+    "6017338564": {
+      "title": "Custom Software Engineering Lead",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6017338564?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:49:33Z"
+    },
+    "6022755184": {
+      "title": "Senior Software Engineer",
+      "company": "People Impact",
+      "url": "https://www.adzuna.in/details/6022755184?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T18:27:21Z"
+    },
+    "6006947345": {
+      "title": "Full Stack Engineer",
+      "company": "Accenture",
+      "url": "https://www.adzuna.in/details/6006947345?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:30:46Z"
+    }
+  },
+  "attribution": "Job data: The Adzuna API (https://www.adzuna.com)"
+}
