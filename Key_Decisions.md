@@ -40,7 +40,7 @@ flowchart LR
 | Outlook | "Hiring outlook / difficulty" | **Competition for talent**, judged by the LLM from a signal panel; rules only flag | We only see demand, so we must not claim difficulty |
 | Brief | Insights table first | **Answer first**; trace and evidence collapsed | Reader gets the answer in seconds |
 | Storage | Per-page JSON files plus per-run copies of every posting | One SQLite file, each posting stored once, retention cleanup | Clean, small, easy to manage |
-| Admin tools | Visible to everyone | Behind `ADMIN_MODE` (local only) | Public app must not expose delete or storage |
+| Admin tools | Visible to everyone | Public app do not expose delete or storage |
 
 ---
 
@@ -254,7 +254,7 @@ flowchart LR
 flowchart LR
     A["Answer first"] --> B["Verdict, headline cards, charts, recommendations, caveats"]
     A --> C["Collapsed: confidence, insights, dropped titles, trace, evidence, notes"]
-    D["ADMIN_MODE"] -- "local .env" --> E["Storage, delete, save sample"]
+    D["ADMIN CONTROLS"] -- "local .env" --> E["Storage, delete, save sample"]
     D -- "deployed" --> F["Visitor view only"]
 ```
 
@@ -265,7 +265,7 @@ flowchart LR
 | 11.3 | Plain progress ("Reading postings 120 of 569") | Reassures during long runs | Silent spinner | None |
 | 11.4 | Times in **IST first, UTC underneath** | The audience is in India | UTC only | Two lines per card |
 | 11.5 | No run id in the UI | It means nothing to a reader | Show ids | None |
-| 11.6 | Admin tools (storage panel, delete, save sample) behind `ADMIN_MODE`, off by default | A public app must not expose them; Cloud never sets it | Hide with a hidden URL | One extra flag; a stale shell variable can override `.env` (documented) |
+| 11.6 | Admin tools (storage panel, delete, save sample), off by default | A public app do not expose them; Cloud never sets it | Hide with a hidden URL | One extra flag; a stale shell variable can override `.env` (documented) |
 | 11.7 | Streamlit Community Cloud | Free, simple, matches the assessment | Custom hosting | Ephemeral disk; shared history |
 | 11.8 | Keys only in `.env` / Secrets | Never committed | Config files | None |
 
