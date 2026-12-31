@@ -1,0 +1,2781 @@
+{
+  "role": "Software Engineer",
+  "location": "Bangalore",
+  "country": "India",
+  "summary": "Over the past 15 days, 1,107 job postings were analysed from 385 employers. The median pay is 1,125,000 INR, with 38% of positions posted in the last 7 days.",
+  "headline": {
+    "postings": 1107,
+    "employers": 385,
+    "recent_7d_share": 0.381,
+    "window_days": 15,
+    "pay_n": 46,
+    "pay_disclosure_rate": 0.042,
+    "pay_median": 1125000.0,
+    "pay_p25": 999992.0,
+    "pay_p75": 1987500.0,
+    "pay_min": 100000.0,
+    "pay_max": 3500000.0,
+    "currency": "INR",
+    "market_total": 1088,
+    "fetched": 2088,
+    "fetch_coverage": 1.0
+  },
+  "skills": [
+    {
+      "skill": "AI",
+      "postings": 105,
+      "share": 0.176
+    },
+    {
+      "skill": "Java",
+      "postings": 68,
+      "share": 0.114
+    },
+    {
+      "skill": "Python",
+      "postings": 52,
+      "share": 0.087
+    },
+    {
+      "skill": "Machine Learning",
+      "postings": 49,
+      "share": 0.082
+    },
+    {
+      "skill": "APIs",
+      "postings": 44,
+      "share": 0.074
+    },
+    {
+      "skill": "AWS",
+      "postings": 38,
+      "share": 0.064
+    },
+    {
+      "skill": "SAP",
+      "postings": 38,
+      "share": 0.064
+    },
+    {
+      "skill": "C++",
+      "postings": 37,
+      "share": 0.062
+    },
+    {
+      "skill": "React",
+      "postings": 34,
+      "share": 0.057
+    },
+    {
+      "skill": "Net",
+      "postings": 34,
+      "share": 0.057
+    }
+  ],
+  "experience": [
+    {
+      "band": "0-2 years",
+      "postings": 21,
+      "share": 0.127
+    },
+    {
+      "band": "3-5 years",
+      "postings": 73,
+      "share": 0.442
+    },
+    {
+      "band": "6+ years",
+      "postings": 71,
+      "share": 0.43
+    }
+  ],
+  "top_employers": [
+    {
+      "employer": "Cisco",
+      "postings": 49,
+      "share": 0.044
+    },
+    {
+      "employer": "Amazon",
+      "postings": 47,
+      "share": 0.042
+    },
+    {
+      "employer": "Oracle",
+      "postings": 45,
+      "share": 0.041
+    },
+    {
+      "employer": "Google",
+      "postings": 31,
+      "share": 0.028
+    },
+    {
+      "employer": "ADCI - Karnataka",
+      "postings": 29,
+      "share": 0.026
+    },
+    {
+      "employer": "IBM",
+      "postings": 23,
+      "share": 0.021
+    },
+    {
+      "employer": "Kyndryl",
+      "postings": 21,
+      "share": 0.019
+    },
+    {
+      "employer": "SAP",
+      "postings": 19,
+      "share": 0.017
+    },
+    {
+      "employer": "Weekday AI",
+      "postings": 17,
+      "share": 0.015
+    },
+    {
+      "employer": "GE HealthCare",
+      "postings": 16,
+      "share": 0.014
+    }
+  ],
+  "caveats": [
+    "Based on job ads only: candidate supply is not measured, so 'competition for talent' reflects employer demand, not how many candidates exist.",
+    "Adzuna provides only part of each ad's text, so skills and experience are minimums; many ads name none.",
+    "Only 4% of ads state pay; pay figures describe those ads only (site-estimated pay is excluded).",
+    "286 postings have adjacent (closely related) titles and are included."
+  ],
+  "dropped_titles": [
+    {
+      "title": "Engineering Manager",
+      "count": 6,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Specialist Project Management",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Manager, Core Infrastructure Engineering",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Manager, Software Engineering",
+      "count": 3,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Associate Manager - Systems Engineering (Hybrid)",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Project Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Engineering Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Development Manager, RBS - Tech",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Manager, Technical Consulting - Claudeforce / AIForce",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Principal Engineering Manager - Site Reliability Platforms",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Engineering Leader",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Technical Program Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Sr Advanced Project Engr",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Senior Product Manager",
+      "count": 2,
+      "verdict": "unrelated"
+    },
+    {
+      "title": "Software Development Manager III, Cross Border Tech",
+      "count": 2,
+      "verdict": "unrelated"
+    }
+  ],
+  "insights": [
+    {
+      "finding": "1107 unique relevant postings from the last 15 days (38% in the last 7 days) from 385 employers; 100% of Adzuna's matches were fetched.",
+      "confidence": "High",
+      "n_postings": 1107,
+      "metric": "demand",
+      "evidence_ids": [
+        "6026247618",
+        "6026247553",
+        "6026247556",
+        "6026247550",
+        "6026247316",
+        "6026230457",
+        "6026064293",
+        "6026064323",
+        "6026064241",
+        "6026064258",
+        "6025898075",
+        "6025897998",
+        "6025898059",
+        "6025898046",
+        "6025897937",
+        "6025897944",
+        "6025897939",
+        "6025864771",
+        "6025834900",
+        "6025803426",
+        "6025803435",
+        "6025802906",
+        "6025802105",
+        "6025802030",
+        "6025801856",
+        "6025801849",
+        "6025800969",
+        "6025800553",
+        "6025800119",
+        "6025799624",
+        "6025797844",
+        "6025796666",
+        "6025796182",
+        "6025795714",
+        "6025794461",
+        "6025792551",
+        "6025792486",
+        "6025791413",
+        "6025784281",
+        "6025782462"
+      ]
+    },
+    {
+      "finding": "Top hiring employers: Cisco (49), Amazon (47), Oracle (45), Google (31), ADCI - Karnataka (29) - together 18% of postings.",
+      "confidence": "High",
+      "n_postings": 201,
+      "metric": "top_employers",
+      "evidence_ids": [
+        "6025797844",
+        "6024600791",
+        "6024589686",
+        "6024473715",
+        "6022859945",
+        "6021616911",
+        "6021616893",
+        "6021616888",
+        "6020982880",
+        "6020979938",
+        "6020969638",
+        "6020544060",
+        "6020544045",
+        "6020544032",
+        "6020544021",
+        "6020029817",
+        "6020026752",
+        "6020018324",
+        "6019872076",
+        "6019551422",
+        "6019551423",
+        "6018607832",
+        "6018607641",
+        "6012044120",
+        "6011410683",
+        "6011409077",
+        "6010763022",
+        "6010763019",
+        "6009958904",
+        "6009949992",
+        "6009334181",
+        "6009334183",
+        "6009334182",
+        "6009334152",
+        "6008615158",
+        "6008605293",
+        "6008603189",
+        "6008582114",
+        "6007902124",
+        "6007902109"
+      ]
+    },
+    {
+      "finding": "4% of postings state pay (46 of 1107).",
+      "confidence": "High",
+      "n_postings": 1107,
+      "metric": "pay_disclosure",
+      "evidence_ids": [
+        "6025782462",
+        "6025653557",
+        "6024726180",
+        "6024726179",
+        "6024479908",
+        "6024139241",
+        "6023460360",
+        "6020191915",
+        "6020191914",
+        "6020154423",
+        "6020154434",
+        "6019822430",
+        "6019822431",
+        "6019822429",
+        "6019327800",
+        "6019247470",
+        "6018706693",
+        "6018706643",
+        "6018706644",
+        "6018706641",
+        "6017408862",
+        "6016378567",
+        "6016378569",
+        "6015927513",
+        "6015927503",
+        "6015867746",
+        "6011846738",
+        "6009872178",
+        "6009872167",
+        "6009872184",
+        "6009719281",
+        "6006591376",
+        "6006591223",
+        "6006591210",
+        "6006410778",
+        "6025801696",
+        "6019909762",
+        "6017409872",
+        "6017408851",
+        "6017170430"
+      ]
+    },
+    {
+      "finding": "Typical pay (middle 50%) is INR 999,992 - INR 1,987,500 per year, median INR 1,125,000; full spread INR 100,000 - INR 3,500,000; based on 46 postings that state pay (1 needed hourly/monthly conversion).",
+      "confidence": "Medium",
+      "n_postings": 46,
+      "metric": "pay",
+      "evidence_ids": [
+        "6025782462",
+        "6025653557",
+        "6024726180",
+        "6024726179",
+        "6024479908",
+        "6024139241",
+        "6023460360",
+        "6020191915",
+        "6020191914",
+        "6020154423",
+        "6020154434",
+        "6019822430",
+        "6019822431",
+        "6019822429",
+        "6019327800",
+        "6019247470",
+        "6018706693",
+        "6018706643",
+        "6018706644",
+        "6018706641",
+        "6017408862",
+        "6016378567",
+        "6016378569",
+        "6015927513",
+        "6015927503",
+        "6015867746",
+        "6011846738",
+        "6009872178",
+        "6009872167",
+        "6009872184",
+        "6009719281",
+        "6006591376",
+        "6006591223",
+        "6006591210",
+        "6006410778",
+        "6025801696",
+        "6019909762",
+        "6017409872",
+        "6017408851",
+        "6017170430"
+      ]
+    },
+    {
+      "finding": "AI is named in 105 of the 596 postings whose partial text names a skill (18%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 105,
+      "metric": "skill:AI",
+      "evidence_ids": [
+        "6025898059",
+        "6025897939",
+        "6025864771",
+        "6025803435",
+        "6025801849",
+        "6025800969",
+        "6025796666",
+        "6025794461",
+        "6025782462",
+        "6025637068",
+        "6025630756",
+        "6025630785",
+        "6024476806",
+        "6024474117",
+        "6024473697",
+        "6024313875",
+        "6023806011",
+        "6023287092",
+        "6022977574",
+        "6022755866",
+        "6022578134",
+        "6022432970",
+        "6020545479",
+        "6020544060",
+        "6020368088",
+        "6020185212",
+        "6020185066",
+        "6020016902",
+        "6020013381",
+        "6019872136",
+        "6019871990",
+        "6018582324",
+        "6018314297",
+        "6017998614",
+        "6017463637",
+        "6017463685",
+        "6017338819",
+        "6017332843",
+        "6017332376",
+        "6017331166"
+      ]
+    },
+    {
+      "finding": "Java is named in 68 of the 596 postings whose partial text names a skill (11%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 68,
+      "metric": "skill:Java",
+      "evidence_ids": [
+        "6026064293",
+        "6026064258",
+        "6025834900",
+        "6025802030",
+        "6025797844",
+        "6025631082",
+        "6024773003",
+        "6024597690",
+        "6024587463",
+        "6024474117",
+        "6024473681",
+        "6024473782",
+        "6023806011",
+        "6023578175",
+        "6021699051",
+        "6021618851",
+        "6020747453",
+        "6020546276",
+        "6020185212",
+        "6020016902",
+        "6019872136",
+        "6019553978",
+        "6019553917",
+        "6018755334",
+        "6018608654",
+        "6018594618",
+        "6017988804",
+        "6017338837",
+        "6017334066",
+        "6017137674",
+        "6016378544",
+        "6012630095",
+        "6012047008",
+        "6012046364",
+        "6011853934",
+        "6011425870",
+        "6011412859",
+        "6011156155",
+        "6011155748",
+        "6010940063"
+      ]
+    },
+    {
+      "finding": "Python is named in 52 of the 596 postings whose partial text names a skill (9%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 52,
+      "metric": "skill:Python",
+      "evidence_ids": [
+        "6026064323",
+        "6025803426",
+        "6025630785",
+        "6024597690",
+        "6024139241",
+        "6022093173",
+        "6021836093",
+        "6021836057",
+        "6020987246",
+        "6020545479",
+        "6020544060",
+        "6020544032",
+        "6020029817",
+        "6020026752",
+        "6018604346",
+        "6017998614",
+        "6017849088",
+        "6017707850",
+        "6017334066",
+        "6011416147",
+        "6010765108",
+        "6010763022",
+        "6009958904",
+        "6009334181",
+        "6009127515",
+        "6008760097",
+        "6008760175",
+        "6008605293",
+        "6008600696",
+        "6008600623",
+        "6008589520",
+        "6008253726",
+        "6008253316",
+        "6007902109",
+        "6006954492",
+        "6006952676",
+        "6006950955",
+        "6006007102",
+        "6006006846",
+        "6006005027"
+      ]
+    },
+    {
+      "finding": "Machine Learning is named in 49 of the 596 postings whose partial text names a skill (8%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 49,
+      "metric": "skill:Machine Learning",
+      "evidence_ids": [
+        "6025898059",
+        "6025803426",
+        "6025803435",
+        "6025233471",
+        "6024473715",
+        "6021836093",
+        "6020363712",
+        "6020029102",
+        "6020019306",
+        "6017993509",
+        "6017992919",
+        "6017332843",
+        "6017137742",
+        "6017133274",
+        "6012649178",
+        "6011846738",
+        "6010765108",
+        "6010765105",
+        "6009950833",
+        "6009335293",
+        "6009333870",
+        "6009127515",
+        "6008760175",
+        "6008605251",
+        "6008603401",
+        "6008595733",
+        "6008594656",
+        "6008590873",
+        "6008589268",
+        "6008326134",
+        "6008248590",
+        "6008033496",
+        "6007905260",
+        "6007904297",
+        "6006954832",
+        "6006820472",
+        "6006334450",
+        "6006007096",
+        "6025233691",
+        "6019553783"
+      ]
+    },
+    {
+      "finding": "APIs is named in 44 of the 596 postings whose partial text names a skill (7%); Adzuna's text is truncated, so real demand is likely higher.",
+      "confidence": "High",
+      "n_postings": 44,
+      "metric": "skill:APIs",
+      "evidence_ids": [
+        "6026064323",
+        "6026064241",
+        "6026064258",
+        "6025898075",
+        "6022242978",
+        "6021618640",
+        "6021616911",
+        "6021616893",
+        "6021128993",
+        "6020979938",
+        "6020969638",
+        "6020815265",
+        "6020815262",
+        "6020815263",
+        "6020545479",
+        "6018706693",
+        "6017998614",
+        "6017993970",
+        "6017849088",
+        "6017317241",
+        "6017137674",
+        "6012047008",
+        "6012045528",
+        "6011853934",
+        "6011426871",
+        "6011425870",
+        "6011420368",
+        "6011155748",
+        "6010765108",
+        "6009335825",
+        "6009334152",
+        "6009325528",
+        "6008760175",
+        "6008613952",
+        "6008603189",
+        "6008253427",
+        "6006950531",
+        "6006925299",
+        "6025785960",
+        "6021617569"
+      ]
+    },
+    {
+      "finding": "Of 165 postings that state years of experience (15% of those read): 0-2 years 13%, 3-5 years 44%, 6+ years 43%.",
+      "confidence": "High",
+      "n_postings": 165,
+      "metric": "experience",
+      "evidence_ids": [
+        "6025637083",
+        "6025631003",
+        "6025630898",
+        "6021129069",
+        "6020992866",
+        "6020747261",
+        "6017790323",
+        "6015867746",
+        "6012047008",
+        "6011425870",
+        "6009335213",
+        "6008603832",
+        "6008326214",
+        "6008253427",
+        "6007701491",
+        "6007701489",
+        "6006591210",
+        "6024449455",
+        "6019330218",
+        "6010590389",
+        "6009652277",
+        "6025864771",
+        "6025802906",
+        "6025797844",
+        "6025642060",
+        "6025630945",
+        "6025630934",
+        "6024788140",
+        "6024788173",
+        "6024479908",
+        "6024473832",
+        "6024473836",
+        "6023806121",
+        "6023578306",
+        "6023578175",
+        "6023287092",
+        "6022242978",
+        "6021959731",
+        "6021836057",
+        "6021699051"
+      ]
+    },
+    {
+      "finding": "Among 94 postings that state a work mode: 36% on-site, 60% hybrid, 4% remote.",
+      "confidence": "Medium",
+      "n_postings": 94,
+      "metric": "work_mode",
+      "evidence_ids": [
+        "6025897998",
+        "6025631410",
+        "6025233109",
+        "6024788215",
+        "6024788140",
+        "6024473782",
+        "6023581999",
+        "6021959731",
+        "6020747279",
+        "6020747261",
+        "6020029464",
+        "6020024671",
+        "6020019306",
+        "6018585940",
+        "6017333920",
+        "6017316531",
+        "6017137688",
+        "6010765095",
+        "6008253444",
+        "6007905028",
+        "6007904417",
+        "6006956018",
+        "6006954492",
+        "6006952676",
+        "6006929191",
+        "6006927691",
+        "6006004599",
+        "6024588917",
+        "6012640107",
+        "6010765091",
+        "6009652277",
+        "6008614705",
+        "6008608900",
+        "6007903207",
+        "6025864771",
+        "6025801849",
+        "6025630785",
+        "6025234012",
+        "6024598836",
+        "6024139241"
+      ]
+    },
+    {
+      "finding": "90% of the 518 postings that state a level ask for senior/lead profiles (the other 589 state none, so this over-represents senior roles).",
+      "confidence": "High",
+      "n_postings": 518,
+      "metric": "seniority",
+      "evidence_ids": [
+        "6026247618",
+        "6026064293",
+        "6025898046",
+        "6025897937",
+        "6025897939",
+        "6025834900",
+        "6025803426",
+        "6025802906",
+        "6025802105",
+        "6025800969",
+        "6025800553",
+        "6025795714",
+        "6025794461",
+        "6025792551",
+        "6025653557",
+        "6025637068",
+        "6025631082",
+        "6025630841",
+        "6025630756",
+        "6025233106",
+        "6025233109",
+        "6025233081",
+        "6024793655",
+        "6024788215",
+        "6024788140",
+        "6024788105",
+        "6024788065",
+        "6024773003",
+        "6024589686",
+        "6024476806",
+        "6024474117",
+        "6024474101",
+        "6024474051",
+        "6024473865",
+        "6024473645",
+        "6024305614",
+        "6024139241",
+        "6023806041",
+        "6023806011",
+        "6023693979"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "low": 999992.0,
+      "high": 1987500.0,
+      "median": 1125000.0,
+      "currency": "INR",
+      "period": "year",
+      "based_on_postings": 46
+    },
+    "salary_note": "",
+    "experience_ask": "3-5 years (asked in 44% of the 165 postings that state it)",
+    "sample_jd": "### Software Engineer\n**Location:** Bangalore\n\n**About the role**\nWe are seeking a versatile Software Engineer to design and implement scalable applications within our core technology stack. You will collaborate with cross-functional teams to integrate artificial intelligence models and cloud-native services into high-performance backend systems.\n\n**What you will do**\n- Develop robust server-side applications using Java and Python.\n- Build and maintain scalable APIs to support feature-rich service integrations.\n- Deploy machine learning models within cloud environments hosted on AWS.\n- Optimize existing codebases to improve system efficiency and reliability.\n- Collaborate with data scientists to transition predictive models into production environments.\n- Troubleshoot complex architectural issues to ensure seamless application performance.\n\n**What we are looking for**\n- Experience: 3-5 years\n- Skills: AI, Java, Python, Machine Learning, APIs, AWS\n\n**Nice to have**\n- Experience with containerization tools like Docker or Kubernetes.\n- Knowledge of distributed systems design patterns.\n- Familiarity with automated testing frameworks.\n\n**Compensation**\n- INR 999,992 - 1,987,500 per year (market range from 46 postings that state pay)\n\n_Sample only: review and adapt before publishing._",
+    "top_skills": [
+      "AI",
+      "Java",
+      "Python",
+      "Machine Learning",
+      "APIs",
+      "AWS"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "High demand is indicated by a very large volume of distinct employers alongside an extremely high senior share and a significant percentage of postings requiring 6+ years of experience, suggesting scarcity of experienced talent.",
+    "drivers": [
+      {
+        "signal": "posting_count",
+        "value": 1107.0
+      },
+      {
+        "signal": "distinct_employers",
+        "value": 385.0
+      },
+      {
+        "signal": "senior_share",
+        "value": 0.898
+      },
+      {
+        "signal": "exp_6plus_share",
+        "value": 0.43
+      }
+    ],
+    "caveats": [
+      "pay_known_n is relatively low compared to total volume",
+      "pay_disclosure_rate is very low"
+    ],
+    "confidence": "High",
+    "confidence_reasons": [],
+    "baseline_label": "Hard to fill",
+    "basis": "Based on job-posting evidence only (demand side). Candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "postings_found": 2088,
+    "postings_after_dedupe": 1403,
+    "postings_relevant": 1107,
+    "postings_analysed": 1107,
+    "broaden_retries_used": 0,
+    "api_calls": 45,
+    "assumptions": [
+      "Assumed 'Fresher' implies junior-level seniority.",
+      "Search plan edited by the user: title variants -> ['Software Engineer', 'Software Developer', 'Junior Software Developer', 'Software Engineer Trainee']."
+    ],
+    "warnings": [],
+    "limitations": [
+      "Adzuna returns truncated descriptions, so skills and experience reflect the snippet, not the full ad.",
+      "Competition for talent uses demand-side evidence only; candidate supply is not measured.",
+      "Site-estimated (predicted) salaries are excluded from pay statistics.",
+      "Adzuna's free daily quota can truncate fetching; the brief is then labelled partial."
+    ],
+    "models_used": [
+      "gemini"
+    ],
+    "partial": false,
+    "coverage": 1.0
+  },
+  "sources": {
+    "6026247556": {
+      "title": "Software Development Engineer 1",
+      "company": "IQVIA",
+      "url": "https://www.adzuna.in/details/6026247556?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:56:11Z"
+    },
+    "6026230457": {
+      "title": "Engineer Software Testing",
+      "company": "Magna International, Inc",
+      "url": "https://www.adzuna.in/details/6026230457?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:38:46Z"
+    },
+    "6012630095": {
+      "title": "Software Development Engineer",
+      "company": "Modaxo",
+      "url": "https://www.adzuna.in/details/6012630095?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:35:09Z"
+    },
+    "6025233471": {
+      "title": "Artificial Intelligence and Machine Learning Specialist",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6025233471?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:55:17Z"
+    },
+    "6019327800": {
+      "title": "Project Lead / Technical Lead (30)",
+      "company": "Mitr HR Private Limited",
+      "url": "https://www.adzuna.in/details/6019327800?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:29:14Z"
+    },
+    "6025792551": {
+      "title": "Software Engineer / Senior Software Engineer",
+      "company": "Deliver",
+      "url": "https://www.adzuna.in/details/6025792551?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:27:43Z"
+    },
+    "6015867746": {
+      "title": "Computer Vision Engineer",
+      "company": "Inferigence Quotient",
+      "url": "https://www.adzuna.in/details/6015867746?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T18:47:33Z"
+    },
+    "6012649178": {
+      "title": "Enterprise Architect (Adobe Experience Manager)",
+      "company": "Adobe",
+      "url": "https://www.adzuna.in/details/6012649178?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:48:33Z"
+    },
+    "6026064258": {
+      "title": "Java Fullstack",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6026064258?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T10:01:16Z"
+    },
+    "6006005027": {
+      "title": "Software Engineer - Python Expert, API Frameworks, RAG, Gen AI, Devops, Frontend Frameworks (5 Years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6006005027?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:46:32Z"
+    },
+    "6025637068": {
+      "title": "Senior Software Development Engineer",
+      "company": "Razorpay",
+      "url": "https://www.adzuna.in/details/6025637068?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:35:33Z"
+    },
+    "6010765095": {
+      "title": "Software Engineer",
+      "company": "SanDisk",
+      "url": "https://www.adzuna.in/details/6010765095?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:50:43Z"
+    },
+    "6011410683": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6011410683?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:24:08Z"
+    },
+    "6018314297": {
+      "title": "Senior AI Engineer/Tech Lead",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6018314297?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T18:26:19Z"
+    },
+    "6006927691": {
+      "title": "Senior Staff Software Engineer, Google Cloud",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6006927691?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:18:18Z"
+    },
+    "6024473681": {
+      "title": "Module Lead - Java Job",
+      "company": "YASH Technologies",
+      "url": "https://www.adzuna.in/details/6024473681?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6006950955": {
+      "title": "Software Engineer | Python Automation Testing, L2/L3 Protocols | 4-8 years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6006950955?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:34:34Z"
+    },
+    "6017331166": {
+      "title": "Senior Platform Software Engineer, DriveAV - Autonomous Vehicles",
+      "company": "NVIDIA",
+      "url": "https://www.adzuna.in/details/6017331166?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:37:36Z"
+    },
+    "6018585940": {
+      "title": "Networking Software Engineer – Data Plane",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6018585940?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:23:17Z"
+    },
+    "6019551423": {
+      "title": "Software Development Test Engineer (switching, wireless, and routing platforms, SD-WAN, security, L2/L3 | 8-12 years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6019551423?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:50:15Z"
+    },
+    "6021616888": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6021616888?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:20Z"
+    },
+    "6011155748": {
+      "title": "Senior Software Engineer",
+      "company": "GeekyAnts",
+      "url": "https://www.adzuna.in/details/6011155748?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T18:26:55Z"
+    },
+    "6010763019": {
+      "title": "Software Engineer- IS-IS, BGP, SR and MPLS- CCIE- 8  Years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6010763019?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:48:39Z"
+    },
+    "6010765105": {
+      "title": "Senior Machine Learning Engineering Specialist, SAP Concur",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6010765105?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:50:44Z"
+    },
+    "6016378567": {
+      "title": "Senior Software Engineer (SSE) – Jaggaer",
+      "company": "Vrinda International",
+      "url": "https://www.adzuna.in/details/6016378567?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T05:21:29Z"
+    },
+    "6020191914": {
+      "title": "Principal Software Engineer - DBA Consultant",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6020191914?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T03:04:55Z"
+    },
+    "6008589520": {
+      "title": "Senior / Lead QA Automation Engineer | Python & AI",
+      "company": "Fractal",
+      "url": "https://www.adzuna.in/details/6008589520?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:15:41Z"
+    },
+    "6018607641": {
+      "title": "Software Engineer (5-8 years | CASB & DLP)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6018607641?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:08Z"
+    },
+    "6008603832": {
+      "title": "Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6008603832?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:26:06Z"
+    },
+    "6018706643": {
+      "title": "Software Engineering - Application Support Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6018706643?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:31Z"
+    },
+    "6011425870": {
+      "title": "Core Infrastructure Engineer 2",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6011425870?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:38:38Z"
+    },
+    "6017988804": {
+      "title": "Java Full Stack Developer",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6017988804?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:44:23Z"
+    },
+    "6025797844": {
+      "title": "Software Engineer – Java & Network Management or Networking from 4 Years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6025797844?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:34:01Z"
+    },
+    "6024479908": {
+      "title": "Full Stack Developer",
+      "company": "Gemba Concepts",
+      "url": "https://www.adzuna.in/details/6024479908?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:50:42Z"
+    },
+    "6006004599": {
+      "title": "SDE I Intern, Amazon University Talent Acquisition",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6006004599?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:46:03Z"
+    },
+    "6025630945": {
+      "title": "Semiconductor ATE Test Program Developer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025630945?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:11Z"
+    },
+    "6024473645": {
+      "title": "Senior Software Engineer",
+      "company": "Ericsson",
+      "url": "https://www.adzuna.in/details/6024473645?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:05Z"
+    },
+    "6025794461": {
+      "title": "Sr Software Engineer II",
+      "company": "Couchbase",
+      "url": "https://www.adzuna.in/details/6025794461?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:29:41Z"
+    },
+    "6020747261": {
+      "title": "Software Engineer",
+      "company": "21K School",
+      "url": "https://www.adzuna.in/details/6020747261?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6025834900": {
+      "title": "Senior Java Engineer",
+      "company": "GeekSoft Consulting",
+      "url": "https://www.adzuna.in/details/6025834900?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T23:09:31Z"
+    },
+    "6023581999": {
+      "title": "Lead Software Engineer",
+      "company": "Edmingle",
+      "url": "https://www.adzuna.in/details/6023581999?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:34:13Z"
+    },
+    "6025897944": {
+      "title": "Advanced Engineer – Audio Software Testing",
+      "company": "HARMAN India",
+      "url": "https://www.adzuna.in/details/6025897944?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:52Z"
+    },
+    "6025796666": {
+      "title": "Forward Deployed Engineer",
+      "company": "WizCommerce",
+      "url": "https://www.adzuna.in/details/6025796666?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:32:50Z"
+    },
+    "6008760097": {
+      "title": "Member Technical Staff II",
+      "company": "The Nielsen Company",
+      "url": "https://www.adzuna.in/details/6008760097?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T01:26:43Z"
+    },
+    "6025630785": {
+      "title": "Python Backend Engineer",
+      "company": "Paribus AI",
+      "url": "https://www.adzuna.in/details/6025630785?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:10Z"
+    },
+    "6021616893": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6021616893?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:21Z"
+    },
+    "6024597690": {
+      "title": "Lead Software Engineer - Java/Python, AI/ML",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/6024597690?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:38:54Z"
+    },
+    "6020019306": {
+      "title": "Senior Software Engineer, Search Intelligence",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6020019306?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:23:34Z"
+    },
+    "6010765108": {
+      "title": "Machine Learning Engineering Specialist",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6010765108?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:50:44Z"
+    },
+    "6020747453": {
+      "title": "Senior Java Full Stack Developer",
+      "company": "Persistent Systems",
+      "url": "https://www.adzuna.in/details/6020747453?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6006820472": {
+      "title": "Computational Designer",
+      "company": "Slate Technologies",
+      "url": "https://www.adzuna.in/details/6006820472?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T21:32:18Z"
+    },
+    "6008600623": {
+      "title": "Staff Software Engineer, Infrastructure, Google Cloud",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6008600623?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:23:50Z"
+    },
+    "6009334182": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009334182?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:47Z"
+    },
+    "6024788105": {
+      "title": "Senior Technical Lead",
+      "company": "Juniper Square",
+      "url": "https://www.adzuna.in/details/6024788105?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:13Z"
+    },
+    "6025630934": {
+      "title": "Device Driver IP Validation Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025630934?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:11Z"
+    },
+    "6021618851": {
+      "title": "Staff Software Development Engineer - Java/Go  Distributed Systems",
+      "company": "Zscaler",
+      "url": "https://www.adzuna.in/details/6021618851?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:55Z"
+    },
+    "6018608654": {
+      "title": "Sr Software Engineer- Java Fullstack",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6018608654?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:41:03Z"
+    },
+    "6024726180": {
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6024726180?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T00:34:48Z"
+    },
+    "6017790323": {
+      "title": "Trainee Test Engineer",
+      "company": "CoreFlex Solutions Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6017790323?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T09:51:52Z"
+    },
+    "6023693979": {
+      "title": "Senior Staff Software Engineer",
+      "company": "Rippling",
+      "url": "https://www.adzuna.in/details/6023693979?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T22:30:22Z"
+    },
+    "6017137674": {
+      "title": "Lead Software Engineer",
+      "company": "Societe Generale Global Solution Centre",
+      "url": "https://www.adzuna.in/details/6017137674?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:34:47Z"
+    },
+    "6020029817": {
+      "title": "Software Engineer (Python, Go, Ansible | 8-12 yrs)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020029817?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:35Z"
+    },
+    "6017338819": {
+      "title": "Senior Software Engineer",
+      "company": "Okta",
+      "url": "https://www.adzuna.in/details/6017338819?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:50:05Z"
+    },
+    "6024449455": {
+      "title": "UFT Automation Tester",
+      "company": "EdRoy Consigliere",
+      "url": "https://www.adzuna.in/details/6024449455?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T17:07:37Z"
+    },
+    "6026247553": {
+      "title": "Software QA Engineer 1",
+      "company": "IQVIA",
+      "url": "https://www.adzuna.in/details/6026247553?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:56:11Z"
+    },
+    "6024474117": {
+      "title": "Technical Lead /Sr. Engineer -Software _JAVA",
+      "company": "Thales",
+      "url": "https://www.adzuna.in/details/6024474117?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:09Z"
+    },
+    "6006591223": {
+      "title": "SENIOR SOFTWARE ENGINEER",
+      "company": "TGS The Global Skills",
+      "url": "https://www.adzuna.in/details/6006591223?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T19:40:49Z"
+    },
+    "6017993970": {
+      "title": "Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6017993970?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:50:29Z"
+    },
+    "6020185066": {
+      "title": "Staff, Data Scientist – AI Agent Platform",
+      "company": "Walmart Global Tech India",
+      "url": "https://www.adzuna.in/details/6020185066?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T02:28:20Z"
+    },
+    "6025864771": {
+      "title": "Application & DevOps Support",
+      "company": "VDart Software Services Pvt. Ltd.",
+      "url": "https://www.adzuna.in/details/6025864771?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T00:35:09Z"
+    },
+    "6017170430": {
+      "title": "MERN Stack Developer",
+      "company": "Euphoric Thought Technologies",
+      "url": "https://www.adzuna.in/details/6017170430?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T19:01:40Z"
+    },
+    "6024793655": {
+      "title": "Software Development Engineer 3 (Senior)",
+      "company": "SuprAgent",
+      "url": "https://www.adzuna.in/details/6024793655?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T03:11:00Z"
+    },
+    "6006952676": {
+      "title": "Software Engineer, PhD, Early Career, 2027",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6006952676?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:36:03Z"
+    },
+    "6017317241": {
+      "title": "Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6017317241?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:29:18Z"
+    },
+    "6020544021": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020544021?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:22Z"
+    },
+    "6008248590": {
+      "title": "Software Development Engineer, Buyer Fraud Prevention",
+      "company": "ADCI - Karnataka",
+      "url": "https://www.adzuna.in/details/6008248590?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:15:41Z"
+    },
+    "6011420368": {
+      "title": "Software Engr II",
+      "company": "Honeywell",
+      "url": "https://www.adzuna.in/details/6011420368?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:32:38Z"
+    },
+    "6021617569": {
+      "title": "Senior Systems Test Engineer - Digital & Mobile Healthcare Applications",
+      "company": "GE HealthCare",
+      "url": "https://www.adzuna.in/details/6021617569?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:54Z"
+    },
+    "6012047008": {
+      "title": "Core Infrastructure Engineer 2",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6012047008?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:51:17Z"
+    },
+    "6009335825": {
+      "title": "AI-First Full Stack Developer - Bangalore",
+      "company": "McAfee, Inc.",
+      "url": "https://www.adzuna.in/details/6009335825?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:49:11Z"
+    },
+    "6019871990": {
+      "title": "Principal Software Engineer",
+      "company": "CData",
+      "url": "https://www.adzuna.in/details/6019871990?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:26Z"
+    },
+    "6006954492": {
+      "title": "Staff Software Engineer, Infrastructure, Google Cloud",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6006954492?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:38:00Z"
+    },
+    "6017408851": {
+      "title": "Full Stack Developer with Python and Alteryx",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6017408851?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:51:22Z"
+    },
+    "6012045528": {
+      "title": "Software Engr II",
+      "company": "Honeywell Technologies",
+      "url": "https://www.adzuna.in/details/6012045528?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:50:41Z"
+    },
+    "6017338837": {
+      "title": "Lead Software Engineer-Java Spring boot",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/6017338837?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:50:08Z"
+    },
+    "6024473832": {
+      "title": "CPU Performance Software Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6024473832?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:07Z"
+    },
+    "6026247618": {
+      "title": "Senior Software Engineer",
+      "company": "Sage",
+      "url": "https://www.adzuna.in/details/6026247618?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:56:17Z"
+    },
+    "6019909762": {
+      "title": "Lead-Fullstack Developer(PythonNextjs)",
+      "company": "Appiness Interactive",
+      "url": "https://www.adzuna.in/details/6019909762?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:56:01Z"
+    },
+    "6011412859": {
+      "title": "Software Engineer - Test Automation",
+      "company": "Checking your browser before redirecting.",
+      "url": "https://www.adzuna.in/details/6011412859?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:25:48Z"
+    },
+    "6021836093": {
+      "title": "AL/ML Engineer",
+      "company": "algoleap",
+      "url": "https://www.adzuna.in/details/6021836093?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T18:27:09Z"
+    },
+    "6020029102": {
+      "title": "Senior System Software Engineer",
+      "company": "NVIDIA",
+      "url": "https://www.adzuna.in/details/6020029102?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:09Z"
+    },
+    "6023806121": {
+      "title": "Custom Software Engineer (Google BigQuery, 2-4 yrs)",
+      "company": "Archer",
+      "url": "https://www.adzuna.in/details/6023806121?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T02:32:43Z"
+    },
+    "6023460360": {
+      "title": "AI Solutions Engineer",
+      "company": "Clann Staffing",
+      "url": "https://www.adzuna.in/details/6023460360?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T16:17:34Z"
+    },
+    "6009127515": {
+      "title": "Python AI/ML Engineer",
+      "company": "ExxonMobil",
+      "url": "https://www.adzuna.in/details/6009127515?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T09:48:25Z"
+    },
+    "6019551422": {
+      "title": "Software Development Test Engineer (SD-WAN, security, L2/L3, data center networking | 8-12 years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6019551422?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:50:15Z"
+    },
+    "6025802105": {
+      "title": "Senior Software Engineer",
+      "company": "PropertyGuru",
+      "url": "https://www.adzuna.in/details/6025802105?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:39:23Z"
+    },
+    "6025802030": {
+      "title": "Software Engineer (Java/Go)",
+      "company": "JFrog",
+      "url": "https://www.adzuna.in/details/6025802030?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:39:16Z"
+    },
+    "6024788065": {
+      "title": "Senior Software Engineer - Networking",
+      "company": "New Relic",
+      "url": "https://www.adzuna.in/details/6024788065?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:13Z"
+    },
+    "6026247550": {
+      "title": "Software Development Engineer 1",
+      "company": "IQVIA",
+      "url": "https://www.adzuna.in/details/6026247550?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:56:11Z"
+    },
+    "6025800553": {
+      "title": "Senior Test Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6025800553?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:37:08Z"
+    },
+    "6011846738": {
+      "title": "Embedded AI Engineer",
+      "company": "S2V Automation Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6011846738?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T09:50:30Z"
+    },
+    "6008326134": {
+      "title": "Software Engineer",
+      "company": "Bean HR Consulting",
+      "url": "https://www.adzuna.in/details/6008326134?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:53:34Z"
+    },
+    "6026064323": {
+      "title": "Python Full Stack",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6026064323?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T10:01:16Z"
+    },
+    "6024473715": {
+      "title": "Software Engineering Technical Leader - Golang, Docker, AWS | 12 Yrs | BLR",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6024473715?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6007701491": {
+      "title": "Senior AE Software Engineering",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6007701491?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:31:50Z"
+    },
+    "6019822431": {
+      "title": "Principal Software Engineer - DevOps",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6019822431?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T17:04:32Z"
+    },
+    "6024598836": {
+      "title": "Cloud Developer",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6024598836?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:40:15Z"
+    },
+    "6006929191": {
+      "title": "Staff Software Engineer, Play Games Services",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6006929191?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:19:18Z"
+    },
+    "6025898075": {
+      "title": "Lead Cloud Solution Engineer",
+      "company": "Koch",
+      "url": "https://www.adzuna.in/details/6025898075?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:54Z"
+    },
+    "6017849088": {
+      "title": "GenAI Engineer – Full Stack",
+      "company": "Evnek Technologies Pvt Ltd",
+      "url": "https://www.adzuna.in/details/6017849088?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T10:31:18Z"
+    },
+    "6017332843": {
+      "title": "Sr Data Scientist",
+      "company": "GE Aerospace",
+      "url": "https://www.adzuna.in/details/6017332843?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:40:33Z"
+    },
+    "6019553783": {
+      "title": "Senior Network Developer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6019553783?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:51:54Z"
+    },
+    "6010590389": {
+      "title": "Java Fresher",
+      "company": "tech",
+      "url": "https://www.adzuna.in/details/6010590389?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T09:49:38Z"
+    },
+    "6025898046": {
+      "title": "Software Engineer-C++ & CAD",
+      "company": "Dassault Systèmes",
+      "url": "https://www.adzuna.in/details/6025898046?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:53Z"
+    },
+    "6008615158": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6008615158?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:37:59Z"
+    },
+    "6008253316": {
+      "title": "Senior Hyperion Developer ( Contract - 6 Months )",
+      "company": "Mindera",
+      "url": "https://www.adzuna.in/details/6008253316?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:34Z"
+    },
+    "6006334450": {
+      "title": "Machine Learning Engineer II, Enki",
+      "company": "ADCI - Karnataka",
+      "url": "https://www.adzuna.in/details/6006334450?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T18:15:21Z"
+    },
+    "6018594618": {
+      "title": "Senior Full Stack Engineer - Assistant Vice President",
+      "company": "State Street",
+      "url": "https://www.adzuna.in/details/6018594618?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:31:37Z"
+    },
+    "6017408862": {
+      "title": "Software Engineer II",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6017408862?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:51:23Z"
+    },
+    "6008033496": {
+      "title": "Machine Learning Engineer",
+      "company": "Aqilea",
+      "url": "https://www.adzuna.in/details/6008033496?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T15:17:30Z"
+    },
+    "6024788140": {
+      "title": "Lead Software Engineer",
+      "company": "LeadSquared",
+      "url": "https://www.adzuna.in/details/6024788140?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:14Z"
+    },
+    "6019330218": {
+      "title": "Db2/SQL Developer",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6019330218?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T10:30:25Z"
+    },
+    "6024473836": {
+      "title": "Linux Software Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6024473836?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:07Z"
+    },
+    "6020747279": {
+      "title": "Senior Software Engineer",
+      "company": "21K School",
+      "url": "https://www.adzuna.in/details/6020747279?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:26:48Z"
+    },
+    "6007904297": {
+      "title": "Sr Staff AI/ML Engineer",
+      "company": "Palo Alto Networks",
+      "url": "https://www.adzuna.in/details/6007904297?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:49:49Z"
+    },
+    "6008603189": {
+      "title": "Software Engineering Technical Leader - Proxy, Networking  Cloud Security | 12 to 16 yrs",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6008603189?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:25:34Z"
+    },
+    "6020987246": {
+      "title": "Principal Data Engineer - R01575329",
+      "company": "Brillio",
+      "url": "https://www.adzuna.in/details/6020987246?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:40:56Z"
+    },
+    "6007902124": {
+      "title": "Cloud Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6007902124?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:36Z"
+    },
+    "6024474101": {
+      "title": "Tracxn - Senior Business Applications Engineer",
+      "company": "Tracxn",
+      "url": "https://www.adzuna.in/details/6024474101?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:09Z"
+    },
+    "6026064293": {
+      "title": "Finacle_Q4FY27_Sr. System Engineer (Java)",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6026064293?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T10:01:16Z"
+    },
+    "6024139241": {
+      "title": "SENIOR SDET - Pythion and Appium",
+      "company": "HyrEzy Talent Solutions",
+      "url": "https://www.adzuna.in/details/6024139241?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T09:55:32Z"
+    },
+    "6020545479": {
+      "title": "Senior Fullstack Developer (Python, React, Cloud & AI)",
+      "company": "NetApp",
+      "url": "https://www.adzuna.in/details/6020545479?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:52:06Z"
+    },
+    "6020815262": {
+      "title": "Senior Mobile Developer",
+      "company": "AbleCredit",
+      "url": "https://www.adzuna.in/details/6020815262?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:54:41Z"
+    },
+    "6021699051": {
+      "title": "Lead Specialty Software Engineer",
+      "company": "PrimeTalentBridge",
+      "url": "https://www.adzuna.in/details/6021699051?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T15:20:38Z"
+    },
+    "6018607832": {
+      "title": "Software Development Test Engineer (SD-WAN, security, L2/L3, data center networking | 8-12 years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6018607832?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:40:18Z"
+    },
+    "6017992919": {
+      "title": "Applied Scientist II, International Machine Learning",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6017992919?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:49:29Z"
+    },
+    "6024726179": {
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6024726179?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T00:34:48Z"
+    },
+    "6017463685": {
+      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
+      "company": "GitLab",
+      "url": "https://www.adzuna.in/details/6017463685?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T02:11:33Z"
+    },
+    "6007905260": {
+      "title": "Agentic AI/ML Platform engineer",
+      "company": "Teradata",
+      "url": "https://www.adzuna.in/details/6007905260?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:46Z"
+    },
+    "6025801849": {
+      "title": "Product Support Escalation Engineer (Tier 3) - Rotational shift",
+      "company": "Syndigo",
+      "url": "https://www.adzuna.in/details/6025801849?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:38:59Z"
+    },
+    "6020815263": {
+      "title": "Senior QA",
+      "company": "AbleCredit",
+      "url": "https://www.adzuna.in/details/6020815263?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:54:41Z"
+    },
+    "6025233106": {
+      "title": "Senior Staff Software Engineer, AI/ML Infrastructure Engineering and Performance Engineering",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6025233106?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:54:26Z"
+    },
+    "6020029464": {
+      "title": "Senior Software Engineer, Geo",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6020029464?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:33:22Z"
+    },
+    "6020154434": {
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6020154434?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T00:33:49Z"
+    },
+    "6010763022": {
+      "title": "Software Development Test Engineer - 8 to 12yrs - L2/L3 Networking/SDWAN, Automation, Python",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6010763022?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:48:39Z"
+    },
+    "6020013381": {
+      "title": "Sr Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6020013381?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:17:45Z"
+    },
+    "6024588917": {
+      "title": "Software Developer",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6024588917?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:22:41Z"
+    },
+    "6009872184": {
+      "title": "Principal Software Engineer - Automation",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6009872184?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T21:01:03Z"
+    },
+    "6025795714": {
+      "title": "Staff Software Engineer - Frontend",
+      "company": "Zamp",
+      "url": "https://www.adzuna.in/details/6025795714?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:31:27Z"
+    },
+    "6012046364": {
+      "title": "Full Stack Modernization Engineer (Java, React & Cloud)",
+      "company": "Kyndryl",
+      "url": "https://www.adzuna.in/details/6012046364?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:51:01Z"
+    },
+    "6022859945": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6022859945?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T22:37:02Z"
+    },
+    "6016378569": {
+      "title": "Senior Software Engineer (SSE) – Levelpath",
+      "company": "Vrinda International",
+      "url": "https://www.adzuna.in/details/6016378569?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T05:21:29Z"
+    },
+    "6020979938": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020979938?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:36:05Z"
+    },
+    "6018755334": {
+      "title": "Sr Developer",
+      "company": "Sonata Software",
+      "url": "https://www.adzuna.in/details/6018755334?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T02:03:01Z"
+    },
+    "6018604346": {
+      "title": "Software Engineer - Testing and Automation",
+      "company": "Checking your browser before redirecting.",
+      "url": "https://www.adzuna.in/details/6018604346?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:37:30Z"
+    },
+    "6025642060": {
+      "title": "Full Stack Developer",
+      "company": "Gemba Concepts",
+      "url": "https://www.adzuna.in/details/6025642060?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:51:39Z"
+    },
+    "6020815265": {
+      "title": "Mobile AppDev (SDE 3)",
+      "company": "AbleCredit",
+      "url": "https://www.adzuna.in/details/6020815265?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T18:54:41Z"
+    },
+    "6009334181": {
+      "title": "Software Engineer | Python, Go and Java | cloud platforms :: (7-10 Years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009334181?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:47Z"
+    },
+    "6009872178": {
+      "title": "Senior Software Engineer",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6009872178?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T21:01:03Z"
+    },
+    "6008600696": {
+      "title": "Staff Software Engineer-Python, Gen AI,LLM",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6008600696?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:23:53Z"
+    },
+    "6012044120": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6012044120?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T12:50:19Z"
+    },
+    "6010940063": {
+      "title": "Senior Software Engineer - Full Stack with AI",
+      "company": "PrimeTalentBridge",
+      "url": "https://www.adzuna.in/details/6010940063?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T15:17:28Z"
+    },
+    "6025233109": {
+      "title": "Senior Systems Engineer, Site Reliability Engineering",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6025233109?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:54:26Z"
+    },
+    "6006925299": {
+      "title": "Senior Software Engineer",
+      "company": "RhythmX AI",
+      "url": "https://www.adzuna.in/details/6006925299?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:16:51Z"
+    },
+    "6008605251": {
+      "title": "Security Engineer",
+      "company": "Skild AI",
+      "url": "https://www.adzuna.in/details/6008605251?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:27:24Z"
+    },
+    "6025800969": {
+      "title": "Senior Platform Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6025800969?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:37:40Z"
+    },
+    "6020544045": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020544045?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:24Z"
+    },
+    "6025653557": {
+      "title": "Senior Robotics Software Development Engineer - Mobile Robotics",
+      "company": "ANSCER Robotics",
+      "url": "https://www.adzuna.in/details/6025653557?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:58:35Z"
+    },
+    "6019822429": {
+      "title": "Principal Software Engineer - ISU Tester",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6019822429?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T17:04:32Z"
+    },
+    "6024773003": {
+      "title": "Senior Software Engineer - Java MuleSoft with AWS",
+      "company": "NEC Software Solutions",
+      "url": "https://www.adzuna.in/details/6024773003?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T01:39:56Z"
+    },
+    "6006591210": {
+      "title": "Software Engineer Mobile Application",
+      "company": "Zeuron.AI",
+      "url": "https://www.adzuna.in/details/6006591210?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T19:40:48Z"
+    },
+    "6009652277": {
+      "title": "Development Geoscientist",
+      "company": "Stronghold Investment Management",
+      "url": "https://www.adzuna.in/details/6009652277?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T18:24:57Z"
+    },
+    "6017993509": {
+      "title": "Sr Data Scientist",
+      "company": "GE Aerospace",
+      "url": "https://www.adzuna.in/details/6017993509?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:50:23Z"
+    },
+    "6023578175": {
+      "title": "Software Engineer - Backend (5-7) YOE, Core",
+      "company": "WapHire",
+      "url": "https://www.adzuna.in/details/6023578175?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:44Z"
+    },
+    "6008590873": {
+      "title": "Senior Staff Software Engineer, ML/Quality Search",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6008590873?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:17:32Z"
+    },
+    "6025233081": {
+      "title": "Staff Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6025233081?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:54:22Z"
+    },
+    "6019553978": {
+      "title": "Lead Software Engineer- Java Fullstack Developer",
+      "company": "Wells Fargo",
+      "url": "https://www.adzuna.in/details/6019553978?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:52:29Z"
+    },
+    "6008253726": {
+      "title": "Senior Software Engineer",
+      "company": "Cloudwick",
+      "url": "https://www.adzuna.in/details/6008253726?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:36Z"
+    },
+    "6009334183": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009334183?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:47Z"
+    },
+    "6019247470": {
+      "title": "Creo Application Engineer",
+      "company": "CADOpt Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6019247470?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T07:04:21Z"
+    },
+    "6025801696": {
+      "title": "Intern",
+      "company": "IQVIA",
+      "url": "https://www.adzuna.in/details/6025801696?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:38:43Z"
+    },
+    "6022977574": {
+      "title": "Principle AI Research Engineer",
+      "company": "Motorola Solutions",
+      "url": "https://www.adzuna.in/details/6022977574?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T02:31:22Z"
+    },
+    "6024313875": {
+      "title": "Principal Engineer - AI & Digital Engineering",
+      "company": "WSP USA",
+      "url": "https://www.adzuna.in/details/6024313875?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T12:56:48Z"
+    },
+    "6025785960": {
+      "title": "Automation Engineering | Full Stack",
+      "company": "Zensar Technologies",
+      "url": "https://www.adzuna.in/details/6025785960?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:20:18Z"
+    },
+    "6024587463": {
+      "title": "Software Engineer III – Java Backend, Microservices & Payments",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/6024587463?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:17:18Z"
+    },
+    "6008760175": {
+      "title": "Machine Learning Engineering Specialist",
+      "company": "SAP IT Business Systeme",
+      "url": "https://www.adzuna.in/details/6008760175?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T01:26:43Z"
+    },
+    "6025784281": {
+      "title": "Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6025784281?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:18:51Z"
+    },
+    "6021836057": {
+      "title": "Custom Software Engineer (Python, 2-4 yrs)",
+      "company": "Archer",
+      "url": "https://www.adzuna.in/details/6021836057?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T18:27:08Z"
+    },
+    "6008582114": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6008582114?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:12:20Z"
+    },
+    "6021959731": {
+      "title": "Senior Software Engineer",
+      "company": "India’s first online school",
+      "url": "https://www.adzuna.in/details/6021959731?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T22:23:51Z"
+    },
+    "6020185212": {
+      "title": "Senior Software Engineer - Java",
+      "company": "Manhattan Associates",
+      "url": "https://www.adzuna.in/details/6020185212?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T02:28:22Z"
+    },
+    "6017409872": {
+      "title": "Fircosoft SME",
+      "company": "Acesoft Labs India Pvt",
+      "url": "https://www.adzuna.in/details/6017409872?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T00:55:04Z"
+    },
+    "6024589686": {
+      "title": "Senior Performance Engineer - AI Tools, AWS, CI/CD - 7 yrs",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6024589686?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:26:01Z"
+    },
+    "6011853934": {
+      "title": "Senior Java Software Engineer",
+      "company": "ascendion",
+      "url": "https://www.adzuna.in/details/6011853934?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T09:52:11Z"
+    },
+    "6020363712": {
+      "title": "Senior Software Engineer - Infrastructure",
+      "company": "Kuku FM",
+      "url": "https://www.adzuna.in/details/6020363712?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:58:00Z"
+    },
+    "6006954832": {
+      "title": "Cyber Sec Archt/Engr II",
+      "company": "Honeywell",
+      "url": "https://www.adzuna.in/details/6006954832?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:38:21Z"
+    },
+    "6025803426": {
+      "title": "Senior Staff Software Engineer, AI/ML Infrastructure Engineering and Performance Engineering",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6025803426?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:41:02Z"
+    },
+    "6008326214": {
+      "title": "Software Tester",
+      "company": "Bean HR Consulting",
+      "url": "https://www.adzuna.in/details/6008326214?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:53:35Z"
+    },
+    "6022755866": {
+      "title": "Staff Software Engineer",
+      "company": "Harness",
+      "url": "https://www.adzuna.in/details/6022755866?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T18:27:58Z"
+    },
+    "6008605293": {
+      "title": "Software Engineer | Python, Go and Java | cloud platforms :: (7-10 Years)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6008605293?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:27:27Z"
+    },
+    "6024600791": {
+      "title": "Software Engineer – AI Developer Tools - 7 yrs",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6024600791?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T22:43:08Z"
+    },
+    "6018706693": {
+      "title": "Senior NX Customization Developer",
+      "company": "Acesoft Labs India Pvt",
+      "url": "https://www.adzuna.in/details/6018706693?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:34Z"
+    },
+    "6020368088": {
+      "title": "Data Modeler",
+      "company": "ascendion",
+      "url": "https://www.adzuna.in/details/6020368088?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T09:59:23Z"
+    },
+    "6008595733": {
+      "title": "Senior Machine Learning Engineer",
+      "company": "EarnIn",
+      "url": "https://www.adzuna.in/details/6008595733?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:21:00Z"
+    },
+    "6024305614": {
+      "title": "Senior Specialist BSW",
+      "company": "Magna International, Inc",
+      "url": "https://www.adzuna.in/details/6024305614?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T12:42:04Z"
+    },
+    "6011416147": {
+      "title": "Lead Solution Architect | AWS Cloud, DevOps & Agentic AI",
+      "company": "Fractal",
+      "url": "https://www.adzuna.in/details/6011416147?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:28:30Z"
+    },
+    "6017316531": {
+      "title": "Systems/Software Engineer II - Platforms Developer (MacSec, Timing, Optics)",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6017316531?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:28:24Z"
+    },
+    "6025897939": {
+      "title": "Senior Forward Deployed Engineer",
+      "company": "Veeam Software",
+      "url": "https://www.adzuna.in/details/6025897939?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:52Z"
+    },
+    "6017137742": {
+      "title": "Senior Machine Learning Engineer - Responsible AI",
+      "company": "Atlassian",
+      "url": "https://www.adzuna.in/details/6017137742?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:34:48Z"
+    },
+    "6025791413": {
+      "title": "Software Engineer, BI Platform",
+      "company": "Thomson Reuters",
+      "url": "https://www.adzuna.in/details/6025791413?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:26:26Z"
+    },
+    "6023578306": {
+      "title": "Performance Benchmark Engineer/Lead - Server CPU",
+      "company": "Qualcomm",
+      "url": "https://www.adzuna.in/details/6023578306?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T18:27:45Z"
+    },
+    "6024473697": {
+      "title": "Principal Software Engineer: Foundry Agents - CoreAI",
+      "company": "Microsoft",
+      "url": "https://www.adzuna.in/details/6024473697?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6024473782": {
+      "title": "Lead Software Engineer - Java",
+      "company": "EPAM Systems",
+      "url": "https://www.adzuna.in/details/6024473782?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:06Z"
+    },
+    "6025631003": {
+      "title": "Software Engineer I",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025631003?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:11Z"
+    },
+    "6024476806": {
+      "title": "Senior Forward Deployment Engineer",
+      "company": "ZeroFox",
+      "url": "https://www.adzuna.in/details/6024476806?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:35:51Z"
+    },
+    "6008613952": {
+      "title": "Software Engineer - Support Tools",
+      "company": "Glean",
+      "url": "https://www.adzuna.in/details/6008613952?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:36:46Z"
+    },
+    "6025800119": {
+      "title": "Principal Application Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6025800119?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:36:37Z"
+    },
+    "6020018324": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020018324?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:23:00Z"
+    },
+    "6007905028": {
+      "title": "AI Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6007905028?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:50:35Z"
+    },
+    "6008608900": {
+      "title": "Managed ERP Services Consultant",
+      "company": "Forterro",
+      "url": "https://www.adzuna.in/details/6008608900?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:31:01Z"
+    },
+    "6023806011": {
+      "title": "Senior Implementation Consultant (AI & Software Engineering)",
+      "company": "Guidewire Software",
+      "url": "https://www.adzuna.in/details/6023806011?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T02:32:42Z"
+    },
+    "6018706644": {
+      "title": "Software Engineering - Application Support Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6018706644?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:31Z"
+    },
+    "6020982880": {
+      "title": "Software Engineer",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020982880?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:38:17Z"
+    },
+    "6011409077": {
+      "title": "Software Engineer (C/C++, L2/L3, Forwarding, Dataplane| 4-9 years | Bangalore)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6011409077?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:23:08Z"
+    },
+    "6025631410": {
+      "title": "Software Engineer - AI Hub",
+      "company": "Linde",
+      "url": "https://www.adzuna.in/details/6025631410?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:50Z"
+    },
+    "6024788173": {
+      "title": "Avionics_Software_Engineer",
+      "company": "Larsen & Toubro",
+      "url": "https://www.adzuna.in/details/6024788173?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:14Z"
+    },
+    "6009958904": {
+      "title": "Software Development Test Engineer - 8 to 12yrs - L2/L3 Networking/SDWAN, Automation, Python",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009958904?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:20:19Z"
+    },
+    "6015927503": {
+      "title": "Principal Software Engineer - Data",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6015927503?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T19:06:40Z"
+    },
+    "6025631082": {
+      "title": "Assistant Manager Fullstack Java",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025631082?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:12Z"
+    },
+    "6008589268": {
+      "title": "Software Development Engineer II - Connectors & Data Integration",
+      "company": "Aerospike",
+      "url": "https://www.adzuna.in/details/6008589268?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:15:20Z"
+    },
+    "6025792486": {
+      "title": "Graduate Engineer Trainee",
+      "company": "GE HealthCare",
+      "url": "https://www.adzuna.in/details/6025792486?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:27:38Z"
+    },
+    "6018582324": {
+      "title": "Staff Software Engineer, AI Engineering: Agent Foundations",
+      "company": "GitLab",
+      "url": "https://www.adzuna.in/details/6018582324?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T22:21:45Z"
+    },
+    "6017334066": {
+      "title": "Lead Software Engineer - Java, Python, Databases, AI",
+      "company": "JPMorganChase",
+      "url": "https://www.adzuna.in/details/6017334066?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:42:21Z"
+    },
+    "6009325528": {
+      "title": "Senior Software Engineer - Services",
+      "company": "DKS Sports, an Agentic Capability Center",
+      "url": "https://www.adzuna.in/details/6009325528?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:45:57Z"
+    },
+    "6025897998": {
+      "title": "Embedded Software Engineer",
+      "company": "WapHire",
+      "url": "https://www.adzuna.in/details/6025897998?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:53Z"
+    },
+    "6009334152": {
+      "title": "Software Engineering Technical Leader - Proxy, Networking  Cloud Security | 12 to 16 yrs",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009334152?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:46Z"
+    },
+    "6020154423": {
+      "title": "Software Engineering - Packaged/SaaS Application Engineer",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6020154423?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T00:33:49Z"
+    },
+    "6009333870": {
+      "title": "Machine Learning Engineer II, Enki",
+      "company": "Amazon",
+      "url": "https://www.adzuna.in/details/6009333870?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:47:37Z"
+    },
+    "6019872076": {
+      "title": "Software Engineer - SDK Developer | C++, Networking, QoS (7 yrs)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6019872076?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:27Z"
+    },
+    "6022432970": {
+      "title": "Software Developer - Confluent",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6022432970?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T09:58:05Z"
+    },
+    "6006007102": {
+      "title": "Java Platform Engineering Specialist (Integration Cell) - SAP Integration Suite",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6006007102?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:49:24Z"
+    },
+    "6017137688": {
+      "title": "Software Engineer II",
+      "company": "Flexiple",
+      "url": "https://www.adzuna.in/details/6017137688?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:34:47Z"
+    },
+    "6024473865": {
+      "title": "Senior Test Automation Engineer (Relocation to Malaysia)",
+      "company": "Carousell Group",
+      "url": "https://www.adzuna.in/details/6024473865?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:07Z"
+    },
+    "6020992866": {
+      "title": "Associate Data Engineer - R01575048",
+      "company": "Brillio",
+      "url": "https://www.adzuna.in/details/6020992866?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:45:26Z"
+    },
+    "6025637083": {
+      "title": "Software Engineer",
+      "company": "LSEG",
+      "url": "https://www.adzuna.in/details/6025637083?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:35:34Z"
+    },
+    "6021129069": {
+      "title": "Custom Software Engineer (Reltio, 2-4 yrs)",
+      "company": "Archer",
+      "url": "https://www.adzuna.in/details/6021129069?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T02:29:08Z"
+    },
+    "6007904417": {
+      "title": "Senior Staff Hardware Engineer",
+      "company": "SanDisk",
+      "url": "https://www.adzuna.in/details/6007904417?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:49:59Z"
+    },
+    "6009950833": {
+      "title": "Machine Learning Engineer",
+      "company": "Experity India",
+      "url": "https://www.adzuna.in/details/6009950833?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:15:34Z"
+    },
+    "6020969638": {
+      "title": "Software Engineer (004)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020969638?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T22:26:37Z"
+    },
+    "6011156155": {
+      "title": "Software Development Engineer 4",
+      "company": "Amadeus",
+      "url": "https://www.adzuna.in/details/6011156155?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T18:26:57Z"
+    },
+    "6025782462": {
+      "title": "Lead Software Development Engineer",
+      "company": "Razorpay",
+      "url": "https://www.adzuna.in/details/6025782462?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:17:20Z"
+    },
+    "6019822430": {
+      "title": "Principal Software Engineer - Test",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6019822430?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T17:04:32Z"
+    },
+    "6025630756": {
+      "title": "Staff Engineer - Digital Imaging",
+      "company": "Evident Microscopy",
+      "url": "https://www.adzuna.in/details/6025630756?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:10Z"
+    },
+    "6025801856": {
+      "title": "Principal II, Software Engineering - Digital Health",
+      "company": "Alcon Research",
+      "url": "https://www.adzuna.in/details/6025801856?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:38:59Z"
+    },
+    "6025802906": {
+      "title": "Senior Systems Engineer, Site Reliability Engineering",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6025802906?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:40:20Z"
+    },
+    "6006956018": {
+      "title": "Senior Application Support Operations Engineer",
+      "company": "Autonomize AI",
+      "url": "https://www.adzuna.in/details/6006956018?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:39:46Z"
+    },
+    "6025897937": {
+      "title": "Software Networking Engineer Senior",
+      "company": "Qualcomm",
+      "url": "https://www.adzuna.in/details/6025897937?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:52Z"
+    },
+    "6025898059": {
+      "title": "AI/ML Engineer(GenAI)",
+      "company": "A.P. Moller - Maersk",
+      "url": "https://www.adzuna.in/details/6025898059?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T02:35:53Z"
+    },
+    "6020544060": {
+      "title": "Software QA Engineer - Agentic AI, LLM Testing & Python Automation from 5 Years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020544060?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:24Z"
+    },
+    "6006007096": {
+      "title": "Senior Machine Learning Engineer - INT ABS - API Business Services",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6006007096?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:49:24Z"
+    },
+    "6006591376": {
+      "title": "Senior Software Developer",
+      "company": "Dino Ventures",
+      "url": "https://www.adzuna.in/details/6006591376?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T19:41:23Z"
+    },
+    "6009872167": {
+      "title": "Principal Software Engineer - Test",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6009872167?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T21:01:03Z"
+    },
+    "6006950531": {
+      "title": "Software Engineer - LLMs, MCPs, APIs, orchestration, telemetry and distributed systems",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6006950531?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T22:33:56Z"
+    },
+    "6012640107": {
+      "title": "QA Automation Engineer (Onsite) (Hebbal)",
+      "company": "Netsmart Technologies",
+      "url": "https://www.adzuna.in/details/6012640107?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-20T22:43:37Z"
+    },
+    "6025803435": {
+      "title": "AI Model Optimization Engineer",
+      "company": "Intel",
+      "url": "https://www.adzuna.in/details/6025803435?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:41:02Z"
+    },
+    "6022242978": {
+      "title": "Full Stack AI Engineer (5 years)",
+      "company": "N Human Resources & Management Systems",
+      "url": "https://www.adzuna.in/details/6022242978?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T05:05:53Z"
+    },
+    "6022093173": {
+      "title": "PRINCIPAL, DATA ENGINEER",
+      "company": "Walmart Global Tech India",
+      "url": "https://www.adzuna.in/details/6022093173?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T02:29:43Z"
+    },
+    "6020191915": {
+      "title": "Principal Software Engineer - SAP ABAP",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6020191915?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T03:04:55Z"
+    },
+    "6020026752": {
+      "title": "Software QA Engineer – Agentic AI, LLM Testing & Python Automation from 5 Years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020026752?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:31:48Z"
+    },
+    "6022578134": {
+      "title": "Technical Architect-Multi Cloud Site Reliability",
+      "company": "IBM",
+      "url": "https://www.adzuna.in/details/6022578134?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-27T12:59:10Z"
+    },
+    "6019872136": {
+      "title": "Technical Lead - Java",
+      "company": "Manhattan Associates",
+      "url": "https://www.adzuna.in/details/6019872136?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T18:26:27Z"
+    },
+    "6008253427": {
+      "title": "Software Engineer-Java Full stack",
+      "company": "Netsmart India",
+      "url": "https://www.adzuna.in/details/6008253427?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:35Z"
+    },
+    "6025796182": {
+      "title": "Lead Engineer",
+      "company": "Tejas Networks",
+      "url": "https://www.adzuna.in/details/6025796182?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:32:04Z"
+    },
+    "6008603401": {
+      "title": "The Core Engineering - Associate-Software Engineering",
+      "company": "Goldman Sachs",
+      "url": "https://www.adzuna.in/details/6008603401?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:25:47Z"
+    },
+    "6007701489": {
+      "title": "Senior Full Stack Engineer – Node.js & React (AE Engineer)",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6007701489?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T10:31:50Z"
+    },
+    "6021616911": {
+      "title": "Software Engineer (004)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6021616911?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T12:57:21Z"
+    },
+    "6026247316": {
+      "title": "Principal Software Engineer",
+      "company": "Microsoft Corporation",
+      "url": "https://www.adzuna.in/details/6026247316?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T12:55:41Z"
+    },
+    "6006410778": {
+      "title": "QA Automation Engineer",
+      "company": "FrontM Limited",
+      "url": "https://www.adzuna.in/details/6006410778?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T18:45:15Z"
+    },
+    "6008594656": {
+      "title": "Cyber Sec Archt/Engr I",
+      "company": "Honeywell",
+      "url": "https://www.adzuna.in/details/6008594656?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:20:25Z"
+    },
+    "6025233691": {
+      "title": "Senior ML Engineering Specialist",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6025233691?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:56:00Z"
+    },
+    "6020016902": {
+      "title": "Principal Application Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6020016902?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:22:06Z"
+    },
+    "6009719281": {
+      "title": "Senior Business Applications Engineer",
+      "company": "Tracxn",
+      "url": "https://www.adzuna.in/details/6009719281?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T18:51:33Z"
+    },
+    "6020546276": {
+      "title": "Developer II (Full Stack Java)",
+      "company": "United Airlines",
+      "url": "https://www.adzuna.in/details/6020546276?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:53:49Z"
+    },
+    "6009335293": {
+      "title": "Cyber Sec Archt/Engr I",
+      "company": "Honeywell Technologies",
+      "url": "https://www.adzuna.in/details/6009335293?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:48:23Z"
+    },
+    "6025630898": {
+      "title": "C++ Audio and Video Software Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025630898?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:11Z"
+    },
+    "6026064241": {
+      "title": ".NET Fullstack Development",
+      "company": "Infosys Limited",
+      "url": "https://www.adzuna.in/details/6026064241?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-31T10:01:16Z"
+    },
+    "6015927513": {
+      "title": "Principal Software Engineer - Data",
+      "company": "Esyasoft Technologies Private Limited",
+      "url": "https://www.adzuna.in/details/6015927513?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-21T19:06:41Z"
+    },
+    "6017332376": {
+      "title": "Staff Software Engineer, Security Engineering",
+      "company": "Okta",
+      "url": "https://www.adzuna.in/details/6017332376?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:39:44Z"
+    },
+    "6011426871": {
+      "title": "Staff Engineer",
+      "company": "Postdot Technologies India Private",
+      "url": "https://www.adzuna.in/details/6011426871?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T22:39:14Z"
+    },
+    "6023287092": {
+      "title": "Agentic Product Creator - Supply Chain Management, Operate & Service (m/f/d)",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6023287092?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-28T12:56:00Z"
+    },
+    "6017998614": {
+      "title": "Lead Software Developer - Python React/Svelte (Bengaluru)",
+      "company": "Burns & McDonnell",
+      "url": "https://www.adzuna.in/details/6017998614?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T12:52:16Z"
+    },
+    "6006006846": {
+      "title": "Platform Software Engineer 2",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6006006846?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-16T12:49:00Z"
+    },
+    "6017333920": {
+      "title": "Software Engineer Testing - Routing Protocols",
+      "company": "Hewlett Packard Enterprise",
+      "url": "https://www.adzuna.in/details/6017333920?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T22:42:07Z"
+    },
+    "6023806041": {
+      "title": "Senior software Testing-Automation Tester",
+      "company": "CGI",
+      "url": "https://www.adzuna.in/details/6023806041?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T02:32:43Z"
+    },
+    "6019553917": {
+      "title": "Java Full Stack Developer",
+      "company": "SAP",
+      "url": "https://www.adzuna.in/details/6019553917?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T12:52:18Z"
+    },
+    "6008253444": {
+      "title": "MLOps & Cloud Infrastructure Engineer",
+      "company": "Virallens",
+      "url": "https://www.adzuna.in/details/6008253444?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T18:24:35Z"
+    },
+    "6009949992": {
+      "title": "Software Engineer- IS-IS, BGP, SR and MPLS- CCIE- 8  Years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6009949992?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T22:15:16Z"
+    },
+    "6021618640": {
+      "title": "Software Engineer - ERP",
+      "company": "Cargill",
+      "url": "https://www.adzuna.in/details/6021618640?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T13:00:28Z"
+    },
+    "6021128993": {
+      "title": "Senior Software Development Engineer - Android",
+      "company": "JioStar",
+      "url": "https://www.adzuna.in/details/6021128993?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-26T02:29:08Z"
+    },
+    "6020024671": {
+      "title": "Staff Software Engineer, VMware Engine",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6020024671?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T22:30:10Z"
+    },
+    "6025234012": {
+      "title": "Senior Test Engineer",
+      "company": "Xylem",
+      "url": "https://www.adzuna.in/details/6025234012?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T12:56:35Z"
+    },
+    "6017133274": {
+      "title": "Software Dev Engineer II, Amazon, Selection Monitoring",
+      "company": "ADCI - Karnataka",
+      "url": "https://www.adzuna.in/details/6017133274?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T18:22:30Z"
+    },
+    "6018706641": {
+      "title": ".Net Full Stack Development",
+      "company": "Trigent Software Private Limited",
+      "url": "https://www.adzuna.in/details/6018706641?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-24T00:33:31Z"
+    },
+    "6024788215": {
+      "title": "Lead / Senior Software Engineer - Conga CPQ & Revenue Cloud",
+      "company": "EPAM Systems",
+      "url": "https://www.adzuna.in/details/6024788215?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T02:34:15Z"
+    },
+    "6007903207": {
+      "title": "SoC Power Architecture Lead, Silicon",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6007903207?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:48:12Z"
+    },
+    "6010765091": {
+      "title": "Senior Staff System Design Engineer (FPGA Design) 14years",
+      "company": "SanDisk",
+      "url": "https://www.adzuna.in/details/6010765091?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-19T12:50:43Z"
+    },
+    "6007902109": {
+      "title": "Software Engineer | Python Automation Testing, L2/L3 Protocols | 4-8 years",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6007902109?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T12:47:34Z"
+    },
+    "6025630841": {
+      "title": "Senior AWS Data Platform Engineer",
+      "company": "Weekday AI",
+      "url": "https://www.adzuna.in/details/6025630841?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T18:28:11Z"
+    },
+    "6025799624": {
+      "title": "Principal Data Systems Software Engineer",
+      "company": "Oracle",
+      "url": "https://www.adzuna.in/details/6025799624?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-30T22:36:05Z"
+    },
+    "6017707850": {
+      "title": "Senior Data Engineer",
+      "company": "Miratech",
+      "url": "https://www.adzuna.in/details/6017707850?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T07:39:36Z"
+    },
+    "6017463637": {
+      "title": "Senior Forward Deployed Engineer",
+      "company": "Handshake",
+      "url": "https://www.adzuna.in/details/6017463637?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-23T02:11:33Z"
+    },
+    "6020544032": {
+      "title": "Software Engineer (Python, Go, Ansible | 8-12 yrs)",
+      "company": "Cisco",
+      "url": "https://www.adzuna.in/details/6020544032?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-25T12:50:23Z"
+    },
+    "6008614705": {
+      "title": "SoC Power Architecture Lead, Silicon",
+      "company": "Google",
+      "url": "https://www.adzuna.in/details/6008614705?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-17T22:37:33Z"
+    },
+    "6016378544": {
+      "title": "AWS Technical Lead / Architect",
+      "company": "FyerX",
+      "url": "https://www.adzuna.in/details/6016378544?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-22T05:21:28Z"
+    },
+    "6009335213": {
+      "title": "Software Engineer",
+      "company": "GE Vernova",
+      "url": "https://www.adzuna.in/details/6009335213?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-18T12:48:09Z"
+    },
+    "6024474051": {
+      "title": "Graphics Driver Development Engineer, Senior",
+      "company": "Qualcomm",
+      "url": "https://www.adzuna.in/details/6024474051?utm_medium=api&utm_source=b84b2089",
+      "created": "2026-12-29T18:28:08Z"
+    }
+  },
+  "attribution": "Job data: The Adzuna API (https://www.adzuna.com)"
+}

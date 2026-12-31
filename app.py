@@ -60,7 +60,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-to
 .k3{background:linear-gradient(135deg,#f59e0b,#f97316)}
 .k4{background:linear-gradient(135deg,#10b981,#14b8a6)}
 /* ---- run history header & cards ---- */
-.history-bar{display:flex;align-items:center;gap:10px;margin:0}
+.history-bar{display:flex;align-items:center;gap:10px;margin:0;margin-bottom:10px}
 .history-title{font-size:1.4rem;font-weight:700;margin:0;line-height:1.2;letter-spacing:-0.01em}
 .history-pill{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;
               background:rgba(99,102,241,.16);color:#a5b4fc;border:1px solid rgba(99,102,241,.32)}
@@ -254,8 +254,8 @@ with st.sidebar:
                 st.rerun()
 
 st.markdown('<div class="app-title">🧭 Talent Market Scout</div>', unsafe_allow_html=True)
-st.caption("Live job-market intelligence from Adzuna postings for the hiring side: how competitive a role is, what to pay, what to ask for. "
-           "Job ads only - candidate supply is not measured.")
+st.caption("Live job-market intelligence from real-time postings for the hiring side: how competitive a role is, what to pay, what to ask for and many more.\n"
+"Job ads taken in to account - candidate supply is not measured.")
 
 if go:
     rid = runner.new_thread_id()
@@ -341,13 +341,14 @@ if ss.view is None:
                     if a_open.button("Open", key=f"open_{r['id']}", type="primary", use_container_width=True):
                         ss.view = r["id"]
                         st.rerun()
-                    with a_del.popover("Delete", use_container_width=True):
-                        st.caption("Delete this run permanently?")
-                        if st.button("Yes, delete", key=f"del_{r['id']}", type="primary", use_container_width=True):
-                            history.delete_run(r["id"])
-                            if ss.tid == r["id"]:
-                                ss.tid = None
-                            st.rerun()
+                    if config.ADMIN_MODE:    
+                        with a_del.popover("Delete", use_container_width=True):
+                            st.caption("Delete this run permanently?")
+                            if st.button("Yes, delete", key=f"del_{r['id']}", type="primary", use_container_width=True):
+                                history.delete_run(r["id"])
+                                if ss.tid == r["id"]:
+                                    ss.tid = None
+                                st.rerun()
     st.stop()
 
 # ----------------------------------------------------------------------------- one run

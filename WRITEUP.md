@@ -2,43 +2,42 @@
 
 **One line:** a LangGraph agent that turns "role + location" into an evidence-backed market brief. The **LLM reads text; Python does all the maths**, so every number traces back to real postings.
 
+Code: https://github.com/SG17THEProgrammer/Talent-Scout-Agent · Live: https://talent-scout-agent-shray-gupta.streamlit.app/ · Details: [Key_Decisions.md](Key_Decisions.md), [README.md](README.md)
+
 ---
 
 ## 1. Architecture
 
 ```mermaid
 flowchart LR
-    I[intake] --> C{clear?}
-    C -- no --> P1[/"PAUSE 1<br/>questions"/] --> I
-    C -- yes --> PL[plan_search] --> P2[/"PAUSE 2<br/>approve plan"/]
-    P2 --> F[fetch_agent]
-    F <--> T[run_tools<br/>Adzuna @tool]
-    F --> D[dedupe] --> E{enough?}
-    E -- "no (max 2x)" --> B[broaden] --> F
-    E -- yes --> A[analyse<br/>LLM batches] --> M[compute_metrics<br/>pure Python] --> O[assess_outlook] --> W[write_brief]
+    I["intake<br/>LLM"] --> C{"clear?"}
+    C -- "no" --> P1[/"PAUSE 1<br/>questions"/] --> I
+    C -- "yes" --> PL["plan_search<br/>LLM"] --> P2[/"PAUSE 2<br/>approve plan"/]
+    P2 --> F["fetch_agent<br/>LLM tool calling"]
+    F <--> T["run_tools<br/>Python, all pages"]
+    F --> D["store_raw + dedupe<br/>+ relevance"]
+    D --> E{"enough?"}
+    E -- "no, max 2x" --> B["broaden"] --> F
+    E -- "yes" --> X["extract_batch x N<br/>parallel Send"]
+    X --> M["compute_metrics<br/>pure Python"] --> O["assess_outlook<br/>LLM + rule flag"] --> W["write_brief<br/>Pydantic"]
+
+    classDef pause fill:#fde68a,stroke:#b45309,color:#000
+    class P1,P2 pause
 ```
 
-| Layer | Who does it | Why |
+| Layer | Who | Why |
 |---|---|---|
 | Understanding, planning, tool choice | LLM | Language tasks |
-| Reading each posting (skills, seniority, relevance) | LLM, in batches | Needs text understanding |
-| Medians, quartiles, shares, counts, confidence | **Python** (`analytics.py`) | No made-up numbers; every figure maps to posting IDs |
-| Outlook label | LLM judges a Python **signal panel**; rule-based baseline cross-checks | Judgement with a safety net |
-| Summary, title, lead skills | LLM, **validated** against computed lists | Invented skills are dropped |
+| Title relevance, reading each posting (skills, years, level, work mode) | LLM, in parallel batches | Needs text understanding |
+| Counts, shares, medians, quartiles, freshness, confidence tags | **Python** (`analytics.py`) | No made-up numbers; each maps to posting IDs |
+| Competition-for-talent label | LLM judges a Python **signal panel**; a rule check only flags disagreement | Judgement with a safety net |
+| Summary, title, sample job description | LLM wording, **validated** against computed lists; Python adds all numbers | Invented skills and figures are dropped |
 
-**State** (`ScoutState`, typed) in 5 groups:
+**State** (`ScoutState`, typed), 7 groups: input, clarify loop, plan and fetch loop, cleaned set, analysis, output, bookkeeping. List fields use reducers (`operator.add`, `add_messages`), so nodes return partial updates and parallel branches append safely.
 
-| Group | Fields |
-|---|---|
-| Input | `role`, `location`, `details`, `country_hint` |
-| Clarify loop | `assessment`, `clarification_round`, `clarifications`*, `request` |
-| Fetch loop | `search_plan`, `messages`*, `raw_postings`*, `api_calls`, `fetch_rounds`, `retry_count` |
-| Analysis | `postings`, `counts`, `extractions`, `analysed_ids`, `metrics`, `outlook` |
-| Output + log | `brief`, `markdown`, `warnings`*, `assumptions`*, `events`*, `trace`* |
+**Why this shape:** both routing decisions are conditional edges you can see in the graph; fetching is a real agent and tool loop, so the model chooses the searches while Python enforces country, place, window and paging; small nodes mean each step can be shown, tested and explained.
 
-\* append-only fields with reducers (`operator.add` / `add_messages`), so nodes return partial updates.
-
-**Why this shape:** both routing decisions are conditional edges (visible in the graph, not buried in code); the fetch loop is agent <-> tool, so the model really chooses the calls; analysis is split into small nodes so each step can be shown, tested and explained.
+**What makes the numbers trustworthy:** every Adzuna page is fetched by Adzuna's own count (no cap, no sampling), every kept posting is read, duplicates are removed only on a strict rule, and the brief shows the funnel (fetched, unique, relevant, read).
 
 ---
 
@@ -47,42 +46,43 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant U as User / UI
-    participant G as Graph (thread_id = T)
+    participant G as Graph (thread T)
     participant CP as MemorySaver
     U->>G: invoke(role, location)
-    G->>G: intake: ambiguous?
-    G-->>CP: interrupt(questions) saves state
-    CP-->>U: paused: show 1-3 questions
-    U->>G: Command(resume=answers), same thread T
-    G->>G: intake re-checks, plan_search
-    G-->>CP: interrupt(plan) saves state
+    G-->>CP: interrupt(questions)
+    CP-->>U: PAUSE 1: 1-3 questions
+    U->>G: Command(resume=answers)
+    G-->>CP: interrupt(plan)
+    CP-->>U: PAUSE 2: approve or edit plan
     U->>G: Command(resume=edited plan)
-    G->>G: fetch, analyse, brief
-    G-->>U: final brief
+    G-->>U: brief
 ```
 
-| Pause | When | What you can do | Skipped when |
+| Pause | When | You can | Skipped when |
 |---|---|---|---|
-| **1. Clarify** | Request is vague ("Engineer, Texas") | Answer 1-3 questions | Request is clear |
-| **2. Approve plan** | Before any Jobs API call | Edit titles, location, date window | `REQUIRE_PLAN_APPROVAL=0` |
+| **1. Clarify** | Vague request ("Engineer, Texas") | Answer 1-3 questions; vague answers are re-checked, max 2 rounds | Request is clear |
+| **2. Approve plan** | Before any Jobs API call | Edit titles, location, window | `REQUIRE_PLAN_APPROVAL=0` |
 
-**How resume works:** `interrupt()` stores a payload in the checkpoint and halts. `Command(resume=value)` on the **same `thread_id`** re-enters that node, and `interrupt()` now returns `value`. The node re-runs from its first line, so nothing before `interrupt()` has side effects. Vague answers are re-checked, with at most 2 rounds before proceeding with a recorded assumption.
+**Resume:** `interrupt()` saves a payload in the checkpoint and halts. `Command(resume=value)` on the **same `thread_id`** re-enters that node and `interrupt()` returns `value`. The node re-runs from its first line, so nothing before `interrupt()` has side effects.
 
 ---
 
 ## 3. Failure modes (honest)
 
-| What goes wrong | Why | Mitigation / status |
+| What goes wrong | Why | Status |
 |---|---|---|
-| Few skills per posting | Adzuna returns **truncated** snippets | Shares computed only over postings that name a skill; counts shown. Not solvable with this API |
-| Pay stats rest on few postings | Most ads hide pay; predicted salaries excluded | Disclosure rate shown; no band under 5 figures; confidence drops |
-| Sample is not the whole market | Free-tier caps; Adzuna returns best matches first | Brief states total matches vs fetched vs analysed |
-| Broaden can drift | Model may pick a neighbouring role or wider area | Prompt forbids role drift; drift is flagged in assumptions |
-| LLM drops valid titles | Relevance judged from title + short snippet | Visible in the analyse step; loose pre-filter before it |
-| Outlook is demand-side only | Candidate supply is not in the data | Confidence is based on demand ; baseline cross-check shown |
-| Run-to-run variation | Gemini is non-deterministic | Approved plan fixes location and dates; Adzuna responses cached 24h |
-| Paused run lost on restart | `MemorySaver` lives in memory | Documented; swap for SQLite/Postgres checkpointer |
-| Period guess for pay (hourly vs yearly) | Heuristic thresholds | Count of guessed figures reported; confidence downgraded |
+| Few skills per posting | Adzuna returns **truncated** text | Shares are computed only over postings that name a skill, and the counts are shown. Not solvable with this API |
+| Pay figures rest on few postings (3% and 12% disclosure in the two samples) | Most ads hide pay; predicted salaries are excluded | Disclosure rate shown, no band under 5 figures, confidence drops |
+| Competition for talent is demand-side only | No candidate-supply data in job ads | Stated in the verdict and the caveats; rule check is a flag, not evidence |
+| Relevance judged from the **title only** | Cheap and consistent, but blind to context | Dropped titles are visible so the user can disagree |
+| Broadening can drift | Whole-country search in the sample runs | Flagged in assumptions; confidence lowered |
+| Noisy skill names | Generic terms ("AI", "cloud") and case variants (`cloud` and `Cloud`) | Known gap; alias merging is only for tool names |
+| Pay period is guessed (hourly vs yearly) | Heuristic thresholds | Number of guessed figures reported; confidence downgraded |
+| Adzuna depth and daily limit not verified for every account | Free-tier details can differ | Quota stop gives a clearly labelled **partial** brief |
+| Run-to-run variation | Gemini is not deterministic | Approved plan fixes place and window; pages and readings are cached |
+| Big runs take minutes | Free-tier LLM request limits | Shared limiter, live progress shown |
+| Paused run lost on restart | `MemorySaver` is in memory | Documented; swap for a SQLite or Postgres checkpointer |
+| Deployed history is shared and not permanent | No login; ephemeral disk | Admin tools hidden by `ADMIN_MODE`; documented |
 
 ---
 
@@ -90,9 +90,11 @@ sequenceDiagram
 
 | Priority | Item | Benefit |
 |---|---|---|
-| 1 | Persistent checkpointer (SQLite/Postgres) | Resume paused runs after restart; real deployment |
-| 2 | Full job descriptions (a source without truncation) | Reliable skill shares |
-| 3 | Parallel batch analysis with `Send` | Faster on paid tiers; skipped now because free-tier RPM makes it pointless |
-| 4 | Long-term memory (LangGraph Store) | Remember currency, country, past plans |
-| 5 | Supply-side signal (candidate counts) | Outlook with real confidence |
-| 6 | Evaluation set (labelled postings) | Measure relevance and skill-extraction accuracy |
+| 1 | Persistent checkpointer (SQLite or Postgres) | Resume paused runs after a restart; real deployment |
+| 2 | Compare repeat runs to see which ads disappeared | A real hard-to-fill signal (raw postings are already stored) |
+| 3 | Full job descriptions from a source without truncation | Reliable skill and experience shares |
+| 4 | Supply-side signal (candidate counts) | Competition measured on both sides |
+| 5 | Evaluation set of labelled postings | Measure relevance and extraction accuracy; tune `MIN_POSTINGS` and cutoffs |
+| 6 | Case-insensitive skill merging | Cleaner skill charts |
+| 7 | Long-term memory (LangGraph `Store`) | Remember currency, country and past plans |
+| 8 | Per-visitor history and login | Safe multi-user deployment |
